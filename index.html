@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#412833">
-<meta name="description" content="Small, thoughtful tools for designers. Make grids, test color, identify type, prepare files, and stress-test logos — by thereisfarq.">
+<meta name="description" content="Read the Farq Journal, explore Farq Studio’s portfolio, and try free design tools and games.">
 <link rel="icon" href="https://thereisfarq.github.io/favicon.svg?v=2" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -74,33 +74,658 @@ button,a{font:inherit}a{color:inherit;text-decoration:none}button{color:inherit;
 @media(prefers-reduced-motion:reduce){.difference-overlay *{transition:none!important;animation:none!important}}
 
 </style>
+<style>
+.outpost-desk-sequence {
+  --desk-sticky-top: 74px;
+  --desk-travel: clamp(240px, 35svh, 340px);
+}
+.outpost-desk-sequence::after { content: ""; display: block; height: var(--desk-travel); }
+.outpost-desk-stage {
+  position: sticky; top: var(--desk-sticky-top); isolation: isolate;
+  height: clamp(345px, 69svh, 580px); overflow: hidden;
+  container-type: inline-size;
+  border: 1px solid var(--line); border-radius: var(--r);
+  background:
+    radial-gradient(ellipse at 53% 72%, #815a6940, transparent 66%),
+    linear-gradient(#e5c7ca10 1px, transparent 1px),
+    linear-gradient(90deg, #e5c7ca10 1px, transparent 1px),
+    linear-gradient(#e5c7ca0a 1px, transparent 1px),
+    linear-gradient(90deg, #e5c7ca0a 1px, transparent 1px),
+    var(--shell);
+  background-size: auto, 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+  background-position: center;
+  --hinge: -90deg;
+  --pitch: -30deg;
+  --yaw: -13deg;
+  --wake: 0;
+  --lift: -70px;
+}
+.outpost-desk-stage > div { --size: min(76cqw, 51svh, 375px); }
+.outpost-desk-intro {
+  position: absolute; z-index: 2; top: 17px; inset-inline: 17px;
+  pointer-events: none;
+}
+.outpost-desk-intro h3 {
+  margin: 0; font-size: clamp(22px, 4.4cqw, 37px);
+  line-height: .96; letter-spacing: -.06em; font-weight: 800;
+}
+.outpost-desk-intro p {
+  margin: 6px 0 0; color: var(--muted); font-size: 11px;
+}
+.outpost-desk-scene {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  perspective: clamp(630px, 105cqw, 1250px); perspective-origin: 50% 62%;
+}
+.outpost-desk-shadow {
+  position: absolute; left: 50%; top: calc(75% + var(--lift)); width: calc(var(--size) * 1.26);
+  height: calc(var(--size) * .22); border-radius: 50%;
+  transform: translate(-50%, -35%) rotate(-5deg);
+  background: radial-gradient(ellipse, #220709c9 0%, #30090b75 43%, transparent 72%);
+  filter: blur(11px);
+}
+.outpost-desk-computer {
+  position: absolute; left: 50%; top: calc(68% + var(--lift)); width: var(--size); height: 0;
+  transform: translateX(-50%) rotateX(var(--pitch)) rotateY(var(--yaw));
+  transform-style: preserve-3d;
+}
+.outpost-desk-deck, .outpost-desk-lid { position: absolute; left: 0; width: 100%; transform-style: preserve-3d; }
+.outpost-desk-deck {
+  top: 0; height: calc(var(--size) * .69);
+  transform: rotateX(90deg); transform-origin: 50% 0;
+}
+.outpost-desk-deck-top, .outpost-desk-deck-bottom {
+  position: absolute; inset: 0; border-radius: 1.9% 1.9% 3% 3%;
+}
+.outpost-desk-deck-top {
+  background: linear-gradient(140deg, #4b5866, #27313f 36%, #263344 77%, #344457);
+  box-shadow: inset 0 0 0 1px #8b9eb3b3, inset 0 0 0 3px #202b3a;
+}
+.outpost-desk-deck-bottom {
+  transform: translateZ(-7px);
+  background: #181f29; box-shadow: inset 0 0 0 1px #374454;
+}
+.outpost-desk-front {
+  position: absolute; inset: 100% 2% auto; height: 7px;
+  transform: rotateX(-90deg); transform-origin: 50% 0;
+  background: linear-gradient(#425367, #212c3c 58%, #111821 99%);
+  border-radius: 0 0 8px 8px;
+}
+.outpost-desk-front::after {
+  content: ""; position: absolute; left: 45%; width: 10%; height: 4px;
+  border-radius: 0 0 7px 7px; background: #111821;
+}
+.outpost-desk-side {
+  position: absolute; top: 2%; height: 95%; width: 7px;
+  transform-origin: 0 50%; background: linear-gradient(90deg, #455468, #172230);
+}
+.outpost-desk-side.outpost-desk-left { left: 0; transform: rotateY(90deg); }
+.outpost-desk-side.outpost-desk-right { left: 100%; transform: rotateY(90deg); }
+.outpost-desk-keyboard {
+  position: absolute; inset: 12% 8% 37%; padding: .7%; border-radius: 3%;
+  background: #141b23; box-shadow: 0 0 0 1px #70809880;
+  display: grid; grid-template-rows: .58fr repeat(5, 1fr); gap: 3.2%;
+}
+.outpost-desk-row { display: flex; gap: 1%; min-height: 0; }
+.outpost-desk-key {
+  min-width: 0; display: grid; place-items: center; border-radius: 11%;
+  background: linear-gradient(165deg, #282c32, #12161d 73%);
+  color: #ddd; box-shadow: inset 0 1px #fff2, 0 1px 1px #000;
+  font-size: clamp(2px, calc(var(--size) * .011), 9px);
+  overflow: hidden; white-space: nowrap;
+}
+.outpost-desk-row:first-child .outpost-desk-key:last-child { border-radius: 32%; background: #121820; }
+.outpost-desk-trackpad {
+  position: absolute; inset: 67% 33% 5%; border-radius: 5%;
+  background: linear-gradient(142deg, #3a4759, #303d4e);
+  box-shadow: inset 0 0 0 1px #64768b88, 0 0 0 1px #111a24;
+}
+.outpost-desk-hinge-bar {
+  position: absolute; inset: 1.2% 6% auto; height: 4%;
+  background: linear-gradient(#121923, #303a48 40%, #19222f);
+  border-radius: 4px;
+}
+.outpost-desk-lid {
+  bottom: 0; height: calc(var(--size) * .684);
+  transform: translateZ(2.5px) rotateX(var(--hinge)); transform-origin: 50% 100%;
+}
+.outpost-desk-lid-back, .outpost-desk-lid-front {
+  position: absolute; inset: 0; backface-visibility: hidden;
+  border-radius: calc(var(--size) * .024) calc(var(--size) * .024) calc(var(--size) * .012) calc(var(--size) * .012);
+}
+.outpost-desk-lid-back {
+  transform: rotateY(180deg) translateZ(1px);
+  background:
+    linear-gradient(124deg, #56657b55, #161f2a00 45%, #100b1580),
+    linear-gradient(25deg, #1d2938, #344359 64%, #27364a);
+  box-shadow: inset 0 0 0 1px #8e9fb6, inset 0 -2px 2px #121a29;
+}
+.outpost-desk-lid-back::after {
+  content: ""; position: absolute; inset: 2px;
+  border-radius: inherit; border: 1px solid #e6f6ff22;
+}
+.outpost-desk-lid-front {
+  background: #090b10; border: 1px solid #8692a6;
+  box-shadow: inset 0 0 0 2px #293443;
+}
+.outpost-desk-glass {
+  position: absolute; inset: 3.6% 2.2% 4.6%; overflow: hidden;
+  border-radius: calc(var(--size) * .012);
+  background: #07090e;
+}
+.outpost-desk-glass::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(139deg,#b9dcf016 0%,transparent 52%);
+}
+.outpost-desk-screen-preview {
+  position: absolute; left: 0; top: 0; width: 1280px; height: 832px;
+  border: 0; transform-origin: 0 0; opacity: var(--wake);
+  background: #161114; pointer-events: none;
+}
+.outpost-desk-notch {
+  position: absolute; width: 12%; height: 4.9%; top: 0; left: 44%; z-index: 1;
+  background: #080a0e; border-radius: 0 0 23% 23%;
+}
+.outpost-desk-notch::after {
+  content: ""; position: absolute; width: 6%; aspect-ratio: 1;
+  left: 47%; top: 32%; border-radius: 50%; background: #324665;
+}
+.outpost-desk-screen-button {
+  position: absolute; inset: 0; width: 100%; z-index: 2; pointer-events: auto;
+  border: 0; background: transparent; padding: 0;
+}
+.outpost-desk-screen-button:focus-visible { outline-offset: -4px; }
+.outpost-desk-actions {
+  position: absolute; z-index: 3; inset: auto 15px 15px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.outpost-desk-hint {
+  margin: 0; color: var(--muted); font-size: 10px; font-weight: 600;
+}
+.outpost-desk-enter, .outpost-desk-exit, .outpost-desk-direct {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5em;
+  background: var(--accent); color: var(--ink); border: 1px solid var(--accent);
+  border-radius: 6px; font-size: 11px; font-weight: 750;
+  min-height: 38px; padding: 8px 11px; text-decoration: none;
+}
+.outpost-desk-enter { margin-inline-start: auto; white-space: nowrap; }
+.outpost-desk-enter:hover, .outpost-desk-exit:hover, .outpost-desk-direct:hover { background: #f2dde0; }
+.outpost-desk-desktop {
+  position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0; background: var(--bg); color: var(--fg);
+  transform-origin: 0 0;
+}
+.outpost-desk-desktop[open] { display: grid; grid-template-rows: auto 1fr; }
+.outpost-desk-desktop::backdrop { background: transparent; }
+.outpost-desk-desktop header {
+  display: flex; justify-content: space-between; gap: .4rem;
+  padding: max(.35rem, env(safe-area-inset-top)) .65rem .35rem; background: var(--shell);
+}
+.outpost-desk-desktop-frame { width: 100%; height: 100%; min-height: 0; border: 0; background: var(--ink); }
+.outpost-desk-exit, .outpost-desk-direct { min-height: 36px; font-size: 11px; }
+
+@media (max-width: 600px) {
+  .outpost-desk-sequence { --desk-sticky-top: 66px; --desk-travel: 240px; }
+  .outpost-desk-stage { height: clamp(315px, 49svh, 430px); }
+  .outpost-desk-stage > div { --size: min(80cqw, 45svh, 390px); }
+  .outpost-desk-computer { top: calc(65% + var(--lift)); }
+  .outpost-desk-actions { inset: auto 11px 11px; }
+  .outpost-desk-intro { inset-inline: 13px; top: 14px; }
+}
+@media (max-height: 480px) {
+  .outpost-desk-stage { height: 280px; }
+  .outpost-desk-stage > div { --size: min(73cqw, 56svh, 320px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .outpost-desk-sequence { --desk-travel: 0px; }
+  .outpost-desk-stage { --hinge: 15deg; --pitch: -12deg; --yaw: 0deg; --wake: 1; --lift: 0px; }
+}
+</style>
+<style>
+/* The journal, portfolio, and tools share Outpost's existing workspace. */
+.main { display: block; }
+.sidebar > div:first-child { position: sticky; top: 76px; }
+.sidebar > div:nth-child(2) { display: none; }
+.side-nav a[aria-current="location"] { background: #e5c7ca12; border-color: #e5c7ca33; color: white; }
+.outpost-heading { margin: 0; font-size: clamp(28px, 4vw, 42px); line-height: 1; letter-spacing: -.055em; }
+.outpost-description { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
+.outpost-section { scroll-margin-top: 76px; }
+.outpost-section + .outpost-section { margin-top: clamp(34px, 5vw, 70px); }
+.outpost-section-header { margin-bottom: 16px; }
+.outpost-play-layout { display: grid; grid-template-columns: minmax(0,1fr) 280px; gap: 18px; align-items: start; }
+.outpost-play-layout .section-head { margin-top: 0; }
+.outpost-desk-sequence { --desk-travel: clamp(215px, 32svh, 350px); }
+.outpost-desk-stage { max-width: 1100px; }
+.outpost-desk-stage > div { --size: min(76cqw, 51svh, 375px); }
+.outpost-desk-sequence::after { height: var(--desk-travel); }
+
+.journal-header { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+.journal-header h1 { margin: 0; font-size: clamp(42px, 7vw, 86px); font-weight: 800; letter-spacing: -.05em; line-height: .94; }
+.journal-archive {
+  flex: none; display: inline-flex; align-items: center; gap: 7px;
+  padding: 9px 12px; border: 1px solid var(--line); border-radius: 6px;
+  font-weight: 700; font-size: 11px; transition: background var(--ease), border-color var(--ease);
+}
+.journal-archive:hover { border-color: var(--accent); background: #e5c7ca12; }
+.journal-shelf {
+  --notebook-width: clamp(182px, 23vw, 310px);
+  --notebook-pad: clamp(12px, 3vw, 34px);
+  --notebook-gap: clamp(16px, 2.8vw, 40px);
+  border: 1px solid var(--line); border-radius: var(--r); overflow: hidden;
+  background:
+    radial-gradient(ellipse at 45% 45%, #80546545, transparent 70%),
+    linear-gradient(#e5c7ca0d 1px, transparent 1px),
+    linear-gradient(90deg, #e5c7ca0d 1px, transparent 1px),
+    #392630;
+  background-size: auto, 20px 20px, 20px 20px, auto;
+}
+.notebook-track {
+  display: flex; gap: var(--notebook-gap);
+  overflow-x: auto; overscroll-behavior-inline: contain;
+  padding: clamp(24px, 4vw, 48px) var(--notebook-pad);
+  scroll-padding-inline: var(--notebook-pad); scroll-snap-type: x mandatory;
+  scrollbar-width: thin; scrollbar-color: #e5c7ca68 transparent;
+  list-style: none; margin: 0;
+  cursor: grab; -webkit-user-select: none; user-select: none;
+}
+.notebook-track.is-dragging { scroll-snap-type: none; scroll-behavior: auto; cursor: grabbing; }
+.notebook-item {
+  flex: 0 0 var(--notebook-width); min-width: 0;
+  scroll-snap-align: start; display: grid; container-type: inline-size;
+}
+.notebook {
+  --cover: #d8aeb9; --cover-ink: #33212b; --spine: #763a50;
+  --tilt: -4deg;
+  display: grid; grid-template-rows: auto 1fr auto; gap: 12px;
+  position: relative; z-index: 0; min-height: 0; aspect-ratio: 0.79;
+  padding: clamp(15px, 2.1vw, 27px) clamp(16px, 2vw, 28px) clamp(14px, 1.8vw, 23px) clamp(23px, 3vw, 42px);
+  border: 1px solid #fff2; border-radius: 4px 10px 8px 4px;
+  color: var(--cover-ink);
+  background:
+    repeating-linear-gradient(90deg, #fff0 0 3px, #79707910 3px 4px),
+    linear-gradient(145deg, #fff3, transparent 62%, #290f2233),
+    var(--cover);
+  box-shadow: 4px 6px 0 -1px #c1afb3, 7px 10px 0 -1px #6f4f5b, 10px 19px 22px #160e14aa;
+  transform: rotate(var(--tilt)) translateY(3px);
+  transition: transform 280ms cubic-bezier(.2,.7,.2,1), box-shadow 280ms ease;
+  -webkit-user-drag: none;
+}
+.notebook:hover, .notebook:focus-visible { z-index: 1; transform: translateY(-7px) rotate(0deg); box-shadow: 4px 6px 0 -1px #c1afb3, 7px 10px 0 -1px #6f4f5b, 10px 28px 28px #160e14aa; }
+.notebook::before {
+  content: ""; position: absolute; inset: 0 auto 0 0; width: clamp(11px, 1.5vw, 20px);
+  border-radius: 3px 0 0 3px; background: linear-gradient(90deg, #1e111c55, transparent 60%, #ffffff44), var(--spine);
+  box-shadow: 2px 0 #26121e25;
+}
+.notebook-item:nth-child(4n + 2) .notebook { --cover: #723747; --cover-ink: #fff5f4; --spine: #461b2b; --tilt: 3deg; }
+.notebook-item:nth-child(4n + 3) .notebook { --cover: #e0cebd; --cover-ink: #3a272d; --spine: #9f606c; --tilt: -2deg; }
+.notebook-item:nth-child(4n + 4) .notebook { --cover: #674b66; --cover-ink: #fff4f7; --spine: #412941; --tilt: 4deg; }
+.notebook-date {
+  justify-self: start; border-bottom: 1px solid currentColor; padding-bottom: 5px;
+  font-size: clamp(9px, 1vw, 11px); letter-spacing: .085em; text-transform: uppercase; font-weight: 680;
+}
+.notebook-title {
+  align-self: center; margin: 0; font-size: clamp(20px, 11cqw, 34px);
+  line-height: .97; letter-spacing: -.065em; font-weight: 800;
+  overflow-wrap: normal; text-wrap: balance;
+}
+.notebook-title.long-title { font-size: clamp(17px, 9.2cqw, 29px); line-height: 1.04; }
+.notebook-read {
+  display: flex; justify-content: space-between; align-items: center; gap: 5px;
+  border-top: 1px solid currentColor; padding-top: 9px;
+  font-size: clamp(10px, 1.05vw, 12px); line-height: 1.1; font-weight: 750;
+}
+.notebook-read span { font-size: 1.3em; }
+.journal-controls {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding: 10px var(--notebook-pad); border-top: 1px solid var(--line);
+  background: var(--shell);
+}
+.journal-controls p { margin: 0; color: var(--muted); font-size: 11px; }
+.journal-control-buttons { display: flex; gap: 7px; }
+.journal-controls button {
+  width: 37px; height: 36px; border: 1px solid var(--line); background: transparent;
+  border-radius: 6px; color: var(--accent); font-size: 17px; line-height: 1;
+}
+.journal-controls button:hover:not(:disabled) { background: var(--accent); color: var(--ink); }
+.journal-controls button:disabled { opacity: .42; cursor: default; }
+@media (min-width: 1400px) { .outpost-play-layout { grid-template-columns: minmax(0,1fr) 300px; gap: 22px; } }
+@media (max-width: 1120px) { .outpost-play-layout { grid-template-columns: minmax(0,1fr) 260px; gap: 12px; } }
+@media (max-width: 900px) { .outpost-play-layout { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 600px) {
+  .sidebar > div:first-child { position: static; }
+  .journal-header { align-items: start; flex-direction: column; gap: 12px; }
+  .journal-header h1 { font-size: clamp(42px, 12vw, 64px); }
+  .journal-shelf { --notebook-width: min(63vw, 237px); --notebook-pad: 17px; }
+  .outpost-desk-sequence { --desk-travel: 235px; }
+  .outpost-desk-stage > div { --size: min(80cqw, 45svh, 365px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .outpost-desk-sequence { --desk-travel: 0px; }
+  .notebook:hover, .notebook:focus-visible { transform: none; }
+}
+
+#studio { display: block; scroll-margin-top: 76px; }
+.outpost-play .section-head h3 { font-size: 14px; margin: 0; }
+</style>
+<style>
+.tool-card.is-unavailable:hover { transform: none; background: var(--panel); border-color: var(--line); }
+</style>
+<style>
+/* Workbench transformation */
+body { overflow-x: clip; }
+.outpost-desk-sequence {
+  --desk-sticky-top: 58px;
+  --desk-travel: clamp(760px, 130svh, 1450px);
+  --workspace-offset: 214px;
+}
+.outpost-desk-stage {
+  max-width: none;
+  width: 100vw;
+  margin-inline-start: calc((100% - 100vw - var(--workspace-offset)) / 2);
+  height: calc(100svh - var(--desk-sticky-top));
+  min-height: 300px;
+  border: 0;
+  border-radius: 0;
+  z-index: 9;
+  color: var(--fg);
+  background: #291c25;
+  --desk-drawing: 1;
+  --desk-metal: 0;
+  --desk-wire: 1;
+  --desk-drift-x: 0px;
+  --desk-drift-y: 0px;
+  --desk-scale: .5;
+}
+.outpost-desk-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 51% 64%, #795064 0, #492e40 33%, #281b25 75%);
+  opacity: var(--desk-metal);
+}
+.outpost-desk-stage .outpost-desk-scene {
+  --size: min(68cqw, 75svh, 740px);
+  opacity: var(--desk-metal);
+  perspective: max(760px, 112cqw);
+  perspective-origin: 50% 62%;
+}
+.outpost-desk-stage .outpost-desk-computer {
+  top: 71%;
+  transform: translate(calc(-50% + var(--desk-drift-x)), var(--desk-drift-y))
+    scale(var(--desk-scale)) rotateX(var(--pitch)) rotateY(var(--yaw));
+}
+.outpost-desk-stage .outpost-desk-shadow {
+  top: 80%;
+  opacity: var(--desk-metal);
+  transform: translate(calc(-50% + var(--desk-drift-x)), var(--desk-drift-y))
+    scale(var(--desk-scale));
+}
+.outpost-desk-stage .outpost-desk-intro {
+  inset-inline: clamp(15px, 5vw, 70px);
+  top: clamp(16px, 4.4svh, 46px);
+  opacity: var(--desk-drawing);
+}
+.outpost-desk-stage .outpost-desk-intro h3 { font-size: clamp(19px, 3vw, 37px); }
+.desk-sketch-surface {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: var(--desk-drawing);
+  background:
+    radial-gradient(ellipse, #593a4b66, transparent 75%),
+    linear-gradient(#e5c7ca16 1px, transparent 1px),
+    linear-gradient(90deg, #e5c7ca16 1px, transparent 1px),
+    linear-gradient(#e5c7ca0a 1px, transparent 1px),
+    linear-gradient(90deg, #e5c7ca0a 1px, transparent 1px);
+  background-size: auto, 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+  background-position: center;
+}
+.outpost-desk-stage .outpost-desk-screen-preview {
+  filter: blur(20px) brightness(.65);
+}
+.outpost-desk-stage .outpost-desk-screen-button {
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: #120b1660;
+  border: 0;
+  text-align: center;
+}
+.desk-dive-label {
+  display: inline-flex;
+  gap: .55em;
+  align-items: center;
+  background: #261c2ae8;
+  border: 1px solid #e5c7cad4;
+  padding: .75em 1.05em;
+  border-radius: 6px;
+  font-size: clamp(13px, 2.3cqw, 24px);
+  font-weight: 760;
+  box-shadow: 0 10px 30px #14081265;
+}
+.outpost-desk-screen-button:hover .desk-dive-label,
+.outpost-desk-screen-button:focus-visible .desk-dive-label { color: var(--ink); background: var(--accent); }
+.outpost-desk-stage .outpost-desk-actions { inset: auto clamp(15px, 5vw, 70px) clamp(13px, 4svh, 36px); }
+.outpost-desk-stage .outpost-desk-hint { font-size: 12px; }
+.outpost-desk-stage.desk-awake .outpost-desk-enter:not(:focus-visible) {
+  background: transparent; border-color: var(--line); color: var(--accent);
+}
+@media (max-width: 1120px) { .outpost-desk-sequence { --workspace-offset: 178px; } }
+@media (max-width: 900px) { .outpost-desk-sequence { --workspace-offset: 58px; } }
+@media (max-width: 600px) {
+  .outpost-desk-sequence {
+    --workspace-offset: 0px; --desk-sticky-top: 54px;
+    --desk-travel: clamp(630px, 115svh, 980px);
+  }
+  .outpost-desk-stage { height: calc(100svh - 106px); }
+  .outpost-desk-stage .outpost-desk-scene { --size: min(84cqw, 62svh, 510px); }
+  .outpost-desk-stage .outpost-desk-computer { top: 64%; }
+  .outpost-desk-stage .outpost-desk-shadow { top: 72%; }
+}
+@media (max-height: 480px) and (min-width: 601px) {
+  .outpost-desk-stage { min-height: 235px; }
+  .outpost-desk-stage .outpost-desk-scene { --size: min(57cqw, 64svh, 430px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .outpost-desk-sequence { --desk-travel: 0px; }
+  .outpost-desk-stage { --desk-drawing: 0; --desk-metal: 1; --desk-scale: 1; }
+}
+</style>
+<style>
+
+.outpost-desk-stage .desk-wire-scene { opacity: var(--desk-wire); }
+.desk-wire-scene .outpost-desk-shadow { display: none; }
+.desk-wire-scene .outpost-desk-deck-top,
+.desk-wire-scene .outpost-desk-lid-back,
+.desk-wire-scene .outpost-desk-lid-front {
+  background: #65465d;
+  border: 1.5px solid #f9dcdf;
+  box-shadow: inset 0 0 0 2px #e5c7ca43;
+}
+.desk-wire-scene .outpost-desk-deck-bottom,
+.desk-wire-scene .outpost-desk-front,
+.desk-wire-scene .outpost-desk-side {
+  background: #3a2636;
+  box-shadow: inset 0 0 0 1px #e5c7ca;
+}
+.desk-wire-scene .outpost-desk-trackpad {
+  background: #a1748f56;
+  box-shadow: inset 0 0 0 1px #e5c7ca;
+}
+.desk-wire-scene .outpost-desk-keyboard,
+.desk-wire-scene .outpost-desk-hinge-bar {
+  background: #221821;
+  box-shadow: 0 0 0 1px #dfbec5;
+}
+.desk-wire-scene .outpost-desk-key {
+  color: #f7dce1;
+  background: #54394d;
+  box-shadow: inset 0 0 0 .7px #dfbec5;
+}
+.desk-wire-scene .outpost-desk-glass {
+  background:
+    linear-gradient(#e5c7ca14 1px, transparent 1px),
+    linear-gradient(90deg, #e5c7ca14 1px, transparent 1px),
+    #39283c;
+  background-size: 20px 20px;
+  box-shadow: inset 0 0 0 1px #e5c7ca;
+}
+.desk-wire-scene .outpost-desk-notch { background: #64475f; border: 1px solid #e5c7ca; }
+.desk-wire-scene .outpost-desk-notch::after { background: #e5c7ca; }
+.desk-wire-scene .outpost-desk-front::after { background: #e5c7ca; }
+</style>
 </head>
 <body>
 <div class="app">
 <header class="topbar">
-  <a class="brand" href="#home" aria-label="thereisfarq home"><img src="./wordk.svg" alt="thereisfarq"><span class="brand-divider"></span><span class="brand-sub">Design tools</span></a>
-  <div class="top-actions"><span class="local-pill"><span class="dot"></span>Made for the details</span><a class="top-link" href="#play" id="topLaunch">Play the game <span aria-hidden="true">↗</span></a></div>
+  <a class="brand" href="#home" aria-label="thereisfarq home"><img src="https://thereisfarq.github.io/wordk.svg" alt="thereisfarq"><span class="brand-divider"></span><span class="brand-sub">Outpost</span></a>
+  <div class="top-actions"><a class="top-link" href="#play" id="topLaunch">Play the game <span aria-hidden="true">↗</span></a></div>
 </header>
 <aside class="sidebar" aria-label="Main navigation">
-  <div><div class="side-label">Workspace</div><nav class="side-nav">
-    <a class="active" href="#home" aria-label="All tools"><span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span><span class="nav-text">All tools</span><span class="side-count">05</span></a>
-    <a href="#play" id="playgroundNav"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M8 5h8l5 14H3L8 5Z"/><path d="M9 12h6M12 9v6"/></svg></span><span class="nav-text">Playground</span></a>
-    <a href="#studio" id="studioNav"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg></span><span class="nav-text">Studio</span></a>
+  <div><nav class="side-nav" aria-label="Outpost sections">
+    <a data-outpost-section href="#journal" aria-label="Journal"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18m3-12h4m-4 4h4"/></svg></span><span class="nav-text">Journal</span></a>
+    <a data-outpost-section href="#work" aria-label="Work"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></span><span class="nav-text">Work</span></a>
+    <a data-outpost-section href="#play" aria-label="Play"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5h8l5 14H3L8 5Z"/><path d="M9 12h6m-3-3v6"/></svg></span><span class="nav-text">Play</span></a>
   </nav></div>
-  <div><div class="side-label">Elsewhere</div><nav class="side-nav">
-    <a href="https://thereisfarq.substack.com/" target="_blank" rel="noopener noreferrer"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M5 5h14M5 9h14M5 13h9M5 17h14"/></svg></span><span class="nav-text">Journal</span></a>
-    <a href="https://ig.me/m/thereisfarq" target="_blank" rel="noopener noreferrer"><span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></span><span class="nav-text">Instagram</span></a>
-  </nav></div>
-  <div class="sidebar-bottom"><strong>thereisfarq</strong>Little tools for the people who notice the little things.<br><a href="https://www.thereisfarq.in" target="_blank" rel="noopener noreferrer">Visit the studio ↗</a></div>
+  <div class="sidebar-bottom"><strong>Farq Outpost</strong>Writing, work, and tools from Farq Studio.</div>
 </aside>
 <main class="main" id="home">
-<section class="canvas" aria-label="Design tools workspace">
-  <div class="crumbs"><span>thereisfarq</span><span class="slash">/</span><strong>Workspace</strong><span class="slash">/</span><span>All tools</span></div>
-  <div class="hero">
-    <div><p class="eyebrow">A tiny toolbox for design-minded people</p><h1>Make the small<br>things <span>matter.</span></h1><p class="hero-copy">Useful, playful tools for the details that make good design feel great. No clutter. No account. Just get in and make something.</p></div>
-    <div class="hero-stats"><span class="stat-chip"><b>06</b> tools</span><span class="stat-chip">Browser-first</span><span class="stat-chip">Free to use</span></div>
-  </div>
-  <div class="section-head" id="tools"><h2>Tools for your next good idea</h2><p>Pick a tool to get started <span class="kbd">↵</span></p></div>
+  <section class="outpost-section journal" id="journal" aria-labelledby="journal-title">
+    <header class="journal-header">
+      <div>
+        <h1 id="journal-title">Farq Journal</h1>
+        <p class="outpost-description">Essays on design, culture, and the way we make things.</p>
+      </div>
+      <a class="journal-archive" href="https://thereisfarq.substack.com/archive">View all on Substack <span aria-hidden="true">↗</span></a>
+    </header>
+    <div class="journal-shelf">
+      <ul class="notebook-track" id="notebooks" aria-label="Farq Journal posts">
+
+          <li class="notebook-item">
+            <a class="notebook" href="https://thereisfarq.substack.com/p/the-lies-we-live-stories" draggable="false">
+              <time class="notebook-date" datetime="2026-11-24">24 Nov 2026</time>
+              <h2 class="notebook-title">The Lies We Live : Stories</h2>
+              <div class="notebook-read">Read on Substack <span aria-hidden="true">↗</span></div>
+            </a>
+          </li>
+          <li class="notebook-item">
+            <a class="notebook" href="https://thereisfarq.substack.com/p/performative-conversation" draggable="false">
+              <time class="notebook-date" datetime="2026-10-09">09 Oct 2026</time>
+              <h2 class="notebook-title">Performative Conversation</h2>
+              <div class="notebook-read">Read on Substack <span aria-hidden="true">↗</span></div>
+            </a>
+          </li>
+          <li class="notebook-item">
+            <a class="notebook" href="https://thereisfarq.substack.com/p/branding-a-moo-point" draggable="false">
+              <time class="notebook-date" datetime="2026-10-07">07 Oct 2026</time>
+              <h2 class="notebook-title">Branding: A Moo Point?</h2>
+              <div class="notebook-read">Read on Substack <span aria-hidden="true">↗</span></div>
+            </a>
+          </li>
+          <li class="notebook-item">
+            <a class="notebook" href="https://thereisfarq.substack.com/p/shut-up-i-know-what-i-like-i-just" draggable="false">
+              <time class="notebook-date" datetime="2026-10-04">04 Oct 2026</time>
+              <h2 class="notebook-title long-title">“Shut up! I know what I like, I just don’t know what I want....”</h2>
+              <div class="notebook-read">Read on Substack <span aria-hidden="true">↗</span></div>
+            </a>
+          </li>
+          <li class="notebook-item">
+            <a class="notebook" href="https://thereisfarq.substack.com/p/and-then-there-were-dumb-moths" draggable="false">
+              <time class="notebook-date" datetime="2026-09-30">30 Sep 2026</time>
+              <h2 class="notebook-title long-title">...and then there were Dumb Moths</h2>
+              <div class="notebook-read">Read on Substack <span aria-hidden="true">↗</span></div>
+            </a>
+          </li>
+          <li class="notebook-item">
+            <a class="notebook" href="https://thereisfarq.substack.com/p/your-problem-statement-has-a-salt" draggable="false">
+              <time class="notebook-date" datetime="2026-05-16">16 May 2026</time>
+              <h2 class="notebook-title long-title">Your Problem Statement Has a Salt Problem</h2>
+              <div class="notebook-read">Read on Substack <span aria-hidden="true">↗</span></div>
+            </a>
+          </li>
+          <li class="notebook-item">
+            <a class="notebook" href="https://thereisfarq.substack.com/p/eyeballs-the-inflating-currency" draggable="false">
+              <time class="notebook-date" datetime="2025-12-21">21 Dec 2025</time>
+              <h2 class="notebook-title long-title">Eyeballs: The Inflating Currency</h2>
+              <div class="notebook-read">Read on Substack <span aria-hidden="true">↗</span></div>
+            </a>
+          </li>
+          <li class="notebook-item">
+            <a class="notebook" href="https://thereisfarq.substack.com/p/coming-soon" draggable="false">
+              <time class="notebook-date" datetime="2025-12-20">20 Dec 2025</time>
+              <h2 class="notebook-title">Lessgoooooo....</h2>
+              <div class="notebook-read">Read on Substack <span aria-hidden="true">↗</span></div>
+            </a>
+          </li>
+      </ul>
+      <div class="journal-controls">
+        <p>Browse the notebooks</p>
+        <div class="journal-control-buttons">
+          <button id="notebook-prev" type="button" aria-label="Previous notebook" aria-controls="notebooks">←</button>
+          <button id="notebook-next" type="button" aria-label="Next notebook" aria-controls="notebooks">→</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="outpost-section outpost-work" id="work" aria-labelledby="work-title">
+    <header class="outpost-section-header">
+      <span id="studio" aria-hidden="true"></span>
+      <h2 class="outpost-heading" id="work-title">Work</h2>
+      <p class="outpost-description">Selected projects from the studio.</p>
+    </header>
+  <div class="outpost-desk-sequence" id="outpost-desk-sequence">
+  <section class="outpost-desk-stage" id="outpost-desk-stage" aria-labelledby="outpost-desk-title">
+    <div class="outpost-desk-intro">
+      <h3 id="outpost-desk-title">The studio desk</h3>
+      <p>Scroll from the sketch into the studio portfolio.</p>
+    </div>
+    <canvas class="desk-sketch-surface" id="desk-sketch" aria-hidden="true"></canvas>
+    <div class="outpost-desk-scene">
+      <div class="outpost-desk-shadow" aria-hidden="true"></div>
+      <div class="outpost-desk-computer">
+        <div class="outpost-desk-deck" aria-hidden="true">
+          <div class="outpost-desk-deck-bottom"></div>
+          <div class="outpost-desk-deck-top">
+            <div class="outpost-desk-hinge-bar"></div>
+            <div class="outpost-desk-keyboard" id="outpost-desk-keyboard"></div>
+            <div class="outpost-desk-trackpad"></div>
+          </div>
+          <div class="outpost-desk-front"></div><div class="outpost-desk-side outpost-desk-left"></div><div class="outpost-desk-side outpost-desk-right"></div>
+        </div>
+        <div class="outpost-desk-lid">
+          <div class="outpost-desk-lid-back" aria-hidden="true"></div>
+          <div class="outpost-desk-lid-front">
+            <div class="outpost-desk-glass" id="outpost-desk-glass">
+              <iframe class="outpost-desk-screen-preview" id="outpost-desk-preview" title="Farq desktop preview" tabindex="-1" inert aria-hidden="true"></iframe>
+              <span class="outpost-desk-notch" aria-hidden="true"></span>
+              <button class="outpost-desk-screen-button" id="outpost-desk-screen-button" type="button" aria-label="Click to dive in and open the Farq Studio portfolio" hidden><span class="desk-dive-label">Click to dive in <span aria-hidden="true">↗</span></span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="outpost-desk-actions">
+      <p class="outpost-desk-hint" id="outpost-desk-hint">Scroll to explore ↓</p>
+      <a class="outpost-desk-enter" id="outpost-desk-enter" href="https://www.thereisfarq.in/" aria-haspopup="dialog">Skip to portfolio <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+</div>
+
+    <div class="bottom-links">
+      <a class="bottom-link" href="https://ig.me/m/thereisfarq"><span><strong>Ghulaam card deck</strong><span>Ask Farq Studio about the deck</span></span><i aria-hidden="true">↗</i></a>
+    </div>
+  </section>
+
+  <section class="outpost-section outpost-play" id="play" aria-labelledby="play-title">
+    <header class="outpost-section-header">
+      <h2 class="outpost-heading" id="play-title">Play</h2>
+      <p class="outpost-description">Free browser tools and a game for the detail-obsessed.</p>
+    </header>
+    <div class="outpost-play-layout">
+      <div>
+        <div class="section-head" id="tools"><h3>Design tools</h3></div>
   <div class="tool-grid">
     <a class="tool-card" href="https://thereisfarq.github.io/bento/" aria-label="Open Bento — instant image grids">
       <div class="card-preview"><div class="preview-bento" aria-hidden="true"><span></span><span></span><span></span><span></span></div></div>
@@ -122,30 +747,27 @@ button,a{font:inherit}a{color:inherit;text-decoration:none}button{color:inherit;
       <div class="card-preview"><div class="preview-stamp" aria-hidden="true"><div class="stamp-mark">S</div><div class="stamp-lines"><span></span><span></span><span></span></div></div></div>
       <div class="card-info"><div class="card-titleline"><span class="card-title">Stamp</span><span class="card-arrow">↗</span></div><p class="card-description">Stress-test logos and export a tidy, production-ready asset kit.</p><div class="card-meta"><span class="tag">Logo toolkit</span><span class="tag free">Free</span></div></div>
     </a>
-    <a class="tool-card" href="https://thereisfarq.github.io/decibel/" aria-label="Open Decibel — audio conversion and stem separation">
+    <article class="tool-card is-unavailable" aria-label="Decibel, unavailable">
       <div class="card-preview"><div class="preview-wave" aria-hidden="true"><div class="wave-bars"><i style="--h:10px"></i><i style="--h:54.624916470361086px"></i><i style="--h:21.499349591207405px"></i><i style="--h:51.66166070474796px"></i><i style="--h:32.235100801237365px"></i><i style="--h:45.93192006805706px"></i><i style="--h:41.4943609417094px"></i><i style="--h:37.8161700506665px"></i><i style="--h:48.66228166854231px"></i><i style="--h:27.853325790877616px"></i><i style="--h:53.262887134580055px"></i><i style="--h:16.704956161638947px"></i><i style="--h:54.99068050642011px"></i><i style="--h:14.88864679408343px"></i><i style="--h:53.73093005847385px"></i><i style="--h:26.157625930997572px"></i><i style="--h:49.56728777428259px"></i><i style="--h:36.353680298843386px"></i><i style="--h:42.77623455242181px"></i><i style="--h:44.79975503047993px"></i><i style="--h:33.80872087540107px"></i><i style="--h:50.935000232508635px"></i><i style="--h:23.26022206751159px"></i><i style="--h:54.352013445578486px"></i><i style="--h:11.831196580743919px"></i><i style="--h:54.82389264038173px"></i><i style="--h:19.71942697846977px"></i><i style="--h:52.31930333261527px"></i></div><div class="wave-label">AUDIO / 01</div></div></div>
-      <div class="card-info"><div class="card-titleline"><span class="card-title">Decibel</span><span class="card-arrow">↗</span></div><p class="card-description">Convert media and split a mix into individual stems.</p><div class="card-meta"><span class="tag">Audio studio</span><span class="tag free">Free</span></div></div>
-    </a>
+      <div class="card-info"><div class="card-titleline"><span class="card-title">Decibel</span></div><p class="card-description">Convert media and split a mix into individual stems.</p><div class="card-meta"><span class="tag">Audio studio</span><span class="tag">Unavailable</span></div></div>
+    </article>
   </div>
-  <div class="section-head" id="studio"><h2>Outside the toolbox</h2><p>A little more from the studio</p></div>
-  <div class="bottom-links">
-    <a class="bottom-link" href="https://ig.me/m/thereisfarq" target="_blank" rel="noopener noreferrer"><span><strong>Ghulaam Card Deck</strong><span>A card deck by thereisfarq</span></span><i>↗</i></a>
-    <a class="bottom-link" href="https://thereisfarq.substack.com/" target="_blank" rel="noopener noreferrer"><span><strong>Journal / Blog</strong><span>Thoughts, experiments & stories</span></span><i>↗</i></a>
-  </div>
-  <footer class="footer"><span>Made with an unreasonable amount of care.</span><span><a href="https://www.thereisfarq.in" target="_blank" rel="noopener noreferrer">thereisfarq.in ↗</a></span></footer>
-</section>
-<aside class="side-panel game-teaser" id="play" aria-label="Spot the difference game">
+
+      </div>
+<aside class="side-panel game-teaser" aria-label="Spot the difference game">
   <div class="side-panel-head"><h2>The Difference Game</h2><span class="panel-kicker">Endless mode</span></div>
   <div class="teaser-art" aria-hidden="true"><div class="teaser-tile tile-a"><span></span><i></i><b></b><em></em></div><div class="teaser-tile tile-b"><span></span><i></i><b></b><em></em></div><div class="teaser-spark">≠</div></div>
   <div class="game-body">
     <div class="game-eyebrow"><span class="dot"></span> A game about noticing</div>
-    <h2 class="game-title">Same same.<br><span class="teaser-accent">But different.</span></h2>
-    <p class="game-description">Two scenes. A handful of tiny changes. Find every difference before your streak cools off. New compositions, new details, no final round.</p>
+    <h2 class="game-title">Find five<br><span class="teaser-accent">differences.</span></h2>
+    <p class="game-description">Compare two scenes and find five changes before time runs out. Each round gives you a new pair.</p>
     <div class="teaser-stats"><span><b>∞</b> rounds</span><span><b>5</b> differences per scene</span><span><b>0</b> repeats by design</span></div>
     <button type="button" class="launch-game" id="launchGame">Play the Difference Game <span aria-hidden="true">↗</span></button>
-    <p class="teaser-note">Built for your eyes, not your reflexes.</p>
   </div>
 </aside>
+    </div>
+  </section>
+  <footer class="footer"><span>Farq Outpost by Farq Studio</span><a href="https://www.thereisfarq.in/">Visit Farq Studio ↗</a></footer>
 </main>
 </div>
 <div class="difference-overlay" id="differenceOverlay" role="dialog" aria-modal="true" aria-labelledby="differenceTitle" aria-hidden="true">
@@ -346,12 +968,6 @@ button,a{font:inherit}a{color:inherit;text-decoration:none}button{color:inherit;
     if(document.fullscreenElement){try{await document.exitFullscreen()}catch(e){}}
   }
   launchButtons.forEach(b=>{if(b)b.addEventListener('click',e=>{e.preventDefault();launch()})});
-  const playgroundNav=document.getElementById('playgroundNav');
-  if(playgroundNav)playgroundNav.addEventListener('click',e=>{e.preventDefault();launch()});
-  const studioNav=document.getElementById('studioNav');
-  if(studioNav)studioNav.addEventListener('click',e=>{e.preventDefault();const target=document.getElementById('studio');if(target){target.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});history.replaceState(null,'','#studio');}});
-  const toolsNav=document.querySelector('.side-nav a[href="#home"]');
-  if(toolsNav)toolsNav.addEventListener('click',e=>{e.preventDefault();const target=document.getElementById('tools');if(target){target.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});history.replaceState(null,'','#tools');}});
   closeButton.addEventListener('click',close);
   overlay.addEventListener('click',e=>{if(e.target===overlay)close()});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('is-open'))close()});
@@ -371,5 +987,444 @@ button,a{font:inherit}a{color:inherit;text-decoration:none}button{color:inherit;
 </script>
 
 
+<dialog class="outpost-desk-desktop" id="outpost-desk-desktop" aria-label="Farq Studio portfolio">
+  <header>
+    <button class="outpost-desk-exit" id="outpost-desk-exit" type="button" autofocus>← Back to Outpost</button>
+    <a class="outpost-desk-direct" id="outpost-desk-direct" href="https://www.thereisfarq.in/" target="_blank" rel="noopener">Open in new tab ↗</a>
+  </header>
+  <iframe class="outpost-desk-desktop-frame" id="outpost-desk-desktop-frame" title="Interactive Farq Studio portfolio" allow="fullscreen"></iframe>
+</dialog>
+<script>
+(() => {
+const sequence = document.querySelector('#outpost-desk-sequence');
+const stage = document.querySelector('#outpost-desk-stage');
+const glass = document.querySelector('#outpost-desk-glass');
+const preview = document.querySelector('#outpost-desk-preview');
+const enter = document.querySelector('#outpost-desk-enter');
+const screenButton = document.querySelector('#outpost-desk-screen-button');
+const hint = document.querySelector('#outpost-desk-hint');
+const desktop = document.querySelector('#outpost-desk-desktop');
+const desktopFrame = document.querySelector('#outpost-desk-desktop-frame');
+const exit = document.querySelector('#outpost-desk-exit');
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const desktopURL = enter.href;
+
+const rows = [
+  'esc|◉|☀|▦|⌕|♩|◐|◀|▶|▶▶|◁|−|+|●',
+  '`|1|2|3|4|5|6|7|8|9|0|−|=|delete:1.65',
+  'tab:1.35|Q|W|E|R|T|Y|U|I|O|P|[|]|\\:1.3',
+  'caps:1.7|A|S|D|F|G|H|J|K|L|;|\'|return:1.95',
+  'shift:2.25|Z|X|C|V|B|N|M|,|.|/|shift:2.15',
+  'fn|⌃|⌥|⌘:1.1| :5.5|⌘:1.1|⌥|←|↕|→'
+];
+const keyboard = document.querySelector('#outpost-desk-keyboard');
+for (const labels of rows) {
+  const row = document.createElement('div');
+  row.className = 'outpost-desk-row';
+  for (const field of labels.split('|')) {
+    const [label, width = '1'] = field.split(':');
+    const key = document.createElement('span');
+    key.className = 'outpost-desk-key';
+    key.textContent = label;
+    key.style.flexGrow = width;
+    key.style.flexBasis = '0';
+    row.append(key);
+  }
+  keyboard.append(row);
+}
+
+const clamp = (value) => Math.min(1, Math.max(0, value));
+const smooth = (start, end, value) => {
+  const t = clamp((value - start) / (end - start));
+  return t * t * (3 - 2 * t);
+};
+const realScene = stage.querySelector('.outpost-desk-scene');
+const computer = realScene.querySelector('.outpost-desk-computer');
+const wireScene = realScene.cloneNode(true);
+wireScene.classList.add('desk-wire-scene');
+wireScene.setAttribute('aria-hidden', 'true');
+wireScene.querySelectorAll('iframe, button').forEach((element) => element.remove());
+wireScene.querySelectorAll('[id]').forEach((element) => element.removeAttribute('id'));
+realScene.before(wireScene);
+
+const sketch = document.getElementById('desk-sketch');
+const pen = sketch.getContext('2d');
+let sketchWidth = 0;
+let sketchHeight = 0;
+let sketchScale = 1;
+
+function resizeSketch() {
+  sketchWidth = stage.clientWidth;
+  sketchHeight = stage.clientHeight;
+  sketchScale = Math.min(sketchWidth / 1200, sketchHeight / 770);
+  const ratio = Math.min(devicePixelRatio || 1, 2);
+  const width = Math.max(1, Math.round(sketchWidth * ratio));
+  const height = Math.max(1, Math.round(sketchHeight * ratio));
+  if (sketch.width !== width || sketch.height !== height) {
+    sketch.width = width;
+    sketch.height = height;
+  }
+}
+
+function trace(points, fill, close = true) {
+  pen.beginPath();
+  points.forEach(([x, y], i) => i ? pen.lineTo(x, y) : pen.moveTo(x, y));
+  if (close) pen.closePath();
+  if (fill) {
+    pen.fillStyle = fill;
+    pen.fill();
+  }
+  pen.stroke();
+}
+function line(...points) { trace(points, undefined, false); }
+function rounded(x, y, w, h, round, fill) {
+  pen.beginPath();
+  pen.roundRect(x, y, w, h, round);
+  if (fill) {
+    pen.fillStyle = fill;
+    pen.fill();
+  }
+  pen.stroke();
+}
+function ellipse(x, y, rx, ry, fill) {
+  pen.beginPath();
+  pen.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
+  if (fill) {
+    pen.fillStyle = fill;
+    pen.fill();
+  }
+  pen.stroke();
+}
+function deskSketch() {
+  if (!pen || !sketchWidth || !sketchHeight) return;
+  const pixelRatio = sketch.width / sketchWidth;
+  const s = sketchScale;
+  pen.setTransform(1, 0, 0, 1, 0, 0);
+  pen.clearRect(0, 0, sketch.width, sketch.height);
+  pen.setTransform(
+    s * pixelRatio, 0, 0, s * pixelRatio,
+    (sketchWidth - s * 1200) / 2 * pixelRatio,
+    (sketchHeight - s * 770) / 2 * pixelRatio
+  );
+  pen.lineWidth = 1.8;
+  pen.lineCap = 'round';
+  pen.lineJoin = 'round';
+  pen.strokeStyle = '#e5c7ca88';
+  const surface = '#c4819c16';
+  const paper = '#e5c7ca16';
+  const dark = '#29192370';
+
+  // Desk and monitor riser
+  trace([[205, 476], [954, 476], [1120, 713], [73, 713]], surface);
+  trace([[73, 713], [1120, 713], [1112, 735], [79, 735]], dark);
+  line([93, 726], [1097, 726]);
+  line([160, 735], [145, 765], [169, 765], [185, 735]);
+  line([1024, 735], [1040, 765], [1066, 765], [1052, 735]);
+  trace([[494, 433], [926, 433], [976, 494], [460, 494]], paper);
+  trace([[460, 494], [976, 494], [970, 507], [465, 507]], dark);
+  line([492, 508], [487, 558], [504, 558], [509, 508]);
+  line([936, 508], [946, 558], [961, 558], [953, 508]);
+
+  // Lamp and its brass stem, drawn without photographic content.
+  pen.strokeStyle = '#e5c7cadd';
+  trace([[244, 125], [371, 125], [424, 273], [196, 273]], '#f1cac225');
+  ellipse(307.5, 127, 63, 10, surface);
+  pen.beginPath();
+  pen.ellipse(310, 273, 114, 13, 0, 0, Math.PI);
+  pen.stroke();
+  line([253, 136], [213, 266]);
+  line([357, 136], [403, 266]);
+  line([303, 286], [303, 373]);
+  line([316, 285], [316, 373]);
+  ellipse(310, 382, 45, 9, surface);
+  line([265, 379], [265, 389], [355, 389], [355, 379]);
+
+  // Monitor, stand and display grid without the contents of the photographed screen.
+  rounded(508, 126, 454, 253, 8, dark);
+  rounded(522, 139, 426, 225, 3, '#e5c7ca0c');
+  line([522, 170], [948, 170]);
+  for (let col = 0; col < 3; col++) {
+    const x = 546 + col * 126;
+    rounded(x, 194, 103, 120, 4, surface);
+    line([x + 14, 221], [x + 76, 221]);
+    line([x + 14, 231], [x + 65, 231]);
+    line([x + 14, 284], [x + 53, 284]);
+  }
+  line([705, 380], [705, 413], [679, 430], [794, 430], [768, 413], [768, 380]);
+  line([705, 413], [768, 413]);
+
+  // Camera, phone stand, mug, and cables to the right of the MacBook.
+  pen.strokeStyle = '#e5c7caaa';
+  rounded(798, 394, 107, 54, 8, dark);
+  trace([[825, 394], [832, 381], [869, 381], [875, 394]], surface, false);
+  ellipse(864, 422, 25, 25, surface);
+  ellipse(864, 422, 18, 18);
+  ellipse(864, 422, 10, 10, dark);
+  rounded(804, 402, 14, 8, 2);
+  trace([[705, 454], [737, 407], [760, 454]], surface);
+  line([706, 454], [771, 454], [766, 465], [703, 465], [706, 454]);
+  rounded(730, 550, 147, 53, 13, dark);
+  line([748, 562], [861, 562]);
+  pen.beginPath();
+  pen.moveTo(750, 516);
+  pen.bezierCurveTo(775, 597, 908, 514, 940, 614);
+  pen.bezierCurveTo(950, 665, 850, 677, 893, 703);
+  pen.stroke();
+  pen.beginPath();
+  pen.moveTo(513, 596);
+  pen.bezierCurveTo(600, 651, 636, 609, 691, 642);
+  pen.stroke();
+  ellipse(935, 626, 44, 13, paper);
+  line([891, 625], [902, 693], [968, 693], [979, 625]);
+  pen.beginPath();
+  pen.moveTo(977, 642);
+  pen.bezierCurveTo(1015, 633, 1011, 681, 973, 679);
+  pen.stroke();
+  ellipse(935, 697, 47, 9);
+
+  // Fine cutting-mat ruler marks around the drawing.
+  pen.save();
+  pen.strokeStyle = '#e5c7ca55';
+  pen.lineWidth = 1;
+  line([107, 98], [1090, 98]);
+  line([107, 98], [107, 661]);
+  for (let x = 120; x <= 1090; x += 20) line([x, 98], [x, x % 100 === 20 ? 111 : 104]);
+  for (let y = 118; y <= 660; y += 20) line([107, y], [y % 100 === 18 ? 120 : 113, y]);
+  line([1003, 113], [1089, 191], [1089, 113], [1003, 113]);
+  line([1033, 113], [1089, 166]);
+  pen.restore();
+
+  if (sketchWidth > 690) {
+    pen.strokeStyle = '#e5c7ca9c';
+    pen.fillStyle = '#ecd3d9';
+    pen.font = '600 12px system-ui, sans-serif';
+    line([207, 190], [162, 190], [144, 206]);
+    pen.fillText('LAMP', 141, 227);
+    line([961, 264], [1019, 264], [1036, 247]);
+    pen.fillText('MONITOR', 1000, 238);
+    line([902, 407], [988, 407], [1003, 391]);
+    pen.fillText('CAMERA', 984, 382);
+  }
+}
+
+let frameRequest;
+let awake = false;
+let previousFocus = enter;
+let originalOverflow = '';
+let opening;
+let closing = false;
+
+function render() {
+  frameRequest = undefined;
+  const start = sequence.getBoundingClientRect().top + scrollY -
+    parseFloat(getComputedStyle(stage).top);
+  const pageEnd = document.documentElement.scrollHeight - innerHeight;
+  const distance = Math.min(sequence.offsetHeight - stage.offsetHeight, pageEnd - start);
+  const progress = reduceMotion.matches ? 1 : clamp((scrollY - start) / Math.max(1, distance));
+  const lid = smooth(.18, .71, progress);
+  const camera = smooth(.30, .71, progress);
+  const metal = smooth(.36, .60, progress);
+  const light = smooth(.51, .70, progress);
+  const drawing = 1 - smooth(.36, .64, progress);
+
+  stage.style.setProperty('--desk-drawing', drawing);
+  const deskHinge = (sketchHeight - sketchScale * 770) / 2 + 514 * sketchScale;
+  const initialScale = Math.min(.79, 335 * sketchScale / Math.max(1, computer.clientWidth));
+  stage.style.setProperty('--desk-metal', metal);
+  stage.style.setProperty('--desk-wire', 1 - metal);
+  stage.style.setProperty('--desk-drift-x', (-248 * sketchScale * (1 - camera)) + 'px');
+  stage.style.setProperty('--desk-drift-y', ((deskHinge - computer.offsetTop) * (1 - camera)) + 'px');
+  stage.style.setProperty('--desk-scale', initialScale + (1 - initialScale) * camera);
+  stage.style.setProperty('--hinge', (-37 + 52 * lid) + 'deg');
+  stage.style.setProperty('--pitch', (-26 + 14 * camera) + 'deg');
+  stage.style.setProperty('--yaw', (-16 + 16 * camera) + 'deg');
+  stage.style.setProperty('--wake', light);
+  const ready = progress >= .72;
+  if (ready !== awake) {
+    awake = ready;
+    screenButton.hidden = !ready;
+    hint.hidden = ready;
+    stage.classList.toggle('desk-awake', ready);
+  }
+}
+function schedule() {
+  if (frameRequest === undefined) frameRequest = requestAnimationFrame(render);
+}
+function scalePreview() {
+  const scale = Math.max(glass.clientWidth / 1280, glass.clientHeight / 832);
+  preview.style.transform = `scale(${scale})`;
+}
+new ResizeObserver(scalePreview).observe(glass);
+new ResizeObserver(() => {
+  resizeSketch();
+  deskSketch();
+  schedule();
+}).observe(stage);
+addEventListener('scroll', schedule, { passive: true });
+addEventListener('resize', schedule, { passive: true });
+reduceMotion.addEventListener('change', schedule);
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    preview.src = desktopURL;
+    observer.disconnect();
+  }, { rootMargin: '350px' });
+  observer.observe(sequence);
+} else {
+  preview.src = desktopURL;
+}
+resizeSketch();
+deskSketch();
+scalePreview();
+render();
+
+function screenPosition() {
+  const bounds = glass.getBoundingClientRect();
+  return {
+    transform: 'translate(' + bounds.left + 'px, ' + bounds.top + 'px) scale(' +
+      bounds.width / innerWidth + ', ' + bounds.height / innerHeight + ')',
+    borderRadius: '12px',
+    opacity: .72
+  };
+}
+const fullscreenPosition = { transform: 'none', borderRadius: '0px', opacity: 1 };
+function openDesktop(event) {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !desktop.showModal) return;
+  event.preventDefault();
+  if (desktop.open) return;
+  previousFocus = event.currentTarget;
+  const animate = awake && !reduceMotion.matches;
+  const from = animate ? screenPosition() : fullscreenPosition;
+  if (!desktopFrame.hasAttribute('src')) desktopFrame.src = desktopURL;
+  originalOverflow = document.documentElement.style.overflow;
+  document.documentElement.style.overflow = 'hidden';
+  desktop.showModal();
+  if (animate) {
+    opening = desktop.animate(
+      [from, fullscreenPosition],
+      { duration: 660, easing: 'cubic-bezier(.2,.75,.2,1)' }
+    );
+  }
+}
+async function closeDesktop() {
+  if (closing) return;
+  closing = true;
+  opening?.cancel();
+  if (awake && !reduceMotion.matches) {
+    await desktop.animate(
+      [fullscreenPosition, screenPosition()],
+      { duration: 340, easing: 'cubic-bezier(.4,0,.6,1)', fill: 'forwards' }
+    ).finished.catch(() => {});
+  }
+  desktop.close();
+}
+enter.addEventListener('click', openDesktop);
+screenButton.addEventListener('click', openDesktop);
+exit.addEventListener('click', closeDesktop);
+desktop.addEventListener('cancel', (event) => {
+  event.preventDefault();
+  closeDesktop();
+});
+desktop.addEventListener('close', () => {
+  for (const animation of desktop.getAnimations()) animation.cancel();
+  closing = false;
+  document.documentElement.style.overflow = originalOverflow;
+  (previousFocus.getClientRects().length ? previousFocus : enter).focus({ preventScroll: true });
+});
+})();
+</script>
+<script>
+(() => {
+  const track = document.getElementById('notebooks');
+  const previous = document.getElementById('notebook-prev');
+  const next = document.getElementById('notebook-next');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let pointer;
+  let lastDrag = -Infinity;
+
+  function updateControls() {
+    previous.disabled = track.scrollLeft < 2;
+    next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+  }
+
+  function step(direction) {
+    const [first, second] = track.children;
+    const distance = second.offsetLeft - first.offsetLeft;
+    track.scrollBy({ left: direction * distance, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+  }
+
+  previous.addEventListener('click', () => step(-1));
+  next.addEventListener('click', () => step(1));
+  track.addEventListener('scroll', updateControls, { passive: true });
+  new ResizeObserver(updateControls).observe(track);
+  updateControls();
+
+  track.addEventListener('keydown', (event) => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const direction = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+    if (!direction) return;
+    event.preventDefault();
+    const focused = event.target.closest('.notebook-item');
+    if (!focused) return step(direction);
+    const neighbor = direction < 0 ? focused.previousElementSibling : focused.nextElementSibling;
+    neighbor?.querySelector('a')?.focus({ preventScroll: true });
+    neighbor?.scrollIntoView({ behavior: reducedMotion.matches ? 'instant' : 'smooth', block: 'nearest', inline: 'center' });
+  });
+
+  track.addEventListener('pointerdown', (event) => {
+    if (event.pointerType !== 'mouse' || event.button !== 0) return;
+    pointer = { id: event.pointerId, x: event.clientX, position: track.scrollLeft, dragging: false };
+  });
+  track.addEventListener('pointermove', (event) => {
+    if (!pointer || pointer.id !== event.pointerId) return;
+    if (!(event.buttons & 1)) {
+      stopDrag(event);
+      return;
+    }
+    const distance = event.clientX - pointer.x;
+    if (!pointer.dragging && Math.abs(distance) >= 7) {
+      pointer.dragging = true;
+      track.setPointerCapture(event.pointerId);
+      track.classList.add('is-dragging');
+    }
+    if (pointer.dragging) track.scrollLeft = pointer.position - distance;
+  });
+  function stopDrag(event) {
+    if (!pointer || pointer.id !== event.pointerId) return;
+    if (pointer.dragging) lastDrag = performance.now();
+    pointer = undefined;
+    track.classList.remove('is-dragging');
+  }
+  track.addEventListener('pointerup', stopDrag);
+  track.addEventListener('pointercancel', stopDrag);
+  track.addEventListener('lostpointercapture', stopDrag);
+  track.addEventListener('pointerleave', (event) => {
+    if (pointer && !pointer.dragging) stopDrag(event);
+  });
+  track.addEventListener('click', (event) => {
+    if (event.detail && performance.now() - lastDrag < 200) event.preventDefault();
+  }, true);
+
+  const links = [...document.querySelectorAll('.side-nav a[data-outpost-section]')];
+  function markSection() {
+    const current = [...links].reverse().find((link) =>
+      document.querySelector(link.hash).getBoundingClientRect().top < 150
+    ) || links[0];
+    for (const link of links) {
+      if (link === current) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+  }
+  let scrollFrame;
+  addEventListener('scroll', () => {
+    if (scrollFrame) return;
+    scrollFrame = requestAnimationFrame(() => {
+      scrollFrame = null;
+      markSection();
+    });
+  }, { passive: true });
+  markSection();
+})();
+</script>
 </body>
 </html>
