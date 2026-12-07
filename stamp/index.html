@@ -74,7 +74,7 @@ main{background:transparent!important;color:#fff!important}
 </style>
 </head>
 <body>
-<header class="top"><div class="top-left"><a class="outpost-link" href="https://thereisfarq.github.io/" aria-label="Farq Outpost home"><span>Farq Outpost | All Tools</span><span class="outpost-arrow" aria-hidden="true">↗</span></a><a class="brand" href="../" aria-label="thereisfarq home"><img src="../stamp-logo.svg" alt="Stamp"></a></div><div class="topbar-right"><div class="topmeta">Browser-only · private</div><button class="btn primary" id="topUpload" type="button">Upload logo</button></div></header>
+<header class="top"><div class="top-left"><a class="outpost-link" href="https://thereisfarq.github.io/#tools" aria-label="All tools at Farq Outpost"><span>Farq Outpost | All Tools</span><span class="outpost-arrow" aria-hidden="true">↗</span></a><a class="brand" href="../" aria-label="thereisfarq home"><img src="../stamp-logo.svg" alt="Stamp"></a></div><div class="topbar-right"><div class="topmeta">Browser-only · private</div><button class="btn primary" id="topUpload" type="button">Upload logo</button></div></header>
 <main>
 <section class="landing" aria-label="Stamp landing">
   <div class="landing-inner">
@@ -99,15 +99,15 @@ main{background:transparent!important;color:#fff!important}
 <section class="workspace">
 <aside class="panel">
 <div class="group"><div class="sect">Start with your logo</div><label class="drop" id="drop" for="file"><input id="file" type="file" accept=".svg,.png,.jpg,.jpeg,.webp,image/svg+xml,image/png,image/jpeg,image/webp"><span class="uploadIcon">↑</span><strong>Upload a logo or drop it here</strong><small>SVG, transparent PNG, JPG or WebP<br>Maximum 15 MB · processed locally</small></label><div class="fileline"><span id="filename">No logo selected</span><button class="quiet" id="remove" disabled>Remove</button></div></div>
-<div class="group brand-manager" id="brandPaletteManager"><div class="sect">Brand colors · shared across tools</div><label class="field" for="brandColorName">Color name</label><div class="brand-add"><input class="input" id="brandColorName" type="text" maxlength="32" placeholder="e.g. Cobalt"><input id="brandColorValue" type="color" value="#e5c7ca" aria-label="Choose brand color"><button class="btn primary" id="addBrandColor" type="button">Add</button></div><div class="brand-list" id="brandColorList"></div><p class="sectionNote">Add every approved brand color here. They become background checks in Stress test and recolor variants in Export kit. Colors are saved locally in this browser; nothing is uploaded.</p></div>
+<div class="group brand-manager" id="brandPaletteManager"><div class="sect">Brand colors · Stress test and Export kit</div><label class="field" for="brandColorName">Color name</label><div class="brand-add"><input class="input" id="brandColorName" type="text" maxlength="32" placeholder="e.g. Cobalt"><input id="brandColorValue" type="color" value="#e5c7ca" aria-label="Choose brand color"><button class="btn primary" id="addBrandColor" type="button">Add</button></div><div class="row" style="margin-top:10px"><button class="btn" id="pickPalette" type="button">Import palette JSON</button><input type="file" id="paletteFile" accept=".json,application/json" hidden></div><div class="notice" id="paletteOffer" hidden><p id="paletteOfferText"></p><ul id="paletteImportPreview" class="brand-list" style="padding:0;list-style:none;max-height:9rem;overflow:auto"></ul><div class="row"><button class="btn primary" id="importPalette" type="button">Add colors</button><button class="btn" id="dismissPalette" type="button">Dismiss</button></div></div><div class="brand-list" id="brandColorList"></div><p class="sectionNote">Add every approved brand color here. They become background checks in Stress test and recolor variants in Export kit. Colors are saved locally in this browser; nothing is uploaded.</p></div>
 <div id="stressControls" class="view active">
 <div class="group"><div class="sect">01 / Test background</div><div class="row"><button class="btn primary activebg" data-testbg="light">Light</button><button class="btn" data-testbg="dark">Dark</button></div><div class="brand-bg-buttons" id="stressBrandBackgrounds"></div><label class="field" for="stressTreatment">Logo treatment</label><select id="stressTreatment"><option value="original">Original colors</option><option value="black">Solid black</option><option value="white">Solid white</option></select></div>
 <div class="group"><div class="sect">02 / Mark size</div><label class="field" for="customSize">Check a specific size (px)</label><div class="row"><input class="input" id="customSize" type="number" min="8" max="2048" value="24"><button class="btn" id="addSize">Add size</button></div><p class="statusline">Compare small-size recognition and edge detail. These are visual checks, not an automated quality score.</p></div>
 </div>
 <div id="exportControls" class="view">
 <div class="group"><div class="sect">01 / Color variants</div><div class="checks" id="exportVariantChoices"><label class="check"><input type="checkbox" value="original" checked> Original</label><label class="check"><input type="checkbox" value="black" checked> Black</label><label class="check"><input type="checkbox" value="white" checked> White</label></div><p class="sectionNote">Brand-color variants are added here automatically when you create them in the shared palette.</p></div>
-<div class="group"><div class="sect">02 / Output sizes</div><div class="sizechips" id="exportSizes"><button class="chip" data-size="16">16</button><button class="chip" data-size="32">32</button><button class="chip" data-size="64">64</button><button class="chip" data-size="128">128</button><button class="chip active" data-size="256">256</button><button class="chip active" data-size="512">512</button><button class="chip" data-size="1024">1024</button><button class="chip" data-size="2048">2048</button></div><p class="statusline">Transparent PNGs at exact pixel sizes. Choose the variants and sizes you need.</p></div>
-<div class="group"><div class="sect">03 / Export</div><button class="btn full" id="downloadOriginalSvg" disabled>Download original SVG</button><p class="statusline">If your source is SVG, download the original vector file separately to preserve its exact paths.</p></div>
+<div class="group"><div class="sect">02 / Output sizes</div><div class="row" id="kitPresets" aria-label="Kit size presets"><button class="btn" type="button" data-kit="web">Web</button><button class="btn" type="button" data-kit="social">Social</button><button class="btn" type="button" data-kit="full">Full handoff</button></div><div class="sizechips" id="exportSizes" style="margin-top:8px"><button class="chip" data-size="16">16</button><button class="chip" data-size="32">32</button><button class="chip" data-size="64">64</button><button class="chip" data-size="128">128</button><button class="chip active" data-size="256">256</button><button class="chip active" data-size="512">512</button><button class="chip" data-size="1024">1024</button><button class="chip" data-size="2048">2048</button></div><p class="statusline">Transparent PNGs at exact pixel sizes. Choose the variants and sizes you need.</p></div>
+<div class="group"><div class="sect">03 / Export</div><label class="check"><input type="checkbox" id="includeSourceSvg" disabled> Include original SVG in ZIP</label><button class="btn full" id="downloadOriginalSvg" disabled>Download original SVG</button><p class="statusline">If your source is SVG, download the original vector file separately to preserve its exact paths.</p></div>
 </div>
 <div id="systemControls" class="view" hidden>
 <div class="group"><div class="sect">01 / Select the symbol</div><p class="statusline" style="margin-top:0;margin-bottom:10px">Drag over the symbol or part of your uploaded logo. Your selection becomes the source for secondary marks.</p><button class="btn full" id="resetCrop">Reset selection</button></div>
@@ -129,7 +129,7 @@ main{background:transparent!important;color:#fff!important}
 </div>
 <div id="exportView" class="view">
 <div id="exportEmpty" class="previewbg"><div class="empty"><div class="symbol">↗</div><strong>Your asset kit starts here.</strong><p>Upload the primary logo, select color variants and pixel sizes, then export a batch of production-ready PNGs.</p></div></div>
-<div id="exportResults" hidden><div class="variantgrid" id="variantgrid"></div><div class="notice">PNG files keep transparent backgrounds. For white marks, preview against the checkerboard. Raster exports are generated in your browser.</div><button class="btn primary full" id="exportBatch" style="margin-top:14px">Download PNG kit (.zip)</button></div>
+<div id="exportResults" hidden><div class="variantgrid" id="variantgrid"></div><div class="notice">PNG files keep transparent backgrounds. For white marks, preview against the checkerboard. Raster exports are generated in your browser.</div><details open><summary id="kitFileCount">Kit contents</summary><ul id="kitManifest" style="max-height:14rem;overflow:auto;overflow-wrap:anywhere"></ul></details><button class="btn primary full" id="exportBatch" style="margin-top:14px">Download kit (.zip)</button></div>
 </div>
 <div id="ratiosView" class="view" hidden>
 <div id="ratiosEmpty" class="previewbg"><div class="empty"><div class="symbol">φ</div><strong>Give the geometry a reason.</strong><p>Compare your logo’s visible bounds against common ratios, inspect clear space, and export practical guidelines. No ratio is treated as a magic formula.</p></div></div>
@@ -164,13 +164,13 @@ function logoFor(t){return t==='original'?logo:getRenderedImage(t,logo,logo.widt
 function bgColor(key){if(key==='dark')return '#211b1f';if(key==='light')return '#f6f2f1';var brand=brandColors.filter(function(c){return c.id===key})[0];return brand?brand.hex:'#f6f2f1'}
 function safeFilePart(s){return String(s||'brand').toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,28)||'brand'}
 function renderBrandPalette(){var selected={};var oldChoices=$('exportVariantChoices');if(oldChoices)oldChoices.querySelectorAll('input[type=checkbox]').forEach(function(i){selected[i.value]=i.checked});var list=$('brandColorList'),bg=$('stressBrandBackgrounds'),choices=$('exportVariantChoices');list.innerHTML='';bg.innerHTML='';choices.innerHTML='<label class="check"><input type="checkbox" value="original" checked> Original</label><label class="check"><input type="checkbox" value="black" checked> Black</label><label class="check"><input type="checkbox" value="white" checked> White</label>';choices.querySelectorAll('input[type=checkbox]').forEach(function(i){if(Object.prototype.hasOwnProperty.call(selected,i.value))i.checked=selected[i.value]});brandColors.forEach(function(c){var item=document.createElement('div');item.className='brand-item';var sw=document.createElement('span');sw.className='brand-swatch';sw.style.background=c.hex;var name=document.createElement('span');name.textContent=c.name;var meta=document.createElement('small');meta.textContent=c.hex.toUpperCase();name.appendChild(meta);var remove=document.createElement('button');remove.type='button';remove.className='brand-remove';remove.textContent='Remove';remove.addEventListener('click',function(){brandColors=brandColors.filter(function(x){return x.id!==c.id});delete colorMap[c.id];saveBrandColors();if(stressBg===c.id)stressBg='light';renderBrandPalette();refreshToolPreviews()});item.appendChild(sw);item.appendChild(name);item.appendChild(remove);list.appendChild(item);var b=document.createElement('button');b.type='button';b.className='btn'+(stressBg===c.id?' primary':'');b.dataset.brandBg=c.id;var dot=document.createElement('span');dot.className='brand-bg-dot';dot.style.background=c.hex;b.appendChild(dot);b.appendChild(document.createTextNode(c.name));b.addEventListener('click',function(){stressBg=c.id;renderBrandPalette();refreshToolPreviews()});bg.appendChild(b);var label=document.createElement('label');label.className='check';var input=document.createElement('input');input.type='checkbox';input.value=c.id;input.checked=Object.prototype.hasOwnProperty.call(selected,c.id)?selected[c.id]:true;var textNode=document.createElement('span');textNode.textContent=c.name+' ('+c.hex.toUpperCase()+')';label.appendChild(input);label.appendChild(textNode);choices.appendChild(label)});if(!brandColors.length){var empty=document.createElement('p');empty.className='brand-empty';empty.textContent='No brand colors yet. Add one above to use it in both tools.';list.appendChild(empty);var bgEmpty=document.createElement('span');bgEmpty.className='brand-empty';bgEmpty.textContent='Add brand colors to test them here.';bg.appendChild(bgEmpty)}}
-function refreshToolPreviews(){if(logo){drawStress();drawExport()}}
+function refreshToolPreviews(){if(logo){drawStress();drawExport()}renderKitManifest();}
 function luminance(hex){var h=hex.replace('#','');if(h.length===3)h=h.split('').map(function(c){return c+c}).join('');var rgb=[0,2,4].map(function(i){var v=parseInt(h.slice(i,i+2),16)/255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2]}
 function ratio(a,b){var l1=luminance(a),l2=luminance(b);return ((Math.max(l1,l2)+.05)/(Math.min(l1,l2)+.05))}
 function sampleDominant(){try{var c=document.createElement('canvas');c.width=60;c.height=60;var x=c.getContext('2d',{willReadFrequently:true});x.drawImage(logo,0,0,60,60);var d=x.getImageData(0,0,60,60).data,r=0,g=0,b=0,n=0;for(var i=0;i<d.length;i+=16){if(d[i+3]>160){r+=d[i];g+=d[i+1];b+=d[i+2];n++}}if(n){dominant='#'+[r/n,g/n,b/n].map(function(v){return Math.round(v).toString(16).padStart(2,'0')}).join('')}}catch(e){dominant='#111111'}}
 function makeCanvas(w,h){var c=document.createElement('canvas');c.width=w;c.height=h;return c}
 function drawAtSize(c,t,size,bg){var x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);if(bg){x.fillStyle=bg;x.fillRect(0,0,c.width,c.height)}var im=logoFor(t),pad=Math.max(1,Math.round(size*.12)),maxW=size-pad*2,maxH=size-pad*2,scale=Math.min(maxW/im.width,maxH/im.height),w=im.width*scale,h=im.height*scale;x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(im,(c.width-w)/2,(c.height-h)/2,w,h)}
-function drawStress(){if(!logo)return;$('stressEmpty').hidden=true;$('stressResults').hidden=false;$('sizegrid').innerHTML='';customSizes.slice().sort(function(a,b){return a-b}).forEach(function(size){var card=document.createElement('div');card.className='sizecard';var head=document.createElement('div');head.className='sizecardhead';head.innerHTML='<b>'+size+' px</b><span>'+(size<=32?'Tiny':'Scale check')+'</span>';var box=document.createElement('div');box.className='sizebox';box.style.background=bgColor(stressBg);var c=makeCanvas(Math.max(size,64),Math.max(size,64));c.style.width=Math.min(88,Math.max(14,size))+'px';c.style.height=Math.min(88,Math.max(14,size))+'px';drawAtSize(c,stressTreatment,Math.max(size,64),null);box.appendChild(c);var v=document.createElement('div');v.className='verdict '+(size<24?'warn':'pass');v.textContent=size<24?'Inspect at actual size':'Preview at '+size+' px';card.appendChild(head);card.appendChild(box);card.appendChild(v);$('sizegrid').appendChild(card)});$('contrastrow').innerHTML='';[['Light','#f6f2f1'],['Dark','#211b1f']].concat(brandColors.map(function(c){return [c.name,c.hex]})).forEach(function(item){var rr=ratio(dominant,item[1]),c=document.createElement('div');c.className='contrastcard';var sample=document.createElement('div');sample.className='contrastsample';sample.style.background=item[1];sample.style.color=dominant;sample.textContent='Logo sample';var info=document.createElement('div');info.className='contrastinfo';info.innerHTML='<span>'+item[0]+'</span><b>'+rr.toFixed(2)+':1</b>';c.appendChild(sample);c.appendChild(info);$('contrastrow').appendChild(c)})}
+function drawStress(){if(!logo)return;$('stressEmpty').hidden=true;$('stressResults').hidden=false;$('sizegrid').innerHTML='';customSizes.slice().sort(function(a,b){return a-b}).forEach(function(size){var card=document.createElement('div');card.className='sizecard';var head=document.createElement('div');head.className='sizecardhead';head.innerHTML='<b>'+size+' px</b><span>'+(size<=32?'Tiny':'Scale check')+'</span>';var box=document.createElement('div');box.className='sizebox';box.style.background=bgColor(stressBg);var c=makeCanvas(Math.max(size,64),Math.max(size,64));c.style.width=Math.min(88,Math.max(14,size))+'px';c.style.height=Math.min(88,Math.max(14,size))+'px';drawAtSize(c,stressTreatment,Math.max(size,64),null);box.appendChild(c);var v=document.createElement('div');v.className='verdict '+(size<24?'warn':'pass');v.textContent=size<24?'Inspect at actual size':'Preview at '+size+' px';card.appendChild(head);card.appendChild(box);card.appendChild(v);$('sizegrid').appendChild(card)});$('contrastrow').innerHTML='';[['Light','#f6f2f1'],['Dark','#211b1f']].concat(brandColors.map(function(c){return [c.name,c.hex]})).forEach(function(item){var rr=ratio(dominant,item[1]),c=document.createElement('div');c.className='contrastcard';var sample=document.createElement('div');sample.className='contrastsample';sample.style.background=item[1];sample.style.color=dominant;sample.textContent='Logo sample';var info=document.createElement('div');info.className='contrastinfo';var label=document.createElement('span'),value=document.createElement('b');label.textContent=item[0];value.textContent=rr.toFixed(2)+':1';info.append(label,value);c.appendChild(sample);c.appendChild(info);$('contrastrow').appendChild(c)})}
 function drawExport(){if(!logo)return;$('exportEmpty').hidden=true;$('exportResults').hidden=false;$('variantgrid').innerHTML='';['original','black','white'].concat(brandColors.map(function(c){return c.id})).forEach(function(t){var brand=brandColors.filter(function(c){return c.id===t})[0],card=document.createElement('div');card.className='variant';var sw=document.createElement('div');sw.className='swatch';var hex=brand?brand.hex:(t==='black'?'#111111':'#ffffff');sw.style.background=(t==='white'||(brand&&luminance(hex)>.48))?'#211b1f':'#f6f2f1';var c=makeCanvas(220,110);var im=logoFor(t);drawFitted(c,im,null,.78);sw.appendChild(c);var name=document.createElement('strong');name.textContent=brand?brand.name:t.charAt(0).toUpperCase()+t.slice(1);var desc=document.createElement('small');desc.textContent=t==='original'?'Source colors':brand?brand.hex.toUpperCase():t==='black'?'One-color dark':'One-color light';card.appendChild(sw);card.appendChild(name);card.appendChild(desc);$('variantgrid').appendChild(card)})}
 function drawCropCanvas(){if(!logo)return;var c=$('cropCanvas'),x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);x.fillStyle='#f6f2f1';x.fillRect(0,0,c.width,c.height);var scale=Math.min(c.width/logo.width,c.height/logo.height)*.88,w=logo.width*scale,h=logo.height*scale,ox=(c.width-w)/2,oy=(c.height-h)/2;x.drawImage(logo,ox,oy,w,h);crop._fit={scale:scale,ox:ox,oy:oy,w:w,h:h};if(crop.w>0&&crop.h>0){var sx=ox+crop.x*w,sy=oy+crop.y*h,sw=crop.w*w,sh=crop.h*h;x.save();x.fillStyle='rgba(65,40,51,.58)';x.fillRect(0,0,c.width,c.height);x.clearRect(sx,sy,sw,sh);x.drawImage(logo,(sx-ox)/scale,(sy-oy)/scale,sw/scale,sh/scale,sx,sy,sw,sh);x.strokeStyle='#b44b63';x.lineWidth=3;x.setLineDash([7,5]);x.strokeRect(sx,sy,sw,sh);x.restore()}drawSecondary()}
 function cropSource(){if(!logo)return null;var x=Math.max(0,Math.min(1,crop.x)),y=Math.max(0,Math.min(1,crop.y)),w=Math.max(.02,Math.min(1-x,crop.w)),h=Math.max(.02,Math.min(1-y,crop.h)),sx=x*logo.width,sy=y*logo.height,sw=w*logo.width,sh=h*logo.height,c=makeCanvas(Math.max(1,Math.round(sw)),Math.max(1,Math.round(sh)));c.getContext('2d').drawImage(logo,sx,sy,sw,sh,0,0,c.width,c.height);return trimTransparent(c)}
@@ -184,21 +184,171 @@ function buildRatioCards(id){var el=$(id);if(!el)return;el.innerHTML='';ratioDef
 function drawRatio(){buildRatioCards('ratioChoices');buildRatioCards('ratioResultsChoices');if(!logo)return;$('ratiosEmpty').hidden=true;$('ratiosResults').hidden=false;var b=visibleBounds(logo),actual=b.w/b.h,r=ratioDef(),delta=ratioDiff(actual,r.value),c=$('ratioCanvas'),x=c.getContext('2d'),W=c.width,H=c.height;x.clearRect(0,0,W,H);x.fillStyle='#f6f2f1';x.fillRect(0,0,W,H);x.fillStyle='#412833';x.font='700 24px Arial';x.fillText('STAMP / PROPORTION STUDY',48,48);x.font='16px Arial';x.fillStyle='#6d5961';x.fillText(r.name+'  ·  '+r.label,48,76);var maxW=850,maxH=500,fw,fh;if(r.value>=maxW/maxH){fw=maxW;fh=maxW/r.value}else{fh=maxH;fw=maxH*r.value}var fx=(W-fw)/2,fy=145+(maxH-fh)/2;x.strokeStyle='#412833';x.lineWidth=2;x.strokeRect(fx,fy,fw,fh);var baseScale=Math.min(fw*.8/b.w,fh*.8/b.h),margin=ratioShowClear?Math.min(fw*.2,Math.max(6,b.w*baseScale*ratioClear)):0;var innerW=Math.max(1,fw-margin*2),innerH=Math.max(1,fh-margin*2);if(ratioShowClear){x.save();x.setLineDash([8,7]);x.strokeStyle='#bd7b8a';x.lineWidth=2;x.strokeRect(fx+margin,fy+margin,innerW,innerH);x.restore()}var sc=Math.min(innerW/b.w,innerH/b.h),dw=b.w*sc,dh=b.h*sc,dx=fx+(fw-dw)/2,dy=fy+(fh-dh)/2;x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(logo,b.x,b.y,b.w,b.h,dx,dy,dw,dh);x.strokeStyle='#d4a0ab';x.lineWidth=1.5;x.strokeRect(dx,dy,dw,dh);if(ratioShowGrid){x.save();x.strokeStyle='#9d7781';x.lineWidth=1;x.setLineDash([5,6]);if(r.id==='golden'||r.id==='phiPortrait'){[.382,.618].forEach(function(q){x.beginPath();x.moveTo(fx+fw*q,fy);x.lineTo(fx+fw*q,fy+fh);x.stroke();x.beginPath();x.moveTo(fx,fy+fh*q);x.lineTo(fx+fw,fy+fh*q);x.stroke()})}else{[1/3,2/3].forEach(function(q){x.beginPath();x.moveTo(fx+fw*q,fy);x.lineTo(fx+fw*q,fy+fh);x.stroke();x.beginPath();x.moveTo(fx,fy+fh*q);x.lineTo(fx+fw,fy+fh*q);x.stroke()})}x.restore()}x.fillStyle='#412833';x.font='700 17px Arial';x.fillText('Clear space = '+(ratioShowClear?Math.round(ratioClear*100)+'% of mark width':'hidden'),48,H-54);x.font='14px Arial';x.fillStyle='#6d5961';x.fillText('Ratio guides are references, not proof of mathematical perfection.',48,H-28);$('actualRatio').textContent=actual.toFixed(3)+':1';$('targetRatio').textContent=r.label;$('ratioDelta').textContent=delta.toFixed(1)+'%';var nearest=ratioDefs.slice().sort(function(a,b){return ratioDiff(actual,a.value)-ratioDiff(actual,b.value)})[0];var visibleWidth=Math.round(b.w),space=Math.round(visibleWidth*ratioClear),boundsNote=b.transparent?'Transparent bounds detected; measurements use the visible non-transparent artwork.':'No transparency detected; measurements use the full image canvas. For a meaningful mark ratio, upload a transparent SVG or PNG.';$('ratioGuideline').innerHTML='<strong>Suggested guideline</strong><br>'+boundsNote+'<br>Visible artwork bounds measure approximately <strong>'+actual.toFixed(3)+':1</strong>. The selected reference is <strong>'+r.name+' ('+r.label+')</strong>, a '+delta.toFixed(1)+'% difference from the logo bounds. The closest listed reference is <strong>'+nearest.name+' ('+nearest.label+')</strong>. If that proportion supports the design, document it as a reference—not a rule.<br><br><strong>Clear space:</strong> use a minimum unit of <strong>C = '+Math.round(ratioClear*100)+'% of the visible mark width</strong> (about '+space+' source pixels in this file) as a starting point, then validate optically around the actual applications.<br><strong>Minimum-size check:</strong> inspect the mark at 16, 24 and 32 px; increase the minimum size if counters close, strokes merge, or distinctive details disappear.<br><strong>Use:</strong> keep the original mark proportions; use the chosen ratio for a layout or clear-space framework only when it improves balance. Ratios do not establish authorship, quality, or mathematical construction by themselves.'}
 function downloadTextFile(textContent,name){var blob=new Blob([textContent],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url)},1500)}
 
-function drawAll(){if(!logo)return;drawStress();drawExport();drawCropCanvas();drawRatio();$('remove').disabled=false;$('downloadOriginalSvg').disabled=!sourceSvg;$('downloadSystemKit').disabled=false;setStatus('Artwork loaded · '+logo.width+' × '+logo.height+' px')}
+function drawAll(){if(!logo)return;drawStress();drawExport();drawCropCanvas();drawRatio();$('remove').disabled=false;$('downloadOriginalSvg').disabled=!sourceSvg;$('downloadSystemKit').disabled=false;renderKitManifest();setStatus('Artwork loaded · '+logo.width+' × '+logo.height+' px')}
 function showTab(tab){currentTab=tab;document.querySelectorAll('[data-tab]').forEach(function(b){b.classList.toggle('active',b.dataset.tab===tab)});['stress','export','system','ratios'].forEach(function(t){$(t+'Controls').classList.toggle('active',t===tab);$(t+'View').classList.toggle('active',t===tab)});$('previewTitle').textContent=tab==='stress'?'Logo stress test':tab==='export'?'Export kit':tab==='system'?'Secondary mark builder':'Logo ratio lab';$('previewMeta').textContent=tab==='stress'?'SIZE · CONTRAST · BACKGROUND':tab==='export'?'PNG · MULTIPLE SIZES':tab==='system'?'CROP · VARIANTS · EXPORT':'PROPORTION · CLEAR SPACE · GUIDELINES';if(logo)drawAll()}
 function loadFile(file){if(!file)return;if(file.size>15*1024*1024){toast('Please choose a file under 15 MB.');return}var valid=/\.(svg|png|jpe?g|webp)$/i.test(file.name);if(!valid){toast('Use an SVG, PNG, JPG or WebP file.');return}var reader=new FileReader();if(/\.svg$/i.test(file.name)){var svgReader=new FileReader();svgReader.onload=function(){sourceSvg=String(svgReader.result);$('downloadOriginalSvg').disabled=false};svgReader.readAsText(file)}else{sourceSvg=''}reader.onload=function(){var img=new Image();img.onload=function(){logo=img;logoFile=file;$('filename').textContent=file.name;$('topUpload').textContent='Change logo';crop={x:0,y:0,w:1,h:1};sampleDominant();drawAll();showTab(currentTab);toast('Logo loaded locally. Ready to work.')};img.onerror=function(){toast('Could not read this logo. Try exporting it as a PNG or SVG.')} ;img.src=reader.result};reader.readAsDataURL(file)}
 $('file').addEventListener('change',function(e){loadFile(e.target.files[0]);e.target.value=''});
 var dz=$('drop');dz.addEventListener('dragover',function(e){e.preventDefault();dz.classList.add('drag')});dz.addEventListener('dragleave',function(){dz.classList.remove('drag')});dz.addEventListener('drop',function(e){e.preventDefault();dz.classList.remove('drag');loadFile(e.dataTransfer.files[0])});
-$('remove').addEventListener('click',function(){logo=null;logoFile=null;sourceSvg='';$('filename').textContent='No logo selected';$('topUpload').textContent='Upload logo';$('remove').disabled=true;['stress','export','system','ratios'].forEach(function(t){$(t+'Empty').hidden=false;$(t+'Results').hidden=true});$('downloadSystemKit').disabled=true;setStatus('Waiting for artwork')});
+$('remove').addEventListener('click',function(){logo=null;logoFile=null;sourceSvg='';$('filename').textContent='No logo selected';$('topUpload').textContent='Upload logo';$('remove').disabled=true;['stress','export','system','ratios'].forEach(function(t){$(t+'Empty').hidden=false;$(t+'Results').hidden=true});$('downloadSystemKit').disabled=true;$('downloadOriginalSvg').disabled=true;renderKitManifest();setStatus('Waiting for artwork')});
 document.querySelectorAll('[data-tab]').forEach(function(b){b.addEventListener('click',function(){showTab(b.dataset.tab)})});
 document.querySelectorAll('[data-testbg]').forEach(function(b){b.addEventListener('click',function(){stressBg=b.dataset.testbg;document.querySelectorAll('[data-testbg]').forEach(function(z){z.classList.toggle('primary',z===b)});document.querySelectorAll('#stressBrandBackgrounds button').forEach(function(z){z.classList.remove('primary')});drawStress()})});
 $('stressTreatment').addEventListener('change',function(e){stressTreatment=e.target.value;drawStress()});
 $('addSize').addEventListener('click',function(){var n=Number($('customSize').value);if(!Number.isInteger(n)||n<8||n>2048){toast('Enter a size from 8 to 2048 pixels.');return}if(customSizes.indexOf(n)<0)customSizes.push(n);drawStress()});
-document.querySelectorAll('[data-size]').forEach(function(b){b.addEventListener('click',function(){var n=Number(b.dataset.size),i=selectedSizes.indexOf(n);if(i<0)selectedSizes.push(n);else selectedSizes.splice(i,1);b.classList.toggle('active',i<0)})});
+document.querySelectorAll('[data-size]').forEach(function(b){b.addEventListener('click',function(){var n=Number(b.dataset.size),i=selectedSizes.indexOf(n);if(i<0)selectedSizes.push(n);else selectedSizes.splice(i,1);b.classList.toggle('active',i<0);renderKitManifest()})});
 function selectedVariants(){return Array.from(document.querySelectorAll('#exportVariantChoices input[type=checkbox]:checked')).map(function(x){return x.value})}
 function downloadCanvas(c,name){c.toBlob(function(blob){if(!blob){toast('Could not export that file.');return}var url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url)},1200)},'image/png')}function exportBlob(c){return new Promise(function(resolve,reject){c.toBlob(function(blob){if(blob)resolve(blob);else reject(new Error('PNG export failed'))},'image/png')})}function crc32(bytes){var table=crc32.table||(crc32.table=(function(){var t=[];for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=c&1?0xedb88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})());var crc=0xffffffff;for(var i=0;i<bytes.length;i++)crc=table[(crc^bytes[i])&255]^(crc>>>8);return (crc^0xffffffff)>>>0}function zipStore(files){var encoder=new TextEncoder(),parts=[],central=[],offset=0;function u16(a,n){a.push(n&255,(n>>>8)&255)}function u32(a,n){a.push(n&255,(n>>>8)&255,(n>>>16)&255,(n>>>24)&255)}files.forEach(function(file){var name=encoder.encode(file.name),data=file.bytes,crc=crc32(data),local=[];u32(local,0x04034b50);u16(local,20);u16(local,0);u16(local,0);u16(local,0);u16(local,0);u32(local,crc);u32(local,data.length);u32(local,data.length);u16(local,name.length);u16(local,0);var header=new Uint8Array(local.length+name.length);header.set(local);header.set(name,local.length);parts.push(header,data);var cd=[];u32(cd,0x02014b50);u16(cd,20);u16(cd,20);u16(cd,0);u16(cd,0);u16(cd,0);u16(cd,0);u32(cd,crc);u32(cd,data.length);u32(cd,data.length);u16(cd,name.length);u16(cd,0);u16(cd,0);u16(cd,0);u16(cd,0);u32(cd,0);u32(cd,offset);var chead=new Uint8Array(cd.length+name.length);chead.set(cd);chead.set(name,cd.length);central.push(chead);offset+=header.length+data.length});var centralSize=central.reduce(function(a,b){return a+b.length},0),end=[];u32(end,0x06054b50);u16(end,0);u16(end,0);u16(end,files.length);u16(end,files.length);u32(end,centralSize);u32(end,offset);u16(end,0);parts=parts.concat(central,[new Uint8Array(end)]);return new Blob(parts,{type:'application/zip'})}
 function exportPng(t,size,name){var c=makeCanvas(size,size),x=c.getContext('2d'),im=logoFor(t),p=Math.round(size*.1),sc=Math.min((size-p*2)/im.width,(size-p*2)/im.height),w=im.width*sc,h=im.height*sc;x.clearRect(0,0,size,size);x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(im,(size-w)/2,(size-h)/2,w,h);downloadCanvas(c,name)}
-$('exportBatch').addEventListener('click',function(){if(!logo)return;var vars=selectedVariants();if(!vars.length||!selectedSizes.length){toast('Select at least one color variant and size.');return}var tasks=[];vars.forEach(function(t){selectedSizes.forEach(function(size){tasks.push({t:t,size:size})})});var button=$('exportBatch');button.disabled=true;button.textContent='Building ZIP…';Promise.all(tasks.map(function(task){var c=makeCanvas(task.size,task.size),x=c.getContext('2d'),im=logoFor(task.t),p=Math.round(task.size*.1),sc=Math.min((task.size-p*2)/im.width,(task.size-p*2)/im.height),w=im.width*sc,h=im.height*sc;x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(im,(task.size-w)/2,(task.size-h)/2,w,h);return exportBlob(c).then(function(blob){return blob.arrayBuffer().then(function(buf){var bc=brandColors.filter(function(c){return c.id===task.t})[0],variantName=bc?safeFilePart(bc.name):task.t;return {name:'stamp-'+variantName+'-'+task.size+'.png',bytes:new Uint8Array(buf)}})})})).then(function(files){var zip=zipStore(files),url=URL.createObjectURL(zip),a=document.createElement('a');a.href=url;a.download='stamp-logo-kit.zip';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url)},2000);toast('Exported '+files.length+' PNG files in one ZIP.')}).catch(function(){toast('Could not build the ZIP. Try fewer sizes.')} ).finally(function(){button.disabled=false;button.textContent='Download PNG kit (.zip)'})});
+var kitSizes = { web: [16, 32, 64, 256, 512], social: [256, 512, 1024], full: [16, 32, 64, 128, 256, 512, 1024, 2048] };
+var exportingKit = false;
+function kitPlan() {
+  if (!logo || !logoFile) return [];
+  var files = [], used = new Set();
+  selectedVariants().forEach(function (variant) {
+    var brand = brandColors.find(function (color) { return color.id === variant; });
+    var label = brand ? safeFilePart(brand.name) : variant;
+    selectedSizes.slice().sort(function (a, b) { return a - b; }).forEach(function (size) {
+      var stem = 'stamp-' + label + '-' + size;
+      var name = stem + '.png', i = 2;
+      while (used.has(name)) name = stem + '-' + i++ + '.png';
+      used.add(name);
+      files.push({ name: name, size: size, image: variant, color: colorMap[variant] });
+    });
+  });
+  if ($('includeSourceSvg').checked && /\.svg$/i.test(logoFile.name)) {
+    files.push({ name: safeFilePart(logoFile.name.replace(/\.svg$/i, '')) + '-original.svg', source: logoFile });
+  }
+  return files;
+}
+function renderKitManifest() {
+  $('includeSourceSvg').disabled = !logo || !logoFile || !/\.svg$/i.test(logoFile.name);
+  var files = kitPlan(), manifest = $('kitManifest');
+  manifest.replaceChildren();
+  files.forEach(function (file) {
+    var item = document.createElement('li');
+    item.textContent = file.name + ' · ' + (file.source ? 'Source SVG' : file.size + ' × ' + file.size + ' px');
+    manifest.appendChild(item);
+  });
+  $('kitFileCount').textContent = files.length + (files.length === 1 ? ' file' : ' files') + ' in kit';
+  $('exportBatch').disabled = !files.length || exportingKit;
+}
+$('kitPresets').addEventListener('click', function (event) {
+  var button = event.target.closest('[data-kit]');
+  if (!button) return;
+  selectedSizes = kitSizes[button.dataset.kit].slice();
+  document.querySelectorAll('[data-size]').forEach(function (chip) {
+    chip.classList.toggle('active', selectedSizes.includes(Number(chip.dataset.size)));
+  });
+  if (!$('includeSourceSvg').disabled) $('includeSourceSvg').checked = button.dataset.kit === 'full';
+  renderKitManifest();
+});
+$('includeSourceSvg').addEventListener('change', renderKitManifest);
+$('exportVariantChoices').addEventListener('change', renderKitManifest);
+$('exportBatch').addEventListener('click', async function () {
+  var files = kitPlan(), image = logo, button = $('exportBatch');
+  if (!files.length || exportingKit) return;
+  exportingKit = true;
+  renderKitManifest();
+  button.textContent = 'Building ZIP…';
+  try {
+    for (var file of files) {
+      var blob = file.source;
+      if (!blob) {
+        var canvas = makeCanvas(file.size, file.size);
+        var padding = Math.round(file.size * .1);
+        drawFitted(canvas, image, null, (file.size - 2 * padding) / file.size);
+        if (file.color) {
+          var context = canvas.getContext('2d');
+          context.globalCompositeOperation = 'source-in';
+          context.fillStyle = file.color;
+          context.fillRect(0, 0, file.size, file.size);
+        }
+        blob = await exportBlob(canvas);
+      }
+      file.bytes = new Uint8Array(await blob.arrayBuffer());
+    }
+    var url = URL.createObjectURL(zipStore(files)), anchor = document.createElement('a');
+    anchor.href = url;
+    anchor.download = 'stamp-logo-kit.zip';
+    anchor.click();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+    toast('Exported ' + files.length + ' files in one ZIP.');
+  } catch (error) {
+    toast('Could not build the ZIP. Try fewer sizes.');
+  } finally {
+    exportingKit = false;
+    button.textContent = 'Download kit (.zip)';
+    renderKitManifest();
+  }
+});
+var pendingPalette = null;
+function offerPalette(text) {
+  var palette = JSON.parse(text);
+  if (!palette || palette.version !== 1 || !Array.isArray(palette.colors)
+      || palette.colors.length < 1 || palette.colors.length > 64
+      || !palette.colors.every(function (color) {
+        return color && typeof color.name === 'string' && color.name.trim() && /^#[0-9a-f]{6}$/i.test(color.hex);
+      })) throw new Error('Invalid palette');
+  pendingPalette = palette.colors;
+  $('paletteOfferText').textContent = 'Add ' + pendingPalette.length + ' colors to your Stamp palette? Existing colors are kept.';
+  var preview = $('paletteImportPreview');
+  preview.replaceChildren();
+  pendingPalette.forEach(function (color) {
+    var row = document.createElement('li'), swatch = document.createElement('span');
+    row.className = 'brand-item';
+    swatch.className = 'brand-swatch';
+    swatch.style.background = color.hex;
+    row.append(swatch, document.createTextNode(color.name.trim().slice(0, 32) + ' · ' + color.hex.toUpperCase()));
+    preview.appendChild(row);
+  });
+  $('paletteOffer').hidden = false;
+}
+function dismissPalette() {
+  pendingPalette = null;
+  $('paletteImportPreview').replaceChildren();
+  $('paletteOffer').hidden = true;
+  if (location.hash.startsWith('#palette=')) history.replaceState(history.state, '', location.pathname + location.search);
+}
+$('pickPalette').addEventListener('click', function () { $('paletteFile').click(); });
+$('paletteFile').addEventListener('change', async function () {
+  var file = this.files[0];
+  this.value = '';
+  if (!file) return;
+  try {
+    if (file.size > 16384) throw new Error('Palette too large');
+    offerPalette(await file.text());
+  } catch (error) {
+    toast('Choose a valid Color palette JSON file.');
+  }
+});
+$('importPalette').addEventListener('click', function () {
+  if (!pendingPalette) return;
+  var existing = new Set(brandColors.map(function (color) { return color.hex; }));
+  var added = 0;
+  pendingPalette.forEach(function (color) {
+    var hex = color.hex.toLowerCase();
+    if (existing.has(hex)) return;
+    existing.add(hex);
+    var id = 'brand-' + nextBrandId++;
+    brandColors.push({ id: id, name: color.name.trim().slice(0, 32), hex: hex });
+    colorMap[id] = hex;
+    added++;
+  });
+  saveBrandColors();
+  dismissPalette();
+  renderBrandPalette();
+  refreshToolPreviews();
+  toast(added ? 'Added ' + added + (added === 1 ? ' color.' : ' colors.') : 'These colors are already in Stamp.');
+  $('pickPalette').focus();
+});
+$('dismissPalette').addEventListener('click', function () { dismissPalette(); $('pickPalette').focus(); });
+if (location.hash.startsWith('#palette=') && location.hash.length < 16384) {
+  try {
+    offerPalette(decodeURIComponent(location.hash.slice(9)));
+  } catch (error) {
+    dismissPalette();
+    toast('This palette link could not be opened.');
+  }
+}
 $('downloadOriginalSvg').addEventListener('click',function(){if(!sourceSvg)return;var blob=new Blob([sourceSvg],{type:'image/svg+xml;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=(logoFile.name.replace(/\.svg$/i,'')||'logo')+'-original.svg';a.click();URL.revokeObjectURL(url)});
 document.querySelectorAll('[data-shape]').forEach(function(b){b.addEventListener('click',function(){shapes=b.dataset.shape;document.querySelectorAll('[data-shape]').forEach(function(z){z.classList.toggle('active',z===b)});drawSecondary()})});
 $('systemTreatment').addEventListener('change',function(e){systemTreatment=e.target.value;drawSecondary()});$('containerColor').addEventListener('change',function(e){containerColor=e.target.value;drawSecondary()});$('padding').addEventListener('input',function(e){pad=Number(e.target.value);drawSecondary()});

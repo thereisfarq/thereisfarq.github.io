@@ -580,11 +580,12 @@ body { overflow-x: clip; }
 <div class="app">
 <header class="topbar">
   <a class="brand" href="#home" aria-label="thereisfarq home"><img src="https://thereisfarq.github.io/wordk.svg" alt="thereisfarq"><span class="brand-divider"></span><span class="brand-sub">Outpost</span></a>
-  <div class="top-actions"><a class="top-link" href="#play" id="topLaunch">Play the game <span aria-hidden="true">↗</span></a></div>
+  <div class="top-actions"><a class="top-link" href="#tools">Tools <span aria-hidden="true">↗</span></a></div>
 </header>
 <aside class="sidebar" aria-label="Main navigation">
   <div><nav class="side-nav" aria-label="Outpost sections">
     <a data-outpost-section href="#journal" aria-label="Journal"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18m3-12h4m-4 4h4"/></svg></span><span class="nav-text">Journal</span></a>
+    <a data-outpost-section href="#tools" aria-label="Tools"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 10h16m-10 0v9"/></svg></span><span class="nav-text">Tools</span></a>
     <a data-outpost-section href="#play" aria-label="Play"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5h8l5 14H3L8 5Z"/><path d="M9 12h6m-3-3v6"/></svg></span><span class="nav-text">Play</span></a>
     <a data-outpost-section href="#work" aria-label="Work"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></span><span class="nav-text">Work</span></a>
   </nav></div>
@@ -669,14 +670,11 @@ body { overflow-x: clip; }
     </div>
   </section>
 
-  <section class="outpost-section outpost-play" id="play" aria-labelledby="play-title">
+  <section class="outpost-section outpost-play" id="tools" aria-labelledby="tools-title">
     <header class="outpost-section-header">
-      <h2 class="outpost-heading" id="play-title">Play</h2>
-      <p class="outpost-description">Free browser tools and a game for the detail-obsessed.</p>
+      <h2 class="outpost-heading" id="tools-title">Tools</h2>
+      <p class="outpost-description">Free browser tools for everyday design work.</p>
     </header>
-    <div class="outpost-play-layout">
-      <div>
-        <div class="section-head" id="tools"><h3>Design tools</h3></div>
   <div class="tool-grid">
     <a class="tool-card" href="https://thereisfarq.github.io/bento/" aria-label="Open Bento — instant image grids">
       <div class="card-preview"><div class="preview-bento" aria-hidden="true"><span></span><span></span><span></span><span></span></div></div>
@@ -686,24 +684,34 @@ body { overflow-x: clip; }
       <div class="card-preview"><div class="preview-file" aria-hidden="true"><div class="file-chip"><span class="file-icon">PDF</span><span class="file-details"><b>campaign-final.pdf</b><small>18.4 MB · ready to optimize</small></span><span class="file-status">✓</span></div><div class="file-chip"><span class="file-icon" style="background:#fff">PNG</span><span class="file-details"><b>poster-export.png</b><small>Print-ready output</small></span><span class="file-status">✓</span></div></div></div>
       <div class="card-info"><div class="card-titleline"><span class="card-title">Morph</span><span class="card-arrow">↗</span></div><p class="card-description">Convert, compress and prep files for real-world output.</p><div class="card-meta"><span class="tag">File studio</span><span class="tag free">Free</span></div></div>
     </a>
-    <a class="tool-card" href="https://thereisfarq.github.io/color/" aria-label="Open color — spot the code">
+    <a class="tool-card" href="/color/?c=3399FF&amp;h=complementary" aria-label="Open Color Pairings">
       <div class="card-preview"><div class="preview-color" aria-hidden="true"><div class="color-swatch"></div><div class="color-code-row"><span>HEX</span><b>#E5C7CA</b><span>RGB 229 199 202</span></div><div class="rgb-bars"><span></span><span></span><span></span></div></div></div>
-      <div class="card-info"><div class="card-titleline"><span class="card-title">color</span><span class="card-arrow">↗</span></div><p class="card-description">Train your eye to read color values and spot the right code.</p><div class="card-meta"><span class="tag">Color game</span><span class="tag free">Free</span></div></div>
+      <div class="card-info"><div class="card-titleline"><span class="card-title">Color Pairings</span><span class="card-arrow">↗</span></div><p class="card-description">Build palettes, check contrast, and take your colors into Stamp.</p><div class="card-meta"><span class="tag">Palette tool</span><span class="tag free">Free</span></div></div>
     </a>
-    <a class="tool-card" href="https://thereisfarq.github.io/typedup/" aria-label="Open TypedUp — font recognition game">
-      <div class="card-preview"><div class="preview-type" aria-hidden="true"><strong>Aa</strong><div class="type-specimen"><span>TYPE / 01</span><small>Serif · Sans · Display</small></div></div></div>
-      <div class="card-info"><div class="card-titleline"><span class="card-title">TypedUp</span><span class="card-arrow">↗</span></div><p class="card-description">A quick font-recognition game for your typographic eye.</p><div class="card-meta"><span class="tag">Type game</span><span class="tag free">Free</span></div></div>
-    </a>
+
     <a class="tool-card" href="https://thereisfarq.github.io/stamp/" aria-label="Open Stamp — logo toolkit">
       <div class="card-preview"><div class="preview-stamp" aria-hidden="true"><div class="stamp-mark">S</div><div class="stamp-lines"><span></span><span></span><span></span></div></div></div>
       <div class="card-info"><div class="card-titleline"><span class="card-title">Stamp</span><span class="card-arrow">↗</span></div><p class="card-description">Stress-test logos and export a tidy, production-ready asset kit.</p><div class="card-meta"><span class="tag">Logo toolkit</span><span class="tag free">Free</span></div></div>
     </a>
-    <article class="tool-card is-unavailable" aria-label="Decibel, unavailable">
-      <div class="card-preview"><div class="preview-wave" aria-hidden="true"><div class="wave-bars"><i style="--h:10px"></i><i style="--h:54.624916470361086px"></i><i style="--h:21.499349591207405px"></i><i style="--h:51.66166070474796px"></i><i style="--h:32.235100801237365px"></i><i style="--h:45.93192006805706px"></i><i style="--h:41.4943609417094px"></i><i style="--h:37.8161700506665px"></i><i style="--h:48.66228166854231px"></i><i style="--h:27.853325790877616px"></i><i style="--h:53.262887134580055px"></i><i style="--h:16.704956161638947px"></i><i style="--h:54.99068050642011px"></i><i style="--h:14.88864679408343px"></i><i style="--h:53.73093005847385px"></i><i style="--h:26.157625930997572px"></i><i style="--h:49.56728777428259px"></i><i style="--h:36.353680298843386px"></i><i style="--h:42.77623455242181px"></i><i style="--h:44.79975503047993px"></i><i style="--h:33.80872087540107px"></i><i style="--h:50.935000232508635px"></i><i style="--h:23.26022206751159px"></i><i style="--h:54.352013445578486px"></i><i style="--h:11.831196580743919px"></i><i style="--h:54.82389264038173px"></i><i style="--h:19.71942697846977px"></i><i style="--h:52.31930333261527px"></i></div><div class="wave-label">AUDIO / 01</div></div></div>
-      <div class="card-info"><div class="card-titleline"><span class="card-title">Decibel</span></div><p class="card-description">Convert media and split a mix into individual stems.</p><div class="card-meta"><span class="tag">Audio studio</span><span class="tag">Unavailable</span></div></div>
-    </article>
+
   </div>
 
+  </section>
+  <section class="outpost-section outpost-play" id="play" aria-labelledby="play-title">
+    <header class="outpost-section-header">
+      <h2 class="outpost-heading" id="play-title">Play</h2>
+      <p class="outpost-description">Games for your eye for type, color, and detail.</p>
+    </header>
+    <div class="outpost-play-layout">
+      <div class="tool-grid">
+    <a class="tool-card" href="https://thereisfarq.github.io/typedup/" aria-label="Open TypedUp — font recognition game">
+      <div class="card-preview"><div class="preview-type" aria-hidden="true"><strong>Aa</strong><div class="type-specimen"><span>TYPE / 01</span><small>Serif · Sans · Display</small></div></div></div>
+      <div class="card-info"><div class="card-titleline"><span class="card-title">TypedUp</span><span class="card-arrow">↗</span></div><p class="card-description">A quick font-recognition game for your typographic eye.</p><div class="card-meta"><span class="tag">Type game</span><span class="tag free">Free</span></div></div>
+    </a>
+        <a class="tool-card" href="/color/">
+          <div class="card-preview" aria-hidden="true"><div class="preview-color"><div class="color-swatch"></div><div class="rgb-bars"><span></span><span></span><span></span></div></div></div>
+          <div class="card-info"><div class="card-titleline"><span class="card-title">Color games</span><span class="card-arrow">↗</span></div><p class="card-description">Train your eye to read color values and spot the right code.</p></div>
+        </a>
       </div>
 <aside class="side-panel game-teaser" aria-label="Spot the difference game">
   <div class="side-panel-head"><h2>The Difference Game</h2><span class="panel-kicker">Endless mode</span></div>
@@ -713,7 +721,8 @@ body { overflow-x: clip; }
     <h2 class="game-title">Find five<br><span class="teaser-accent">differences.</span></h2>
     <p class="game-description">Compare two scenes and find five changes before time runs out. Each round gives you a new pair.</p>
     <div class="teaser-stats"><span><b>∞</b> rounds</span><span><b>5</b> differences per scene</span><span><b>0</b> repeats by design</span></div>
-    <button type="button" class="launch-game" id="launchGame">Play the Difference Game <span aria-hidden="true">↗</span></button>
+    <button type="button" class="launch-game" id="launchGame">Timed challenge <span aria-hidden="true">↗</span></button>
+    <button type="button" class="launch-game" id="practiceGame">Untimed practice <span aria-hidden="true">↗</span></button>
   </div>
 </aside>
     </div>
@@ -790,12 +799,12 @@ body { overflow-x: clip; }
     <div class="scene-hint" id="sceneHint" aria-live="polite">Every round is a new composition. <strong>&nbsp;You have 60 seconds.</strong></div>
     <div class="difference-bottom"><div class="difference-help">Tap a changed detail on either image.<br>Keyboard: <span class="kbd">Esc</span> to leave</div><div class="difference-bottom-actions"><button class="game-icon-btn hide-mobile" id="hintDifference" type="button">Give me a hint</button><button class="game-icon-btn primary" id="nextScene" type="button" disabled>Next scene ↗</button></div></div>
   </main>
-  <div class="round-toast" id="roundToast" role="status">All differences found!</div>
+  <div class="round-toast" id="roundToast" role="status"></div>
 </div>
 <script>
 (function(){
   const overlay=document.getElementById('differenceOverlay');
-  const launchButtons=[document.getElementById('launchGame'),document.getElementById('topLaunch')];
+  const launchButtons=[document.getElementById('launchGame'),document.getElementById('practiceGame')];
   const closeButton=document.getElementById('closeGame');
   const fullscreenButton=document.getElementById('fullscreenGame');
   const pair=document.getElementById('scenePair');
@@ -821,6 +830,7 @@ body { overflow-x: clip; }
   const shapeTypes=['circle','square','triangle','diamond','ring','pill','star'];
   const sceneNames=['Objects with opinions','A very small studio','Colour, out of line','The organised chaos','A study in almost'];
   let round=0,score=0,streak=0,found=new Set(),targets=[],current=null,hintUsed=false,roundLocked=false,toastTimer=null,previousScene=-1,timerRemaining=60,timerInterval=null;
+  let practice=false, launcher=null;
   const rand=(n)=>Math.floor(Math.random()*n);
   const pick=(a)=>a[rand(a.length)];
   const shuffle=(a)=>{for(let i=a.length-1;i>0;i--){const j=rand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -882,6 +892,7 @@ body { overflow-x: clip; }
   }
   function renderScene(){
     stopTimer();
+    toast.textContent='';toast.classList.remove('show');
     current=createScene();found=new Set();hintUsed=false;roundLocked=false;targets=current.diffIndices.slice();timerRemaining=60;updateTimer();
     document.getElementById('endlessRound').textContent=String(round).padStart(2,'0');
     document.getElementById('endlessScore').textContent=score;
@@ -891,7 +902,7 @@ body { overflow-x: clip; }
     document.getElementById('differenceTitle').innerHTML='Look closer<span>.</span>';
     document.getElementById('differenceProgress').style.width='0%';
     document.querySelector('.scene-pair').innerHTML='<section class="scene-card"><div class="scene-card-head"><b>01 / ORIGINAL</b><span>Take it in</span></div>'+sceneSvg(current,'left')+'</section><section class="scene-card"><div class="scene-card-head"><b>02 / THE DIFFERENCE</b><span>Tap the changes</span></div>'+sceneSvg(current,'right')+'</section>';
-    hintText.innerHTML='Every round is a new composition. <strong>&nbsp;You have 60 seconds.</strong>';
+    hintText.innerHTML=practice?'Find all five differences at your own pace.':'Every round is a new composition. <strong>&nbsp;You have 60 seconds.</strong>';
     hintButton.disabled=false;hintButton.textContent='Give me a hint';nextButton.disabled=true;nextButton.textContent='Next scene ↗';
     pair.querySelectorAll('.hit-target').forEach(el=>{
       el.addEventListener('click',()=>findDifference(Number(el.dataset.target)));
@@ -901,15 +912,15 @@ body { overflow-x: clip; }
   function updateTimer(){
     const timer=document.getElementById('roundTimer');
     if(!timer)return;
-    timer.textContent=timerRemaining+'s';
-    timer.classList.toggle('timer-urgent',timerRemaining<=10);
+    timer.textContent=practice?'Untimed':timerRemaining+'s';
+    timer.classList.toggle('timer-urgent',!practice&&timerRemaining<=10);
   }
   function stopTimer(){
     if(timerInterval!==null){clearInterval(timerInterval);timerInterval=null;}
   }
   function startTimer(){
     stopTimer();
-    if(roundLocked||!overlay.classList.contains('is-open'))return;
+    if(practice||roundLocked||!overlay.classList.contains('is-open'))return;
     updateTimer();
     timerInterval=setInterval(()=>{
       if(!overlay.classList.contains('is-open')||roundLocked){stopTimer();return;}
@@ -941,7 +952,7 @@ body { overflow-x: clip; }
       roundLocked=true;stopTimer();nextButton.disabled=false;nextButton.textContent='Next scene ↗';
       document.getElementById('differenceTitle').innerHTML='All found<span>!</span>';
       hintText.innerHTML='<strong>Five for five.</strong> New scene, new details — keep going.';
-      showToast('Round '+round+' cleared · +'+(hintUsed?25:50)+' points');
+      showToast('All differences found! +'+(hintUsed?25:50)+' points');
     }
   }
   function showToast(message){
@@ -959,7 +970,10 @@ body { overflow-x: clip; }
     hintText.innerHTML='Hint: inspect the area around <strong>'+Math.round(o.x/600*100)+'% across</strong> the scene. Points are halved for this find.';
     hintButton.disabled=true;hintButton.textContent='Hint used';
   }
-  function launch(){
+  function launch(button){
+    const nextPractice=button.id==='practiceGame';
+    if(practice!==nextPractice)round=0;
+    practice=nextPractice;launcher=button;
     overlay.classList.add('is-open');overlay.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
     if(!round){round=1;score=0;streak=0;renderScene();}
     startTimer();closeButton.focus();
@@ -967,8 +981,9 @@ body { overflow-x: clip; }
   async function close(){
     stopTimer();overlay.classList.remove('is-open');overlay.setAttribute('aria-hidden','true');document.body.style.overflow='';
     if(document.fullscreenElement){try{await document.exitFullscreen()}catch(e){}}
+    launcher?.focus();
   }
-  launchButtons.forEach(b=>{if(b)b.addEventListener('click',e=>{e.preventDefault();launch()})});
+  launchButtons.forEach(b=>{if(b)b.addEventListener('click',e=>{e.preventDefault();launch(b)})});
   closeButton.addEventListener('click',close);
   overlay.addEventListener('click',e=>{if(e.target===overlay)close()});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('is-open'))close()});
