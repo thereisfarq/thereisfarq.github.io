@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#20100d">
+  <meta name="theme-color" content="#9C2227">
   <meta name="description" content="Farq Studio. A design studio that celebrates difference.">
   <title>Farq Studio</title>
-  <link rel="stylesheet" href="./sequence.css?v=19">
+  <link rel="stylesheet" href="./sequence.css?v=20">
   <script src="./sequence.js?v=15" defer></script>
   <script src="./portal.js?v=15" defer></script>
   <script src="./audio.js?v=16" defer></script>
-  <script src="./type-tool.js?v=4" defer></script>
+  <script src="./type-tool.js?v=5" defer></script>
 </head>
 <body class="studio-page">
   <a class="skip" href="#work">Skip to selected work</a>
@@ -35,7 +35,17 @@
     <div class="theatre">
       <div class="stage" aria-hidden="true">
         <svg class="scenery backdrop" viewBox="0 0 700 393.65" preserveAspectRatio="xMidYMid slice" focusable="false">
-          <image href="./media/cut-paper.jpg" width="700" height="393.65"/>
+          <defs>
+            <filter id="story-accent" color-interpolation-filters="sRGB" x="0%" y="0%" width="100%" height="100%">
+              <feColorMatrix type="saturate" values="0"/>
+              <feComponentTransfer>
+                <feFuncR type="table" tableValues=".0902 .31 .611765 .67 .73 .785 .84 .9"/>
+                <feFuncG type="table" tableValues=".0784 .087 .133333 .18 .225 .285 .34 .42"/>
+                <feFuncB type="table" tableValues=".0941 .098 .152941 .2 .25 .31 .365 .445"/>
+              </feComponentTransfer>
+            </filter>
+          </defs>
+          <image href="./media/cut-paper.jpg" width="700" height="393.65" filter="url(#story-accent)"/>
         </svg>
         <svg class="mural" viewBox="0 0 620 620" focusable="false">
           <g class="original-mark" transform="translate(310 310) scale(1.98) translate(-72.65 -113.25)">
@@ -56,7 +66,7 @@
               <path d="M0 393.65H700V140C672 142 647 165 628 196C601 192 568 201 540 221C490 201 430 211 390 255C356 240 318 239 282 245C236 254 213 275 210 310C188 314 172 322 160 325C129 334 101 351 86 369C59 370 33 379 0 391Z"/>
             </clipPath>
           </defs>
-          <image href="./media/cut-paper.jpg" width="700" height="393.65" clip-path="url(#paper-cloud)"/>
+          <image href="./media/cut-paper.jpg" width="700" height="393.65" clip-path="url(#paper-cloud)" filter="url(#story-accent)"/>
         </svg>
         <div class="scene-shade"></div>
         <div class="story-lights">

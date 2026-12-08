@@ -1,6 +1,7 @@
 (() => {
   const toggle = document.querySelector('[data-type-toggle]')
   const canvas = document.querySelector('.canvas')
+  const cursor = document.querySelector('#close-pen')
   const studioMobile = matchMedia('(max-width: 44rem), (pointer: coarse) and (max-height: 500px) and (orientation: landscape)')
   const roots = canvas ? [canvas] : [...document.querySelectorAll('body > :is(header, main, footer)')]
   if (!toggle || !window.HTMLDialogElement?.prototype.showModal) return
@@ -48,6 +49,7 @@
 
   function setEditing(enabled) {
     toggle.setAttribute('aria-pressed', String(enabled))
+    cursor?.setAttribute('aria-pressed', String(!enabled))
     document.body.classList.toggle('type-editing', enabled)
     if (enabled) {
       targets = roots.flatMap(editableText)
@@ -72,6 +74,9 @@
     if (!event.matches && targets.length) setEditing(false)
   })
   toggle.addEventListener('click', () => setEditing(toggle.getAttribute('aria-pressed') === 'false'))
+  cursor?.addEventListener('click', () => {
+    if (targets.length) setEditing(false)
+  })
   document.querySelector('#open-pen')?.addEventListener('click', () => {
     if (targets.length) setEditing(false)
   })

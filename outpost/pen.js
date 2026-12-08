@@ -357,13 +357,14 @@
       fields.x.focus()
     }
   })
-  studio.addEventListener('keydown', event => {
+  document.addEventListener('keydown', event => {
+    if (studio.hidden) return
     if (event.key === 'Escape' && !shareDialog.open) {
       if (selection) select(null)
       else leavePen()
     }
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'z' &&
-        !event.target.matches('input') && !shareDialog.open) {
+        !event.target.closest?.('input, textarea, select, [contenteditable]') && !shareDialog.open) {
       event.preventDefault()
       undo()
     }
@@ -412,7 +413,17 @@
   openButton.addEventListener('click', enterPen)
   closeButton.addEventListener('click', leavePen)
 
+  function setPenMode(active) {
+    document.body.classList.toggle('pen-active', active)
+    source.inert = active
+    openButton.setAttribute('aria-expanded', String(active))
+    openButton.setAttribute('aria-pressed', String(active))
+    closeButton.setAttribute('aria-pressed', String(!active))
+    undoButton.hidden = shareButton.hidden = !active
+  }
+
   async function enterPen() {
+    if (!studio.hidden) return
     originalScroll = window.scrollY
     openButton.disabled = true
     try {
@@ -420,28 +431,26 @@
       await document.fonts?.ready
       studio.hidden = false
       if (!svg) createDrawing()
-      document.body.classList.add('pen-active')
-      source.inert = true
-      openButton.setAttribute('aria-expanded', 'true')
-      closeButton.focus({preventScroll: true})
+      setPenMode(true)
     } catch {
       svg = null
       records.length = 0
       stage.replaceChildren()
       studio.hidden = true
+      setPenMode(false)
       openButton.title = 'Retry Pen tool'
     } finally {
       openButton.disabled = false
     }
+    if (!studio.hidden) openButton.focus({preventScroll: true})
   }
 
   function leavePen() {
+    if (studio.hidden) return
     select(null)
     studio.hidden = true
-    document.body.classList.remove('pen-active')
-    source.inert = false
-    openButton.setAttribute('aria-expanded', 'false')
-    openButton.focus({preventScroll: true})
+    setPenMode(false)
+    closeButton.focus({preventScroll: true})
     window.scrollTo({top: originalScroll, behavior: 'instant'})
   }
 

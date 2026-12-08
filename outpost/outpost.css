@@ -42,19 +42,25 @@
 .difference-launch button { border: 1px solid #17141855; background: #fff; color: #171418; padding: .5rem .6rem; font: 600 .85rem/1.2 var(--body); cursor: pointer; }
 .difference-launch button:hover { background: var(--black); color: #fff; }
 
-.workshop-dock, .pen-toolbar {
+.workshop-dock {
   display: flex; align-items: center; gap: .22rem; width: max-content;
   border: 1px solid #fff4; border-radius: .7rem; padding: .3rem;
   background: #171418; color: #fff;
 }
 .workshop-dock { position: fixed; z-index: 7; left: 1rem; top: 50%; translate: 0 -50%; flex-direction: column; }
-.workshop-dock :is(button, a) {
+.workshop-dock button {
   display: grid; place-items: center; width: 2.5rem; height: 2.5rem;
   padding: 0; border: 0; border-radius: .38rem; background: transparent; color: inherit; cursor: pointer;
 }
-.workshop-dock :is(button, a):is(:hover,:focus-visible), .workshop-dock [aria-pressed="true"] { background: #fff; color: #171418; }
+.workshop-dock [aria-pressed="true"] { background: #fff; color: #171418; }
+.workshop-dock button:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
+.workshop-dock button:disabled { opacity: .48; cursor: default; }
+@media (hover: hover) {
+  .workshop-dock button:enabled:hover:not([aria-pressed="true"]) { background: #ffffff26; }
+}
 .workshop-dock svg { width: 1.2rem; height: 1.2rem; stroke: currentColor; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-.grid-off .grid-paper::before { display: none; }
+.pen-active .workshop-dock { z-index: 11; }
+.pen-active .workshop-dock [data-type-toggle] { display: none; }
 @media (max-width: 70rem) {
   .workshop-dock { left: 50%; top: auto; translate: -50% 0; bottom: max(.7rem,env(safe-area-inset-bottom)); flex-direction: row; }
   .outpost-page footer { padding-bottom: 5rem; }

@@ -10,19 +10,7 @@ body.pen-active { overflow: hidden; }
   color-scheme: dark;
   text-align: left;
 }
-.pen-toolbar {
-  position: sticky;
-  z-index: 2;
-  top: 0;
-  display: flex;
-  align-items: center;
-  gap: .5rem;
-  padding: .5rem 2vw;
-  background: #080808;
-  box-shadow: 0 1px #ffffff25;
-}
-.pen-toolbar > :last-child { margin-inline-start: auto; }
-.pen-toolbar button, .pen-share-actions :is(button, a), .pen-inspector button {
+.pen-share-actions :is(button, a), .pen-inspector button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -37,12 +25,11 @@ body.pen-active { overflow: hidden; }
   font: 500 .875rem/1.2 var(--body);
 }
 .pen-studio :focus-visible { outline-color: #ff94a3; }
-.pen-toolbar .pen-primary, .pen-share-actions .pen-primary { background: white; color: #151015; }
-.pen-toolbar :enabled:hover, .pen-share-actions :is(button, a):hover, .pen-inspector button:hover {
+.pen-share-actions .pen-primary { background: white; color: #151015; }
+.pen-share-actions :is(button, a):hover, .pen-inspector button:hover {
   background: #632c3d;
   color: white;
 }
-.pen-toolbar :disabled { opacity: .48; cursor: default; }
 .pen-hint { margin: .75rem 2vw .5rem; color: #d2c7cd; font-size: .875rem; }
 #pen-stage { width: 96%; margin-inline: auto; padding-block-end: 12rem; }
 #pen-stage > svg { display: block; width: 100%; height: auto; }
@@ -121,11 +108,10 @@ body.pen-active { overflow: hidden; }
 }
 
 
-.pen-toolbar svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; }
 #pen-share-dialog .close { position: absolute; inset: .5rem .6rem auto auto; background: none; border: 0; padding: .3rem .6rem; cursor: pointer; font: inherit; }
 .pen-inspector label, .pen-hint { font-family: var(--tertiary); }
 .pen-measure .canvas .bar { position: relative; }
 
-.pen-studio .pen-toolbar { top: .55rem; margin: .55rem auto; box-shadow: none; }
-.pen-studio .pen-toolbar button { width: 2.5rem; min-height: 2.5rem; border-radius: .37rem; background: transparent; }
-.pen-studio .pen-toolbar button:first-child { background: white; color: #171418; }
+@media (max-width: 70rem) {
+  .pen-inspector { bottom: calc(max(.7rem, env(safe-area-inset-bottom)) + 3.5rem); }
+}

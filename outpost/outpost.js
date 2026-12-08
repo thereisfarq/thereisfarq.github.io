@@ -12,9 +12,3 @@ window.addEventListener('message', async event => {
   })
   parent.postMessage({ type: 'farq:desk-layout', boxes }, event.origin === 'null' ? '*' : event.origin)
 })
-
-const grid = document.querySelector('#toggle-grid')
-grid.addEventListener('click', () => {
-  const visible = document.body.classList.toggle('grid-off') === false
-  grid.setAttribute('aria-pressed', String(visible))
-})
