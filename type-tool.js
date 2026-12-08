@@ -1,6 +1,7 @@
 (() => {
   const toggle = document.querySelector('[data-type-toggle]')
   const canvas = document.querySelector('.canvas')
+  const studioMobile = matchMedia('(max-width: 44rem), (pointer: coarse) and (max-height: 500px) and (orientation: landscape)')
   const roots = canvas ? [canvas] : [...document.querySelectorAll('body > :is(header, main, footer)')]
   if (!toggle || !window.HTMLDialogElement?.prototype.showModal) return
 
@@ -67,6 +68,9 @@
   }
 
   toggle.hidden = false
+  if (!canvas) studioMobile.addEventListener?.('change', event => {
+    if (!event.matches && targets.length) setEditing(false)
+  })
   toggle.addEventListener('click', () => setEditing(toggle.getAttribute('aria-pressed') === 'false'))
   document.querySelector('#open-pen')?.addEventListener('click', () => {
     if (targets.length) setEditing(false)

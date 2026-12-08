@@ -6,9 +6,11 @@ const discoveries = ['tusk', 'trunk', 'flank', 'tail', 'leg'].map(id => ({
   id,
   frame: frames.findIndex(section => section.id === id),
 }))
-const navigation = [...document.querySelectorAll('.bar nav a')]
+const navigation = [...document.querySelectorAll('.bar nav a')].reverse().map(link => ({
+  link, section: document.getElementById(link.hash.slice(1)),
+}))
 const reduce = matchMedia('(prefers-reduced-motion: reduce)')
-const touch = matchMedia('(pointer: coarse)')
+const touch = matchMedia('(pointer: coarse), (max-width: 44rem)')
 const ending = document.querySelector('#understand')
 const endingTitle = document.querySelector('#understand-title')
 const endingWords = [...ending.querySelectorAll('.ending-word > span')]
@@ -38,56 +40,90 @@ let lastTime
 let navSection
 let endingTimer
 let wordIndex = 0
+let geometry
+let drawnCamera
+let captionsWereReduced = false
+const previousInk = []
+const previousTravel = []
+
+function measureScene() {
+  const top = scrollY
+  const positions = frames.map(section => section.getBoundingClientRect())
+  const height = stage.clientHeight
+  const stickyTop = parseFloat(getComputedStyle(stage).top) || 0
+  const centers = positions.map(box => top + box.top + box.height / 2)
+  const storyEnd = top + positions[positions.length - 1].bottom
+  const sections = navigation.map(({ link, section }) => ({
+    link, top: top + section.getBoundingClientRect().top,
+  }))
+  return { height, stickyTop, centers, storyEnd, sections }
+}
+
+function paintCaptions(reading, height, centers) {
+  if (reduce.matches) {
+    if (captionsWereReduced) return
+    captionsWereReduced = true
+    captions.forEach(caption => {
+      caption.style.removeProperty('--line-ink')
+      caption.style.removeProperty('--line-travel')
+    })
+    previousInk.length = 0
+    previousTravel.length = 0
+    return
+  }
+  captionsWereReduced = false
+  const range = touch.matches ? 1.55 : 2.2
+  const travelLimit = touch.matches ? 12 : 24
+  captions.forEach((caption, i) => {
+    const distance = (centers[i] - reading) / height
+    const ink = ease(clamp(1 - Math.abs(distance) * range)).toFixed(3)
+    const travel = Math.round(Math.max(-travelLimit, Math.min(travelLimit, distance * travelLimit * 2)))
+    if (ink !== previousInk[i]) caption.style.setProperty('--line-ink', ink)
+    if (travel !== previousTravel[i]) caption.style.setProperty('--line-travel', `${travel}px`)
+    previousInk[i] = ink
+    previousTravel[i] = travel
+  })
+}
 
 function paint(time) {
   request = undefined
-  const height = stage.clientHeight
-  if (!height || location.hash === '#understand') { camera = undefined; return }
-  const reading = stage.getBoundingClientRect().top + height / 2
-  const boxes = frames.map(section => section.getBoundingClientRect())
-  const centers = boxes.map(box => box.top + box.height / 2)
+  if (location.hash === '#understand' || location.hash === '#404') { camera = undefined; return }
+  geometry ??= measureScene()
+  const { height, stickyTop, centers, storyEnd, sections } = geometry
+  if (!height) return
+  const scroll = scrollY
+  const reading = Math.min(scroll + stickyTop, storyEnd - height) + height / 2
+  const navigationLine = scroll + innerHeight * .58
+  const visible = sections.find(({ link, top }) => top < navigationLine &&
+    (link.hash !== '#story' || storyEnd > navigationLine))?.link
+  if (visible !== navSection) {
+    navSection?.removeAttribute('aria-current')
+    visible?.setAttribute('aria-current', 'location')
+    navSection = visible
+  }
+  if (storyEnd < scroll) { camera = undefined; return }
   const next = centers.findIndex(center => center >= reading)
   const right = next < 0 ? centers.length - 1 : next
   const left = Math.max(right - 1, 0)
   const span = centers[right] - centers[left]
   const contact = span > 0 ? clamp((reading - centers[left]) / span) : 0
   const target = left + contact
-  const storyBottom = boxes[boxes.length - 1].bottom
-  const visible = navigation.slice().reverse().find(link => {
-    const section = document.getElementById(link.hash.slice(1))
-    return section.getBoundingClientRect().top < innerHeight * .58 &&
-      (link.hash !== '#story' || storyBottom > innerHeight * .58)
-  })
-  if (visible !== navSection) {
-    navSection?.removeAttribute('aria-current')
-    visible?.setAttribute('aria-current', 'location')
-    navSection = visible
-  }
-  if (storyBottom < 0) { camera = undefined; return }
   camera ??= target
   const elapsed = Math.min(60, time - (lastTime ?? time - 16))
   lastTime = time
   if (reduce.matches) {
     camera = Math.round(target)
-    captions.forEach(caption => {
-      caption.style.removeProperty('--line-ink')
-      caption.style.removeProperty('--line-travel')
-    })
+  } else if (touch.matches) {
+    camera = target
   } else {
-    if (touch.matches) {
-      camera = target
-    } else {
-      camera = Math.max(target - .18, Math.min(target + .18, camera))
-      camera = mix(camera, target, 1 - Math.exp(-elapsed / 42))
-      if (Math.abs(camera - target) > .001) schedule()
-      else camera = target
-    }
-    captions.forEach((caption, i) => {
-      const distance = (centers[i] - reading) / height
-      caption.style.setProperty('--line-ink', ease(clamp(1 - Math.abs(distance) * 2.2)))
-      caption.style.setProperty('--line-travel', `${Math.max(-30, Math.min(30, distance * 56))}px`)
-    })
+    camera = Math.max(target - .18, Math.min(target + .18, camera))
+    camera = mix(camera, target, 1 - Math.exp(-elapsed / 42))
+    if (Math.abs(camera - target) > .001) schedule()
+    else camera = target
   }
+  paintCaptions(reading, height, centers)
+  if (camera === drawnCamera) return
+  drawnCamera = camera
   const back = Math.floor(camera)
   const forward = Math.min(shots.length - 1, back + 1)
   const progress = ease(camera - back)
@@ -111,12 +147,24 @@ function schedule() {
   if (request === undefined) request = requestAnimationFrame(paint)
 }
 
+function invalidateScene() {
+  geometry = undefined
+  schedule()
+}
+
 window.addEventListener('scroll', schedule, { passive: true })
-window.addEventListener('resize', schedule)
+window.addEventListener('resize', invalidateScene)
 window.visualViewport?.addEventListener('resize', schedule)
 if (reduce.addEventListener) reduce.addEventListener('change', schedule)
 else reduce.addListener(schedule)
-document.addEventListener('farq:type-edit', schedule)
+document.addEventListener('farq:type-edit', invalidateScene)
+document.fonts?.ready.then(invalidateScene)
+if ('ResizeObserver' in window) {
+  const sizeObserver = new ResizeObserver(invalidateScene)
+  sizeObserver.observe(stage)
+  for (const { section } of navigation) sizeObserver.observe(section)
+  sizeObserver.observe(document.querySelector('.theatre'))
+}
 
 function nextEndingWord() {
   endingWords[wordIndex].classList.remove('word-current')
@@ -176,6 +224,32 @@ window.addEventListener('hashchange', event => {
 if (location.hash === '#understand') startEnding()
 schedule()
 
+const credits = document.querySelector('.site-credits')
+const creditsToggle = credits.querySelector('summary')
+let hoveredCredits = false
+credits.addEventListener('pointerenter', event => {
+  if (event.pointerType === 'mouse' && !credits.open) {
+    hoveredCredits = true
+    credits.open = true
+  }
+})
+credits.addEventListener('pointerleave', () => {
+  if (hoveredCredits && !credits.matches(':focus-within')) credits.open = false
+  hoveredCredits = false
+})
+creditsToggle.addEventListener('click', event => {
+  if (!hoveredCredits) return
+  event.preventDefault()
+  hoveredCredits = false
+})
+credits.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && credits.open) {
+    hoveredCredits = false
+    credits.open = false
+    creditsToggle.focus()
+  }
+})
+
 const revealSections = [...document.querySelectorAll('.work-card, .desk-links a')]
 if (!reduce.matches && 'IntersectionObserver' in window) {
   const appears = new IntersectionObserver(entries => {
@@ -183,8 +257,8 @@ if (!reduce.matches && 'IntersectionObserver' in window) {
       if (!entry.isIntersecting) continue
       appears.unobserve(entry.target)
       entry.target.animate([
-        { opacity: .55, filter: 'blur(4px)', transform: 'translateY(9px)' },
-        { opacity: 1, filter: 'blur(0)', transform: 'translateY(0)' },
+        { opacity: .65, transform: 'translateY(9px)' },
+        { opacity: 1, transform: 'translateY(0)' },
       ], { duration: 440, easing: 'cubic-bezier(.2,.8,.3,1)' })
     }
   }, { threshold: .15 })

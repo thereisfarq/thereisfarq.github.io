@@ -6,16 +6,16 @@
   <meta name="theme-color" content="#20100d">
   <meta name="description" content="Farq Studio. A design studio that celebrates difference.">
   <title>Farq Studio</title>
-  <link rel="stylesheet" href="./sequence.css?v=14">
-  <script src="./sequence.js?v=12" defer></script>
+  <link rel="stylesheet" href="./sequence.css?v=15">
+  <script src="./sequence.js?v=13" defer></script>
   <script src="./portal.js?v=13" defer></script>
-  <script src="./audio.js?v=13" defer></script>
+  <script src="./audio.js?v=14" defer></script>
   <script src="./measure.js?v=2" defer></script>
-  <script src="./type-tool.js" defer></script>
+  <script src="./type-tool.js?v=2" defer></script>
 </head>
-<body>
+<body class="studio-page">
   <a class="skip" href="#work">Skip to selected work</a>
-  <header class="bar">
+  <header class="bar studio-bar">
     <a href="#opening" aria-label="Farq Studio, back to the opening"><img src="./media/farq-wordmark.svg" alt="Farq Studio" width="3185" height="675"></a>
     <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#story">Story</a><a href="#desk">Desk</a><a href="#outpost">Outpost</a></nav>
   </header>
@@ -30,7 +30,7 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V5h16v2M12 5v14m-4 0h8"/></svg>
     </button>
   </div>
-  <audio id="soundtrack" src="./media/jaago.mp3" preload="none" loop></audio>
+  <audio id="soundtrack" src="./media/jaago.mp3?v=2" preload="none" loop></audio>
   <audio id="narration" preload="none"></audio>
   <main>
     <div class="theatre">
@@ -64,7 +64,7 @@
       <div class="beats">
         <section class="beat opening" data-beat id="opening" aria-labelledby="opening-title">
           <div class="line">
-            <h1 id="opening-title">Farq<br>Studio</h1>
+            <h1 id="opening-title">Farq<br> Studio</h1>
             <p>A design studio that celebrates difference.</p>
             <a class="ink-link" href="#work">Skip the story, get to business</a>
           </div>
@@ -229,7 +229,13 @@
     </div>
     <nav aria-label="Footer links">
       <a href="#opening">Back to the opening</a>
-      <a href="https://lifafa.bandcamp.com/track/jaago">Music · “Jaago” by Lifafa</a>
+      <details class="site-credits">
+        <summary>Credits</summary>
+        <dl>
+          <div><dt>Site</dt><dd>© Dev Khatri</dd></div>
+          <div><dt>Music</dt><dd><a href="https://lifafa.bandcamp.com/track/jaago">“Jaago” by Lifafa</a></dd></div>
+        </dl>
+      </details>
       <a href="https://wa.me/919235605177">Get in touch</a>
     </nav>
   </footer>
