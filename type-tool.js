@@ -95,6 +95,7 @@
     const value = field.value.trim()
     if (!value) return
     selection.textContent = value.replace(/\s+/g, ' ')
+    selection.closest('.heading-with-art')?.classList.add('heading-edited')
     document.dispatchEvent(new Event('farq:type-edit'))
     dialog.close()
   })

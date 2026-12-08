@@ -37,7 +37,7 @@
   function loadArtwork() {
     return new Promise((resolve, reject) => {
       const script = document.createElement('script')
-      script.src = '../media/pen-artwork.js'
+      script.src = '../media/pen-artwork.js?v=2'
       script.onload = resolve
       script.onerror = () => {
         script.remove()
@@ -94,6 +94,7 @@
 
   function textVector(element, frame) {
     if (!element.getClientRects().length || getComputedStyle(element).visibility === 'hidden') return
+    if (element.parentElement.matches('.heading-with-art:not(.heading-edited)')) return
     const style = getComputedStyle(element)
     const fontSize = parseFloat(style.fontSize)
     const fontWeight = style.fontWeight
@@ -154,12 +155,14 @@
     const file = image.getAttribute('src').split('/').pop()
     const art = window.farqArtwork[file]
     const rect = image.getBoundingClientRect()
+    if (!art || !rect.width) return
     const [left, top, width] = art.viewBox
     const scale = rect.width / width
+    const name = { 'farq-square.svg': 'Farq lockup', 'desk-heading.svg': 'The Desk lockup' }[file] || 'Farq wordmark'
     art.paths.forEach(([d, fillRule], index) => {
       const path = shape('path', {d, fill: '#fff', 'fill-rule': fillRule,
         transform: `translate(${rect.left - frame.left} ${rect.top - frame.top}) scale(${scale}) translate(${-left} ${-top})`})
-      register(path, `${file === 'farq-square.svg' ? 'Farq lockup' : 'Farq wordmark'} · path ${index + 1}`, {d})
+      register(path, `${name} · path ${index + 1}`, {d})
     })
   }
 

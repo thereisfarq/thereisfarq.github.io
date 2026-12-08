@@ -16,7 +16,8 @@
 
   function bounds(element) {
     const { x, y, width, height } = element.getBoundingClientRect()
-    return { x, y, width, height, size: parseFloat(getComputedStyle(element).fontSize) }
+    const text = element.querySelector('h1, h2') || element
+    return { x, y, width, height, size: parseFloat(getComputedStyle(text).fontSize) }
   }
 
   function label(text, title = false) {
@@ -53,10 +54,13 @@
       const end = boxes.find(box => box.name === key)
       if (!dimensions.every(dimension => Number.isFinite(end?.[dimension]))) return null
       const outline = vector('rect', { rx: '1', pathLength: '1', fill: 'none', class: 'portal-outline' })
-      const glyph = key === 'intro' ? null : label(key === 'title' ? startTitle.textContent : end.text, key === 'title')
+      const art = key === 'title' && startTitle.matches(':not(.heading-edited)') ? startTitle.querySelector('.heading-art') : null
+      const glyph = key === 'intro' || art ? null : label(key === 'title' ? startTitle.querySelector('h2').textContent : end.text, key === 'title')
+      const image = art ? vector('image', { href: art.getAttribute('src'), preserveAspectRatio: 'xMidYMid meet' }) : null
       svg.append(outline)
       if (glyph) svg.append(glyph)
-      return { key, start, end, outline, glyph }
+      if (image) svg.append(image)
+      return { key, start, end, outline, glyph, image }
     })
     if (parts.some(part => !part)) return null
     const entryLabel = label(entry.textContent)
@@ -67,10 +71,13 @@
   function paint(plan, progress) {
     const amount = progress * progress * (3 - 2 * progress)
     const opacity = Math.max(0, Math.min(1, (progress - .23) * 2.3))
-    for (const { key, start, end, outline, glyph } of plan.parts) {
+    for (const { key, start, end, outline, glyph, image } of plan.parts) {
       const blend = name => start[name] + (end[name] - start[name]) * amount
       const [x, y, width, height, size] = dimensions.map(blend)
-      for (const [name, value] of Object.entries({ x, y, width, height })) outline.setAttribute(name, value)
+      for (const [name, value] of Object.entries({ x, y, width, height })) {
+        outline.setAttribute(name, value)
+        image?.setAttribute(name, value)
+      }
       if (key === 'play' || key === 'journal') outline.setAttribute('opacity', opacity)
       if (glyph) position(glyph, x + width / 2, y + height / 2, size, key === 'title' ? 1 : opacity)
       if (key === 'tools') {

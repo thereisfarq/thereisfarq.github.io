@@ -3,10 +3,11 @@ window.addEventListener('message', async event => {
   await document.fonts?.ready
   const boxes = [...document.querySelectorAll('[data-portal]')].map(element => {
     const { x, y, width, height } = element.getBoundingClientRect()
+    const text = element.querySelector('h1, h2') || element
     return {
       name: element.dataset.portal, x, y, width, height,
-      text: element.textContent.trim(),
-      size: parseFloat(getComputedStyle(element).fontSize),
+      text: text.textContent.trim(),
+      size: parseFloat(getComputedStyle(text).fontSize),
     }
   })
   parent.postMessage({ type: 'farq:desk-layout', boxes }, event.origin === 'null' ? '*' : event.origin)
