@@ -6,10 +6,10 @@
   <meta name="theme-color" content="#20100d">
   <meta name="description" content="Farq Studio. A design studio that celebrates difference.">
   <title>Farq Studio</title>
-  <link rel="stylesheet" href="./sequence.css?v=16">
-  <script src="./sequence.js?v=14" defer></script>
+  <link rel="stylesheet" href="./sequence.css?v=17">
+  <script src="./sequence.js?v=15" defer></script>
   <script src="./portal.js?v=14" defer></script>
-  <script src="./audio.js?v=15" defer></script>
+  <script src="./audio.js?v=16" defer></script>
   <script src="./type-tool.js?v=3" defer></script>
 </head>
 <body class="studio-page">
@@ -29,7 +29,7 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V5h16v2M12 5v14m-4 0h8"/></svg>
     </button>
   </div>
-  <audio id="soundtrack" src="./media/jaago.mp3?v=2" preload="none" loop></audio>
+  <audio id="soundtrack" src="./media/jaago.mp3?v=3" preload="none" loop></audio>
   <audio id="narration" preload="none"></audio>
   <main>
     <div class="theatre">
@@ -50,6 +50,9 @@
             <g transform="translate(522 437) scale(0.193) translate(-3476 -4331)"><use href="#farq-path-11"/><use href="#farq-path-12"/><use href="#farq-path-16"/></g>
           </g>
         </svg>
+        <div class="story-lights">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
         <svg class="scenery foreground-cloud" viewBox="0 0 700 393.65" preserveAspectRatio="xMidYMid slice" focusable="false">
           <defs>
             <clipPath id="paper-cloud">
@@ -69,42 +72,43 @@
           </div>
         </section>
         <section class="beat encounter prologue" data-beat id="story" aria-labelledby="story-title">
-          <div class="line"><h2 id="story-title">Six blind men set out to meet a stranger.</h2></div>
+          <div class="line"><h2 id="story-title">Six blind men set out to meet a stranger they’d never known.</h2></div>
         </section>
         <section class="beat encounter arrival" data-beat id="arrival" aria-labelledby="arrival-title">
-          <div class="line"><p class="label">Their first encounter</p><h2 id="arrival-title">An elephant.</h2><p>Each reached for a different part.</p></div>
+          <div class="line"><h2 id="arrival-title">An elephant.</h2><p>Each reached for a different part.</p></div>
         </section>
         <section class="beat encounter" data-beat id="tusk" aria-labelledby="tusk-title">
-          <div class="line"><h2 id="tusk-title" class="spoken-line">“A Blade”</h2><p>A hand finds a smooth curve and a sharp point.</p></div>
+          <div class="line discovery"><p>The first man’s hand finds a smooth curve and a sharp point.</p><h2 id="tusk-title" data-spoken-at="4.00" class="spoken-line">“A Blade”</h2><p class="delivery">he thinks.</p></div>
         </section>
         <section class="beat encounter" data-beat id="trunk" aria-labelledby="trunk-title">
-          <div class="line"><h2 id="trunk-title" class="spoken-line">“A Snake”</h2><p>Something warm curls around a wrist.</p></div>
+          <div class="line discovery"><p>Something warm curls around the second man’s wrist.</p><h2 id="trunk-title" data-spoken-at="3.42" class="spoken-line">“A Snake”</h2><p class="delivery">he imagines.</p></div>
         </section>
         <section class="beat encounter" data-beat id="flank" aria-labelledby="flank-title">
-          <div class="line"><h2 id="flank-title" class="spoken-line">“A Wall”</h2><p>His palms move across a surface with no edge.</p></div>
+          <div class="line discovery"><p>The third one’s palms move across a surface with no edge.</p><h2 id="flank-title" data-spoken-at="3.70" class="spoken-line">“A Wall”</h2><p class="delivery">he says confidently.</p></div>
         </section>
         <section class="beat encounter" data-beat id="tail" aria-labelledby="tail-title">
-          <div class="line"><h2 id="tail-title" class="spoken-line">“A Rope”</h2><p>A rough tassel slips through his fingers.</p></div>
+          <div class="line discovery"><p>A rough tassel slips through the fourth one’s fingers.</p><h2 id="tail-title" data-spoken-at="3.12" class="spoken-line">“A Rope”</h2><p class="delivery">he exclaims.</p></div>
         </section>
         <section class="beat encounter" data-beat id="leg" aria-labelledby="leg-title">
-          <div class="line"><h2 id="leg-title" class="spoken-line">“A Pillar”</h2><p>He reaches around it. His fingers barely meet.</p></div>
+          <div class="line discovery"><p>The fifth one reaches around a structure, his fingers barely meet.</p><h2 id="leg-title" data-spoken-at="4.32" class="spoken-line">“A Pillar”</h2><p class="delivery">he scoffs.</p></div>
         </section>
         <section class="beat encounter quarrel" data-beat id="quarrel" aria-labelledby="quarrel-title">
           <div class="line">
-            <h2 id="quarrel-title">They quarreled.</h2>
-            <p>“A Blade,” said one. “A Snake,” said another. The others insisted it was “A Wall,” “A Rope,” or “A Pillar.” The more certain each man grew, the louder they argued.</p>
+            <p class="quarrel-lead">When discussing their experience,</p>
+            <h2 id="quarrel-title">they quarreled.</h2>
+            <p>“A Blade,” said one. “A Snake,” said another. Eventually everyone said the same thing: “You’re wrong.” The more certain each man grew, the louder they argued.</p>
           </div>
         </section>
         <section class="beat encounter moral" data-beat id="moral" aria-labelledby="moral-title">
           <div class="line">
-            <h2 id="moral-title">Each held a piece.</h2>
+            <h2 id="moral-title">Each held a piece of the truth.</h2>
             <p>Each had felt something real. Listening to one another could have helped them understand the whole.</p>
           </div>
         </section>
         <section class="beat resolve" data-beat id="whole" aria-labelledby="whole-title">
           <div class="line">
-            <p class="label">I said there were six.</p>
-            <h2 id="whole-title" tabindex="-1">You’re the sixth.</h2>
+            <p class="label">At the start I said there were six blind men.</p>
+            <h2 id="whole-title" data-spoken-at="3.03" tabindex="-1">You, my friend, are the sixth.</h2>
             <p class="story-ending" role="status">They’re still arguing. What do you do?</p>
             <div class="story-choices" role="group" aria-label="What do you do?">
               <a href="#404">Scream louder</a>
@@ -218,12 +222,13 @@
       <img src="./media/section-heading-reference.svg" width="6603" height="361" alt="धन्यवाद · Thank you · شکریہ">
     </div>
     <nav aria-label="Footer links">
-      <a href="#opening">Back to the opening</a>
+      <a href="#opening">Back to top</a>
       <details class="site-credits">
         <summary>Credits</summary>
         <dl>
           <div><dt>Site</dt><dd>© Dev Khatri</dd></div>
           <div><dt>Music</dt><dd><a href="https://lifafa.bandcamp.com/track/jaago">“Jaago” by Lifafa</a></dd></div>
+          <div><dt>Voice</dt><dd>Achille Valerio via <a href="https://elevenlabs.io/">ElevenLabs.io</a></dd></div>
         </dl>
       </details>
       <a href="https://wa.me/919235605177">Get in touch</a>

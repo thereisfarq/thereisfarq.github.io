@@ -3,23 +3,29 @@
   const dialogueButton = document.querySelector('[data-audio="dialogue"]')
   const soundtrack = document.querySelector('#soundtrack')
   const narration = document.querySelector('#narration')
-  const frames = [...document.querySelectorAll('.theatre [data-beat]:not(.opening)')]
+  const stage = document.querySelector('.theatre .stage')
   let dialogueEnabled = false
   let candidate = null
   let started = null
   let pending
-  let frame
+  let highlighted
+
+  function resetHighlight() {
+    highlighted?.removeAttribute('data-voice-pending')
+    highlighted = undefined
+  }
 
   function stopNarration() {
     clearTimeout(pending)
     narration.pause()
+    resetHighlight()
     soundtrack.volume = .27
   }
 
   function playNarration(id) {
     if (!dialogueEnabled || !id || id === started) return
     started = id
-    narration.src = './media/voice/' + id + '.wav?v=3'
+    narration.src = './media/voice/' + id + '.wav?v=4'
     narration.play().catch(() => {
       if (started === id) started = null
     })
@@ -27,26 +33,17 @@
 
   function activeCue() {
     if (location.hash === '#404' || location.hash === '#understand') return null
-    const point = innerHeight * .59
-    return frames.find(section => {
-      const box = section.getBoundingClientRect()
-      return box.top <= point && box.bottom > point
-    })?.id ?? null
+    return stage.dataset.storyCue || null
   }
 
   function update() {
-    frame = undefined
     if (!dialogueEnabled) return
     const current = activeCue()
     if (candidate === current) return
     candidate = current
     started = null
     stopNarration()
-    if (current) pending = setTimeout(() => playNarration(current), 180)
-  }
-
-  function schedule() {
-    if (dialogueEnabled && frame === undefined) frame = requestAnimationFrame(update)
+    if (current) pending = setTimeout(() => playNarration(current), 150)
   }
 
   function state(button, enabled) {
@@ -86,9 +83,22 @@
       stopNarration()
     }
   })
-  narration.addEventListener('playing', () => { if (dialogueEnabled && started) soundtrack.volume = .1 })
-  narration.addEventListener('ended', () => { soundtrack.volume = .27 })
-  window.addEventListener('scroll', schedule, { passive: true })
-  window.addEventListener('resize', schedule)
-  window.addEventListener('hashchange', schedule)
+  narration.addEventListener('playing', () => {
+    if (!dialogueEnabled || !started) return
+    soundtrack.volume = .1
+    const title = document.getElementById(started)?.querySelector('[data-spoken-at]')
+    if (title && narration.currentTime < Number(title.dataset.spokenAt)) {
+      highlighted = title
+      title.setAttribute('data-voice-pending', '')
+    }
+  })
+  narration.addEventListener('timeupdate', () => {
+    if (highlighted && narration.currentTime >= Number(highlighted.dataset.spokenAt)) resetHighlight()
+  })
+  narration.addEventListener('ended', () => {
+    soundtrack.volume = .27
+    resetHighlight()
+  })
+  document.addEventListener('farq:story-cue', update)
+  window.addEventListener('hashchange', update)
 })()

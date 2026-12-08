@@ -42,9 +42,18 @@ let endingTimer
 let wordIndex = 0
 let geometry
 let drawnCamera
+let lightsOn = false
+let storyCue = null
 let captionsWereReduced = false
 const previousInk = []
 const previousTravel = []
+
+function setStoryCue(id) {
+  if (id === storyCue) return
+  storyCue = id
+  stage.dataset.storyCue = id ?? ''
+  document.dispatchEvent(new Event('farq:story-cue'))
+}
 
 function measureScene() {
   const top = scrollY
@@ -87,11 +96,17 @@ function paintCaptions(reading, height, centers) {
 
 function paint(time) {
   request = undefined
-  if (location.hash === '#understand' || location.hash === '#404') { camera = undefined; return }
+  if (location.hash === '#understand' || location.hash === '#404') {
+    if (lightsOn) stage.classList.remove('story-lit')
+    lightsOn = false
+    camera = undefined
+    setStoryCue(null)
+    return
+  }
   geometry ??= measureScene()
   const { height, stickyTop, centers, storyEnd, sections } = geometry
   if (!height) return
-  const scroll = scrollY
+  const scroll = Math.max(0, scrollY)
   const reading = Math.min(scroll + stickyTop, storyEnd - height) + height / 2
   const navigationLine = scroll + innerHeight * .58
   const visible = sections.find(({ link, top }) => top < navigationLine &&
@@ -101,34 +116,50 @@ function paint(time) {
     visible?.setAttribute('aria-current', 'location')
     navSection = visible
   }
-  if (storyEnd < scroll) { camera = undefined; return }
+  const storyRemaining = storyEnd - scroll - stickyTop
+  if (storyRemaining < 1) {
+    if (lightsOn) stage.classList.remove('story-lit')
+    lightsOn = false
+    camera = undefined
+    setStoryCue(null)
+    return
+  }
   const next = centers.findIndex(center => center >= reading)
   const right = next < 0 ? centers.length - 1 : next
   const left = Math.max(right - 1, 0)
   const span = centers[right] - centers[left]
   const contact = span > 0 ? clamp((reading - centers[left]) / span) : 0
   const target = left + contact
-  camera ??= target
+  const beat = frames[Math.round(target)]
+  setStoryCue(beat.classList.contains('opening') ? null : beat.id)
+  if (camera === undefined || Math.abs(camera - target) > .9) camera = target
   const elapsed = Math.min(60, time - (lastTime ?? time - 16))
   lastTime = time
   if (reduce.matches) {
     camera = Math.round(target)
-  } else if (touch.matches) {
-    camera = target
   } else {
-    camera = Math.max(target - .18, Math.min(target + .18, camera))
-    camera = mix(camera, target, 1 - Math.exp(-elapsed / 42))
+    const slack = touch.matches ? .11 : .18
+    camera = Math.max(target - slack, Math.min(target + slack, camera))
+    camera = mix(camera, target, 1 - Math.exp(-elapsed / (touch.matches ? 30 : 42)))
     if (Math.abs(camera - target) > .001) schedule()
     else camera = target
   }
   paintCaptions(reading, height, centers)
+  const progressLight = reduce.matches ? (target > .8 ? .65 : 0) : ease(clamp((target - .55) / .5))
+  const light = progressLight * ease(clamp(storyRemaining / (height * .28)))
+  const showLights = light > .005
+  if (showLights !== lightsOn) {
+    stage.classList.toggle('story-lit', showLights)
+    lightsOn = showLights
+  }
+  if (showLights) stage.style.setProperty('--story-light', light.toFixed(3))
   if (camera === drawnCamera) return
   drawnCamera = camera
   const back = Math.floor(camera)
   const forward = Math.min(shots.length - 1, back + 1)
   const progress = ease(camera - back)
   const [x, y, scale, binding, cast] = shots[back].map((value, i) => mix(value, shots[forward][i], progress))
-  artwork.setAttribute('transform', `translate(310 310) scale(${scale}) translate(${-x} ${-y})`)
+  artwork.setAttribute('transform', `translate(310 310) scale(${scale.toFixed(4)}) translate(${(-x).toFixed(3)} ${(-y).toFixed(3)})`)
   stage.style.setProperty('--binding', binding)
   stage.style.setProperty('--cast', cast)
   const coverFigures = 1 - ease(clamp(camera / .56))
@@ -137,7 +168,7 @@ function paint(time) {
     stage.style.setProperty('--figure-' + id, Math.max(coverFigures, discovered))
   }
   stage.style.setProperty('--story-focus', ease(clamp(camera)))
-  stage.style.setProperty('--ending-focus', ease(clamp(camera - (shots.length - 2))))
+  stage.style.setProperty('--ending-focus', ease(clamp((camera - 8.65) / .6)))
   stage.style.setProperty('--scenery-x', `${(78.5 - x) / 6}px`)
   stage.style.setProperty('--scenery-y', `${(114 - y) / 7}px`)
   stage.style.setProperty('--scenery-scale', 1 + (scale - 2) * .038)
