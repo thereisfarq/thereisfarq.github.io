@@ -28,8 +28,7 @@
 
   function clear() {
     if (!transition) return
-    const { layer, wait, deadline } = transition
-    clearTimeout(wait)
+    const { layer, deadline } = transition
     clearTimeout(deadline)
     layer.remove()
     document.body.classList.remove('portal-open')
@@ -37,7 +36,7 @@
   }
 
   entry.addEventListener('click', event => {
-    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.shiftKey || event.ctrlKey || event.altKey || reduced.matches) return
+    if (event.defaultPrevented || event.button > 0 || event.metaKey || event.shiftKey || event.ctrlKey || event.altKey || reduced.matches) return
     event.preventDefault()
     if (transition) return
 
@@ -71,7 +70,7 @@
       return { start, outline, glyph }
     })
 
-    const current = { layer, next, parts, ready: false, started: false }
+    const current = { layer, next, parts, started: false }
     transition = current
     const arrive = () => { if (transition === current) location.assign(entry.href) }
     current.animate = () => {
@@ -83,7 +82,7 @@
         const elapsed = time - begun
         const progress = Math.min(1, elapsed / 570)
         draw(parts, progress * progress * (3 - 2 * progress))
-        if (elapsed > 450 && current.ready) layer.classList.add('portal-settled')
+        if (elapsed > 450) layer.classList.add('portal-settled')
         if (elapsed < 830) requestAnimationFrame(step)
         else arrive()
       }
@@ -95,8 +94,7 @@
     document.body.classList.add('portal-open')
     document.body.append(layer)
     skip.focus({preventScroll: true})
-    current.wait = setTimeout(current.animate, 450)
-    current.deadline = setTimeout(arrive, 1700)
+    current.deadline = setTimeout(arrive, 3500)
   })
 
   window.addEventListener('message', event => {
@@ -107,9 +105,8 @@
       const numeric = ['x', 'y', 'width', 'height', 'size'].every(key => Number.isFinite(end?.[key]))
       if (numeric && typeof end.text === 'string') part.end = end
     }
-    current.ready = true
-    clearTimeout(current.wait)
-    current.wait = setTimeout(current.animate, 170)
+    clearTimeout(current.deadline)
+    current.animate()
   })
   window.addEventListener('pageshow', clear)
   window.addEventListener('keydown', event => {

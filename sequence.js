@@ -8,6 +8,13 @@ const discoveries = ['tusk', 'trunk', 'flank', 'tail', 'leg'].map(id => ({
 }))
 const navigation = [...document.querySelectorAll('.bar nav a')]
 const reduce = matchMedia('(prefers-reduced-motion: reduce)')
+const touch = matchMedia('(pointer: coarse)')
+const ending = document.querySelector('#understand')
+const endingTitle = document.querySelector('#understand-title')
+const endingWords = [...ending.querySelectorAll('.ending-word > span')]
+const endingContinue = ending.querySelector('.ending-continue')
+const work = document.querySelector('#work')
+const pageContent = document.querySelectorAll('body > :is(header, main, footer, .skip)')
 // Each shot carries the original artwork’s framing, border visibility, and cast visibility.
 const shots = [
   [72.65, 113.25, 1.98, 1, 0],
@@ -29,10 +36,14 @@ let request
 let camera
 let lastTime
 let navSection
+let endingTimer
+let wordIndex = 0
 
 function paint(time) {
   request = undefined
-  const reading = innerHeight - stage.clientHeight / 2
+  const height = stage.clientHeight
+  if (!height || location.hash === '#understand') { camera = undefined; return }
+  const reading = stage.getBoundingClientRect().top + height / 2
   const boxes = frames.map(section => section.getBoundingClientRect())
   const centers = boxes.map(box => box.top + box.height / 2)
   const next = centers.findIndex(center => center >= reading)
@@ -41,17 +52,18 @@ function paint(time) {
   const span = centers[right] - centers[left]
   const contact = span > 0 ? clamp((reading - centers[left]) / span) : 0
   const target = left + contact
-  const visible = navigation.findLast(link => {
+  const storyBottom = boxes[boxes.length - 1].bottom
+  const visible = navigation.slice().reverse().find(link => {
     const section = document.getElementById(link.hash.slice(1))
     return section.getBoundingClientRect().top < innerHeight * .58 &&
-      (link.hash !== '#story' || boxes.at(-1).bottom > innerHeight * .58)
+      (link.hash !== '#story' || storyBottom > innerHeight * .58)
   })
   if (visible !== navSection) {
     navSection?.removeAttribute('aria-current')
     visible?.setAttribute('aria-current', 'location')
     navSection = visible
   }
-  if (['#404', '#understand'].includes(location.hash) || boxes.at(-1).bottom < 0) { camera = undefined; return }
+  if (storyBottom < 0) { camera = undefined; return }
   camera ??= target
   const elapsed = Math.min(60, time - (lastTime ?? time - 16))
   lastTime = time
@@ -62,12 +74,16 @@ function paint(time) {
       caption.style.removeProperty('--line-travel')
     })
   } else {
-    camera = Math.max(target - .18, Math.min(target + .18, camera))
-    camera = mix(camera, target, 1 - Math.exp(-elapsed / 42))
-    if (Math.abs(camera - target) > .001) schedule()
-    else camera = target
+    if (touch.matches) {
+      camera = target
+    } else {
+      camera = Math.max(target - .18, Math.min(target + .18, camera))
+      camera = mix(camera, target, 1 - Math.exp(-elapsed / 42))
+      if (Math.abs(camera - target) > .001) schedule()
+      else camera = target
+    }
     captions.forEach((caption, i) => {
-      const distance = (centers[i] - reading) / stage.clientHeight
+      const distance = (centers[i] - reading) / height
       caption.style.setProperty('--line-ink', ease(clamp(1 - Math.abs(distance) * 2.2)))
       caption.style.setProperty('--line-travel', `${Math.max(-30, Math.min(30, distance * 56))}px`)
     })
@@ -97,17 +113,67 @@ function schedule() {
 
 window.addEventListener('scroll', schedule, { passive: true })
 window.addEventListener('resize', schedule)
-reduce.addEventListener('change', schedule)
+window.visualViewport?.addEventListener('resize', schedule)
+if (reduce.addEventListener) reduce.addEventListener('change', schedule)
+else reduce.addListener(schedule)
+document.addEventListener('farq:type-edit', schedule)
+
+function nextEndingWord() {
+  endingWords[wordIndex].classList.remove('word-current')
+  wordIndex = (wordIndex + 1) % endingWords.length
+  endingWords[wordIndex].classList.add('word-current')
+  endingTimer = setTimeout(wordIndex === 0 ? revealWork : nextEndingWord, wordIndex === 0 ? 1250 : 940)
+}
+
+function startEnding() {
+  pageContent.forEach(element => { element.inert = true })
+  endingTitle.focus({ preventScroll: true })
+  endingTimer = setTimeout(nextEndingWord, 1550)
+}
+
+function resetEnding() {
+  clearTimeout(endingTimer)
+  ending.classList.remove('ending-exit')
+  endingWords[wordIndex].classList.remove('word-current')
+  wordIndex = 0
+  endingWords[wordIndex].classList.add('word-current')
+  pageContent.forEach(element => { element.inert = false })
+}
+
+function revealWork() {
+  if (location.hash !== '#understand' || ending.classList.contains('ending-exit')) return
+  clearTimeout(endingTimer)
+  work.scrollIntoView({ behavior: 'instant' })
+  if (reduce.matches) {
+    location.replace('#work')
+    return
+  }
+  ending.classList.add('ending-exit')
+  endingTimer = setTimeout(() => location.replace('#work'), 760)
+}
+
+endingContinue.addEventListener('click', event => {
+  event.preventDefault()
+  revealWork()
+})
+window.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && location.hash === '#understand') revealWork()
+})
 window.addEventListener('hashchange', event => {
+  const previous = new URL(event.oldURL).hash
+  if (previous === '#understand') resetEnding()
   if (location.hash === '#404') {
     document.querySelector('#dead-end-title').focus({ preventScroll: true })
   } else if (location.hash === '#understand') {
-    document.querySelector('#understand-title').focus({ preventScroll: true })
-  } else if (['#404', '#understand'].includes(new URL(event.oldURL).hash) && location.hash === '#whole') {
+    startEnding()
+  } else if (previous === '#understand' && location.hash === '#work') {
+    work.querySelector('h2').focus({ preventScroll: true })
+  } else if (['#404', '#understand'].includes(previous) && location.hash === '#whole') {
     document.querySelector('#whole-title').focus({ preventScroll: true })
   }
   schedule()
 })
+if (location.hash === '#understand') startEnding()
 schedule()
 
 const revealSections = [...document.querySelectorAll('.work-card, .desk-links a')]

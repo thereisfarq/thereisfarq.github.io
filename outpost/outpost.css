@@ -7,13 +7,14 @@
 }
 .workshop-bar button:hover { background: #fff; color: var(--purple); }
 .workshop-cover {
-  position: relative; isolation: isolate; display: grid; align-content: center; gap: 1.25rem;
-  min-height: min(44rem, 80svh); padding: 3.5rem var(--edge); text-align: center;
+  position: relative; isolation: isolate; display: grid; align-content: center;
+  gap: var(--outpost-gap, clamp(.85rem, 2.2vw, 1.35rem));
+  min-height: min(44rem, calc(var(--screen) * .8));
+  padding: var(--outpost-inset, clamp(3rem, 8vw, 7rem)) var(--edge); text-align: center;
 }
 .workshop-title { width: 100%; }
 .workshop-title h1 { font-size: clamp(4rem, 10vw, 10rem); }
-.workshop-intro { max-width: 42ch; margin-inline: auto; }
-.workshop-index { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .65rem; width: min(100%, 38rem); margin: .45rem auto 0; }
+.workshop-index { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .65rem; width: min(100%, 38rem); margin-inline: auto; }
 .workshop-index a { display: grid; place-items: center; min-height: 4rem; border: 1px solid #fff6; font: 600 1rem/1.2 var(--body); }
 .workshop-index a:hover { background: #fff; color: var(--purple); }
 .workshop-shelf { display: grid; grid-template-columns: minmax(0, .65fr) minmax(0, 1.35fr); gap: 1.4rem clamp(1.7rem, 5vw, 6rem); padding: clamp(2.5rem, 6vw, 6rem) var(--edge); background: #fff; color: var(--black); border-bottom: 1px solid #41283332; }
@@ -21,24 +22,16 @@
 .workshop-shelf h2 { color: var(--purple); font-size: clamp(3.7rem, 7vw, 7rem); margin: 0 0 .7rem; }
 .workshop-shelf header p { max-width: 27ch; }
 .catalogue { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .65rem; }
-.catalogue .tile { display: grid; align-content: end; gap: .25rem; min-height: 7rem; padding: .85rem 1rem; background: #4128330c; }
+.catalogue .tile { display: grid; align-content: end; gap: .25rem; min-height: 7rem; height: 100%; padding: .85rem 1rem; background: #4128330c; }
 .catalogue strong { font: 400 clamp(1.7rem, 3vw, 2.7rem)/1 Bebas, sans-serif; }
 .catalogue span { font: 600 1rem/1.2 var(--tertiary); }
 .catalogue a:hover { background: #412833; color: #fff; }
-.specimen { grid-column: 2; border: 1px solid #4128332a; padding: 1rem; }
-.specimen summary { cursor: pointer; font-weight: 600; }
-.specimen > label { display: block; margin-top: 1rem; }
-.specimen input:not([type=range]), .specimen select { display: block; width: 100%; border: 1px solid #41283344; background: #fff; padding: .5rem; font: inherit; color: var(--ink); }
-.type-specimen-controls { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin: .6rem 0; }
-.type-specimen-controls input { display: block; width: 100%; }
-#sample-preview { padding-top: .6rem; font-family: var(--body); font-size: 48px; overflow-wrap: anywhere; line-height: 1.1; }
 @media (max-width: 44rem) {
   .workshop-bar { gap: .4rem; padding-inline: .65rem; font-size: .86rem; }
   .workshop-bar nav { gap: .42rem; }
   .workshop-bar button { padding-inline: .42rem; font-size: .82rem; }
   .workshop-bar img { width: 4.3rem; }
   .workshop-shelf { grid-template-columns: minmax(0,1fr); }
-  .specimen { grid-column: 1; }
   :root { --columns: 4; }
 }
 
@@ -62,9 +55,8 @@
 }
 .workshop-dock :is(button, a):is(:hover,:focus-visible), .workshop-dock [aria-pressed="true"] { background: #fff; color: #171418; }
 .workshop-dock svg { width: 1.2rem; height: 1.2rem; stroke: currentColor; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-.grid-off :is(.grid-paper::before, .type-ruler) { display: none; }
-.workshop-cover { padding-block-end: 7rem; }
-#type-tool { scroll-margin-top: calc(var(--bar) + 1rem); }
+.grid-off .grid-paper::before { display: none; }
+.grid-off :is(.metric-line, .metric-legend) { visibility: hidden; }
 @media (max-width: 70rem) {
   .workshop-dock { left: 50%; top: auto; translate: -50% 0; bottom: max(.7rem,env(safe-area-inset-bottom)); flex-direction: row; }
   .outpost-page footer { padding-bottom: 5rem; }

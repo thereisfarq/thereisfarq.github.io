@@ -21,9 +21,10 @@
         const amount = dimensions[guide.dataset.metric]
         if (!Number.isFinite(amount)) continue
         guide.style.setProperty('--ruler-y', `${baseline - amount}px`)
-        const output = guide.querySelector('output')
+        const output = ruler.querySelector(`.metric-legend [data-metric="${guide.dataset.metric}"] output`)
         if (output) output.textContent = `${Math.round(amount * 10) / 10} px`
       }
+      ruler.classList.add('is-measured')
     }
   }
 
@@ -33,5 +34,6 @@
 
   document.fonts?.ready.then(schedule)
   window.addEventListener('resize', schedule)
+  document.addEventListener('farq:type-edit', schedule)
   schedule()
 })()

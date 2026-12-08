@@ -1,10 +1,11 @@
 (() => {
-  const toggle = document.querySelector('.sound-button')
+  const musicButton = document.querySelector('[data-audio="music"]')
+  const dialogueButton = document.querySelector('[data-audio="dialogue"]')
   const soundtrack = document.querySelector('#soundtrack')
   const narration = document.querySelector('#narration')
   const frames = [...document.querySelectorAll('[data-beat], #thanks')]
   const routeAudio = new Set(['404', 'understand'])
-  let enabled = false
+  let dialogueEnabled = false
   let candidate = null
   let started = null
   let pending
@@ -17,7 +18,7 @@
   }
 
   function playNarration(id) {
-    if (!enabled || !id || id === started) return
+    if (!dialogueEnabled || !id || id === started) return
     started = id
     narration.src = './media/voice/' + id + '.wav'
     narration.play().catch(() => {
@@ -37,7 +38,7 @@
 
   function update() {
     frame = undefined
-    if (!enabled) return
+    if (!dialogueEnabled) return
     const current = activeCue()
     if (candidate === current) return
     candidate = current
@@ -47,28 +48,47 @@
   }
 
   function schedule() {
-    if (enabled && frame === undefined) frame = requestAnimationFrame(update)
+    if (dialogueEnabled && frame === undefined) frame = requestAnimationFrame(update)
   }
 
-  toggle.hidden = false
-  toggle.addEventListener('click', () => {
-    enabled = !enabled
-    const label = enabled ? 'Mute sound' : 'Enable sound'
-    toggle.setAttribute('aria-label', label)
-    toggle.setAttribute('aria-pressed', String(enabled))
-    toggle.title = label
-    if (enabled) {
-      soundtrack.volume = .27
-      soundtrack.play().catch(() => {})
-      started = null
-      candidate = activeCue()
-      playNarration(candidate)
+  function state(button, enabled) {
+    const label = (enabled ? 'Mute ' : 'Enable ') + button.dataset.audio
+    button.setAttribute('aria-label', label)
+    button.setAttribute('aria-pressed', String(enabled))
+    button.title = label
+  }
+
+  musicButton.hidden = false
+  dialogueButton.hidden = false
+  musicButton.addEventListener('click', () => {
+    if (soundtrack.paused) {
+      state(musicButton, true)
+      soundtrack.volume = narration.paused ? .27 : .1
+      soundtrack.play().catch(() => state(musicButton, false))
     } else {
-      stopNarration()
       soundtrack.pause()
+      state(musicButton, false)
     }
   })
-  narration.addEventListener('playing', () => { if (enabled) soundtrack.volume = .1 })
+  dialogueButton.addEventListener('click', () => {
+    dialogueEnabled = !dialogueEnabled
+    state(dialogueButton, dialogueEnabled)
+    if (dialogueEnabled) {
+      started = null
+      candidate = activeCue()
+      if (candidate) playNarration(candidate)
+      else {
+        // Allow later scroll cues to play on browsers that require a gesture for each media element.
+        narration.src = './media/voice/silence.wav'
+        narration.play().then(() => {
+          if (narration.getAttribute('src') === './media/voice/silence.wav') narration.pause()
+        }).catch(() => {})
+      }
+    } else {
+      stopNarration()
+    }
+  })
+  narration.addEventListener('playing', () => { if (dialogueEnabled && started) soundtrack.volume = .1 })
   narration.addEventListener('ended', () => { soundtrack.volume = .27 })
   window.addEventListener('scroll', schedule, { passive: true })
   window.addEventListener('resize', schedule)

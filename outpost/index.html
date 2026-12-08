@@ -6,13 +6,14 @@
   <meta name="theme-color" content="#412833">
   <meta name="description" content="Farq Outpost is a workshop for design tools, games, and writing.">
   <title>Farq Outpost</title>
-  <link rel="stylesheet" href="../sequence.css?v=13">
-  <link rel="stylesheet" href="./outpost.css?v=1">
+  <link rel="stylesheet" href="../sequence.css?v=14">
+  <link rel="stylesheet" href="./outpost.css?v=2">
   <link rel="stylesheet" href="./pen.css">
   <link rel="stylesheet" href="./difference.css">
-  <script src="../measure.js" defer></script>
-  <script src="./outpost.js" defer></script>
-  <script src="./pen.js" defer></script>
+  <script src="../measure.js?v=2" defer></script>
+  <script src="../type-tool.js" defer></script>
+  <script src="./outpost.js?v=2" defer></script>
+  <script src="./pen.js?v=2" defer></script>
   <script src="./difference.js" defer></script>
 </head>
 <body class="outpost-page">
@@ -25,23 +26,27 @@
     <div class="workshop-dock" role="group" aria-label="Outpost tools">
       <button type="button" id="open-pen" aria-controls="pen-studio" aria-expanded="false" aria-label="Pen tool" title="Pen tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 9-5 6-13 3 3-13 6-5zM3 21l8-8"/><circle cx="12" cy="12" r="1.6"/></svg></button>
       <button type="button" id="toggle-grid" aria-pressed="true" aria-label="Show grid" title="Show grid"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 6 20M18 4l-3 16M4 9h16M3 15h16"/></svg></button>
-      <a href="#type-tool" id="open-type" aria-label="Type specimen" title="Type specimen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V5h16v2M12 5v14m-4 0h8"/></svg></a>
+      <button type="button" data-type-toggle aria-label="Type tool" aria-pressed="false" title="Type tool" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V5h16v2M12 5v14m-4 0h8"/></svg></button>
     </div>
     <main>
       <section class="workshop-cover grid-paper" aria-labelledby="workshop-title">
         <div class="heading-strip workshop-title" data-portal="title">
           <span lang="hi">चौकी</span><h1 id="workshop-title">Outpost</h1><span lang="ur" dir="rtl">چوکی</span>
         </div>
-        <p class="workshop-intro" data-portal="intro">A workshop for design tools, games, and writing.</p>
+        <div class="type-ruler">
+          <p class="metric-example" data-portal="intro"><i aria-hidden="true"></i>Explore the workshop for design tools, games, and writing.</p>
+          <div class="metric-line" data-metric="cap" aria-hidden="true"></div>
+          <div class="metric-line" data-metric="x" aria-hidden="true"></div>
+          <div class="metric-line" data-metric="baseline" aria-hidden="true"></div>
+          <div class="metric-legend" aria-label="Measurements for the first line">
+            <span data-metric="cap">Cap height <output></output></span>
+            <span data-metric="x">X-height <output></output></span>
+            <span>Baseline</span>
+          </div>
+        </div>
         <nav class="workshop-index" aria-label="Workshop index" data-portal="entry">
           <a class="tile" href="#tools">Tools</a><a class="tile" href="#play">Play</a><a class="tile" href="#journal">Journal</a>
         </nav>
-        <div class="type-ruler" aria-label="Actual metrics for this type sample">
-          <div class="metric-example" aria-hidden="true">Hx<i></i></div>
-          <div class="metric-line" data-metric="cap"><span>Cap height</span><output></output></div>
-          <div class="metric-line" data-metric="x"><span>X-height</span><output></output></div>
-          <div class="metric-line" data-metric="baseline"><span>Baseline</span></div>
-        </div>
       </section>
       <section class="workshop-shelf" id="tools" aria-labelledby="tools-title">
         <header><h2 id="tools-title">Tools</h2><p>Free browser tools for everyday design work.</p></header>
@@ -51,18 +56,6 @@
           <li><a class="tile" href="https://thereisfarq.github.io/color/?c=3399FF&amp;h=complementary"><strong>Color Pairings</strong><span>Build palettes and check contrast.</span></a></li>
           <li><a class="tile" href="https://thereisfarq.github.io/stamp/"><strong>Stamp</strong><span>Test logos and prepare assets for export.</span></a></li>
         </ul>
-        <details class="specimen" id="type-tool">
-          <summary>Type specimen</summary>
-          <label for="sample-text">Your text</label>
-          <input type="text" id="sample-text" maxlength="120" value="A little difference goes a long way.">
-          <div class="type-specimen-controls">
-            <label for="sample-face">Typeface
-              <select id="sample-face"><option>Inter Tight</option><option>Rajdhani</option><option>Bebas</option></select>
-            </label>
-            <label for="sample-size">Size <output id="sample-count" for="sample-size">48 px</output><input id="sample-size" type="range" min="16" max="112" value="48"></label>
-          </div>
-          <p id="sample-preview">A little difference goes a long way.</p>
-        </details>
       </section>
       <section class="workshop-shelf" id="play" aria-labelledby="play-title">
         <header><h2 id="play-title">Play</h2><p>Games about type, colour, and noticing small things.</p></header>

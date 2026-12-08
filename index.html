@@ -6,11 +6,12 @@
   <meta name="theme-color" content="#20100d">
   <meta name="description" content="Farq Studio. A design studio that celebrates difference.">
   <title>Farq Studio</title>
-  <link rel="stylesheet" href="./sequence.css?v=13">
-  <script src="./sequence.js?v=11" defer></script>
-  <script src="./portal.js?v=12" defer></script>
-  <script src="./audio.js?v=12" defer></script>
-  <script src="./measure.js" defer></script>
+  <link rel="stylesheet" href="./sequence.css?v=14">
+  <script src="./sequence.js?v=12" defer></script>
+  <script src="./portal.js?v=13" defer></script>
+  <script src="./audio.js?v=13" defer></script>
+  <script src="./measure.js?v=2" defer></script>
+  <script src="./type-tool.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#work">Skip to selected work</a>
@@ -18,9 +19,17 @@
     <a href="#opening" aria-label="Farq Studio, back to the opening"><img src="./media/farq-wordmark.svg" alt="Farq Studio" width="3185" height="675"></a>
     <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#story">Story</a><a href="#desk">Desk</a><a href="#outpost">Outpost</a></nav>
   </header>
-  <button type="button" class="sound-button" aria-label="Enable sound" aria-pressed="false" title="Enable sound" hidden>
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="sound-muted" d="m16 9 6 6m0-6-6 6"/><path class="sound-playing" d="M16 8c2 2 2 6 0 8m3-11c4 3 4 11 0 14"/></svg>
-  </button>
+  <div class="studio-controls" role="group" aria-label="Audio and editing">
+    <button type="button" class="sound-button" data-audio="music" aria-label="Enable music" aria-pressed="false" title="Enable music" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13M9 8l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="17" cy="16" rx="3" ry="2"/><path class="sound-muted" d="m3 3 18 18"/></svg>
+    </button>
+    <button type="button" class="sound-button" data-audio="dialogue" aria-label="Enable dialogue" aria-pressed="false" title="Enable dialogue" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10a7 7 0 0 1-7 7H9l-5 4v-6a7 7 0 0 1 5-12h4a7 7 0 0 1 7 7ZM8 10h8"/><path class="sound-muted" d="m3 3 18 18"/></svg>
+    </button>
+    <button type="button" class="sound-button studio-type" data-type-toggle aria-label="Type tool" aria-pressed="false" title="Type tool" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V5h16v2M12 5v14m-4 0h8"/></svg>
+    </button>
+  </div>
   <audio id="soundtrack" src="./media/jaago.mp3" preload="none" loop></audio>
   <audio id="narration" preload="none"></audio>
   <main>
@@ -109,7 +118,7 @@
     </div>
     <section class="work" id="work" aria-labelledby="work-title">
       <div class="section-title heading-strip">
-        <span lang="hi">काम</span><h2 id="work-title">Work</h2><span lang="ur" dir="rtl">کام</span>
+        <span lang="hi">काम</span><h2 id="work-title" tabindex="-1">Work</h2><span lang="ur" dir="rtl">کام</span>
       </div>
       <div class="work-cards">
         <article class="work-card">
@@ -172,17 +181,21 @@
       </nav>
     </section>
     <section class="outpost outpost-doorway" id="outpost" aria-labelledby="outpost-title">
-      <div class="type-ruler" aria-label="Actual metrics for this type sample">
-          <div class="metric-example" aria-hidden="true">Hx<i></i></div>
-          <div class="metric-line" data-metric="cap"><span>Cap height</span><output></output></div>
-          <div class="metric-line" data-metric="x"><span>X-height</span><output></output></div>
-          <div class="metric-line" data-metric="baseline"><span>Baseline</span></div>
-        </div>
       <div class="door-copy">
         <div class="heading-strip door-title" data-portal="title">
           <span lang="hi">चौकी</span><h2 id="outpost-title">Outpost</h2><span lang="ur" dir="rtl">چوکی</span>
         </div>
-        <p data-portal="intro">Tools, games, and things we made to see what would happen.</p>
+        <div class="type-ruler">
+          <p class="metric-example" data-portal="intro"><i aria-hidden="true"></i>Explore tools, games, and things we made to see what would happen.</p>
+          <div class="metric-line" data-metric="cap" aria-hidden="true"></div>
+          <div class="metric-line" data-metric="x" aria-hidden="true"></div>
+          <div class="metric-line" data-metric="baseline" aria-hidden="true"></div>
+          <div class="metric-legend" aria-label="Measurements for the first line">
+            <span data-metric="cap">Cap height <output></output></span>
+            <span data-metric="x">X-height <output></output></span>
+            <span>Baseline</span>
+          </div>
+        </div>
         <a class="ink-link portal-entry" href="./outpost/index.html" data-portal="entry">Enter the Outpost</a>
       </div>
     </section>
@@ -197,12 +210,17 @@
     </div>
   </section>
   <section class="understand" id="understand" aria-labelledby="understand-title">
-    <h1 id="understand-title" tabindex="-1">You understand the importance of <em>Farq!</em></h1>
-    <ul aria-label="Difference in other languages">
-      <li lang="en">Difference</li><li lang="hi">फ़र्क़</li><li lang="ur" dir="rtl">فرق</li>
-      <li lang="bn">পার্থক্য</li><li lang="pa">ਫ਼ਰਕ</li><li lang="ta">வேறுபாடு</li>
-      <li lang="ar" dir="rtl">اختلاف</li><li lang="fr">Différence</li><li lang="es">Diferencia</li>
-    </ul>
+    <h1 id="understand-title" tabindex="-1" aria-label="You understand the importance of Farq, or difference">
+      <span aria-hidden="true" class="understand-title-copy">You understand the importance of</span>
+      <span class="ending-word" aria-hidden="true">
+        <span lang="en" class="word-current">Farq</span>
+        <span lang="hi">फ़र्क़</span><span lang="ur" dir="rtl">فرق</span>
+        <span lang="en">Difference</span>
+        <span lang="bn">পার্থক্য</span><span lang="pa">ਫ਼ਰਕ</span><span lang="ta">வேறுபாடு</span>
+        <span lang="ar" dir="rtl">اختلاف</span><span lang="fr">Différence</span><span lang="es">Diferencia</span>
+      </span>
+    </h1>
+    <a class="ink-link ending-continue" href="#work">Continue to work <span aria-hidden="true">↓</span></a>
   </section>
   <footer class="studio-footer" id="thanks">
     <div class="thanks">

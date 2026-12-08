@@ -93,7 +93,7 @@
   }
 
   function textVector(element, frame) {
-    if (!element.getClientRects().length) return
+    if (!element.getClientRects().length || getComputedStyle(element).visibility === 'hidden') return
     const style = getComputedStyle(element)
     const fontSize = parseFloat(style.fontSize)
     const fontWeight = style.fontWeight
@@ -201,10 +201,10 @@
       }
       for (const line of source.querySelectorAll('.metric-line')) {
         const box = line.getBoundingClientRect()
-        if (box.width) lineVector(box.left - frame.left, box.top - frame.top,
-          box.right - frame.left, box.top - frame.top, line.textContent.trim())
+        if (box.width && getComputedStyle(line).visibility !== 'hidden') lineVector(box.left - frame.left, box.top - frame.top,
+          box.right - frame.left, box.top - frame.top, line.dataset.metric + ' guide')
       }
-      source.querySelectorAll('.metric-example, .metric-line span, .metric-line output, .bar nav a, .heading-strip span, h1, h2, .workshop-index a, p, .catalogue strong, .catalogue span, summary, footer a')
+      source.querySelectorAll('.metric-legend > span, .bar nav a, .heading-strip span, h1, h2, .workshop-index a, p, .catalogue strong, .catalogue span, .catalogue button, footer > *')
         .forEach(element => textVector(element, frame))
       guides = shape('g', {'aria-hidden': 'true', 'data-editor-only': ''})
       svg.append(guides)
