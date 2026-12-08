@@ -216,6 +216,11 @@ h3 { font-weight: 600; }
 }
 .heading-strip span[lang="hi"] { justify-self: end; font-family: Rajdhani, sans-serif; font-weight: 600; }
 .heading-strip span[lang="ur"] { justify-self: start; font-family: "Noto Nastaliq Urdu", "Geeza Pro", serif; translate: 0 -.14em; }
+:is(.work, .desk) .heading-strip span[lang="hi"] { scale: .87 1.15; transform-origin: right center; }
+:is(.work, .desk) .heading-strip span[lang="ur"] {
+  transform: translateY(-.23em) scale(.62);
+  transform-origin: left center;
+}
 :is(.work, .desk) .heading-strip { border-block-end: 1px solid var(--rule); padding-bottom: .9rem; }
 .heading-with-art {
   position: relative; min-height: 0; aspect-ratio: 1221 / 202;
