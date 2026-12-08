@@ -6,10 +6,11 @@
   <meta name="theme-color" content="#9C2227">
   <meta name="description" content="Farq Studio. A design studio that celebrates difference.">
   <title>Farq Studio</title>
+  <link rel="icon" href="./favicon-elephant.png" type="image/png" sizes="64x64">
   <link rel="stylesheet" href="./sequence.css?v=20">
   <script src="./sequence.js?v=15" defer></script>
   <script src="./portal.js?v=15" defer></script>
-  <script src="./audio.js?v=16" defer></script>
+  <script src="./audio.js?v=17" defer></script>
   <script src="./type-tool.js?v=5" defer></script>
 </head>
 <body class="studio-page">
@@ -19,10 +20,10 @@
     <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#story">Story</a><a href="#voice">Voice</a><a href="#desk">The Desk</a></nav>
   </header>
   <div class="studio-controls" role="group" aria-label="Audio and editing">
-    <button type="button" class="sound-button" data-audio="music" aria-label="Enable music" aria-pressed="false" title="Enable music" hidden>
+    <button type="button" class="sound-button" data-audio="music" aria-label="Mute music" aria-pressed="true" title="Mute music" hidden>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13M9 8l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="17" cy="16" rx="3" ry="2"/><path class="sound-muted" d="m3 3 18 18"/></svg>
     </button>
-    <button type="button" class="sound-button" data-audio="dialogue" aria-label="Enable dialogue" aria-pressed="false" title="Enable dialogue" hidden>
+    <button type="button" class="sound-button" data-audio="dialogue" aria-label="Mute dialogue" aria-pressed="true" title="Mute dialogue" hidden>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10a7 7 0 0 1-7 7H9l-5 4v-6a7 7 0 0 1 5-12h4a7 7 0 0 1 7 7ZM8 10h8"/><path class="sound-muted" d="m3 3 18 18"/></svg>
     </button>
     <button type="button" class="sound-button studio-type" data-type-toggle aria-label="Type tool" aria-pressed="false" title="Type tool" hidden>

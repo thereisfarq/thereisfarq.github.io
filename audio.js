@@ -4,7 +4,10 @@
   const soundtrack = document.querySelector('#soundtrack')
   const narration = document.querySelector('#narration')
   const stage = document.querySelector('.theatre .stage')
-  let dialogueEnabled = false
+  const silence = './media/voice/silence.wav'
+  let musicEnabled = true
+  let dialogueEnabled = true
+  let narrationUnlocked = false
   let candidate = null
   let started = null
   let pending
@@ -26,7 +29,9 @@
     if (!dialogueEnabled || !id || id === started) return
     started = id
     narration.src = './media/voice/' + id + '.wav?v=4'
-    narration.play().catch(() => {
+    narration.play().then(() => {
+      narrationUnlocked = true
+    }).catch(() => {
       if (started === id) started = null
     })
   }
@@ -53,32 +58,48 @@
     button.title = label
   }
 
+  function playMusic() {
+    if (!musicEnabled || !soundtrack.paused) return
+    soundtrack.volume = narration.paused || !started ? .27 : .1
+    soundtrack.play().catch(() => {})
+  }
+
+  function startDialogue() {
+    if (!dialogueEnabled) return
+    update()
+    if (candidate) {
+      clearTimeout(pending)
+      playNarration(candidate)
+    } else if (!narrationUnlocked) {
+      // Unlock this media element for later story cues triggered by scrolling.
+      if (narration.getAttribute('src') !== silence) narration.src = silence
+      narration.play().then(() => {
+        narrationUnlocked = true
+        if (narration.getAttribute('src') === silence) narration.pause()
+      }).catch(() => {})
+    }
+  }
+
+  function startAudio(event) {
+    if (event.type !== 'click' && event.target.closest?.('[data-audio]')) return
+    playMusic()
+    startDialogue()
+  }
+
   musicButton.hidden = false
   dialogueButton.hidden = false
   musicButton.addEventListener('click', () => {
-    if (soundtrack.paused) {
-      state(musicButton, true)
-      soundtrack.volume = narration.paused ? .27 : .1
-      soundtrack.play().catch(() => state(musicButton, false))
-    } else {
-      soundtrack.pause()
-      state(musicButton, false)
-    }
+    musicEnabled = !musicEnabled
+    state(musicButton, musicEnabled)
+    if (musicEnabled) playMusic()
+    else soundtrack.pause()
   })
   dialogueButton.addEventListener('click', () => {
     dialogueEnabled = !dialogueEnabled
     state(dialogueButton, dialogueEnabled)
     if (dialogueEnabled) {
       started = null
-      candidate = activeCue()
-      if (candidate) playNarration(candidate)
-      else {
-        // Allow later scroll cues to play on browsers that require a gesture for each media element.
-        narration.src = './media/voice/silence.wav'
-        narration.play().then(() => {
-          if (narration.getAttribute('src') === './media/voice/silence.wav') narration.pause()
-        }).catch(() => {})
-      }
+      startDialogue()
     } else {
       stopNarration()
     }
@@ -101,4 +122,9 @@
   })
   document.addEventListener('farq:story-cue', update)
   window.addEventListener('hashchange', update)
+  document.addEventListener('click', startAudio)
+  document.addEventListener('keydown', startAudio)
+  document.addEventListener('touchend', startAudio, { passive: true })
+  playMusic()
+  update()
 })()
