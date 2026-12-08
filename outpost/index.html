@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#412833">
+  <meta name="description" content="Farq Outpost is a workshop for design tools, games, and writing.">
+  <title>Farq Outpost</title>
+  <link rel="stylesheet" href="../sequence.css?v=13">
+  <link rel="stylesheet" href="./outpost.css?v=1">
+  <link rel="stylesheet" href="./pen.css">
+  <link rel="stylesheet" href="./difference.css">
+  <script src="../measure.js" defer></script>
+  <script src="./outpost.js" defer></script>
+  <script src="./pen.js" defer></script>
+  <script src="./difference.js" defer></script>
+</head>
+<body class="outpost-page">
+  <a class="skip" href="#tools">Skip to tools</a>
+  <div class="canvas">
+    <header class="bar workshop-bar">
+      <a href="../index.html" aria-label="Farq Studio"><img class="brand-art" src="../media/farq-wordmark.svg" width="3185" height="675" alt="Farq Studio"></a>
+      <nav aria-label="Outpost navigation"><a href="#tools">Tools</a><a href="#play">Play</a><a href="#journal">Journal</a></nav>
+    </header>
+    <div class="workshop-dock" role="group" aria-label="Outpost tools">
+      <button type="button" id="open-pen" aria-controls="pen-studio" aria-expanded="false" aria-label="Pen tool" title="Pen tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 9-5 6-13 3 3-13 6-5zM3 21l8-8"/><circle cx="12" cy="12" r="1.6"/></svg></button>
+      <button type="button" id="toggle-grid" aria-pressed="true" aria-label="Show grid" title="Show grid"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 6 20M18 4l-3 16M4 9h16M3 15h16"/></svg></button>
+      <a href="#type-tool" id="open-type" aria-label="Type specimen" title="Type specimen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V5h16v2M12 5v14m-4 0h8"/></svg></a>
+    </div>
+    <main>
+      <section class="workshop-cover grid-paper" aria-labelledby="workshop-title">
+        <div class="heading-strip workshop-title" data-portal="title">
+          <span lang="hi">चौकी</span><h1 id="workshop-title">Outpost</h1><span lang="ur" dir="rtl">چوکی</span>
+        </div>
+        <p class="workshop-intro" data-portal="intro">A workshop for design tools, games, and writing.</p>
+        <nav class="workshop-index" aria-label="Workshop index" data-portal="entry">
+          <a class="tile" href="#tools">Tools</a><a class="tile" href="#play">Play</a><a class="tile" href="#journal">Journal</a>
+        </nav>
+        <div class="type-ruler" aria-label="Actual metrics for this type sample">
+          <div class="metric-example" aria-hidden="true">Hx<i></i></div>
+          <div class="metric-line" data-metric="cap"><span>Cap height</span><output></output></div>
+          <div class="metric-line" data-metric="x"><span>X-height</span><output></output></div>
+          <div class="metric-line" data-metric="baseline"><span>Baseline</span></div>
+        </div>
+      </section>
+      <section class="workshop-shelf" id="tools" aria-labelledby="tools-title">
+        <header><h2 id="tools-title">Tools</h2><p>Free browser tools for everyday design work.</p></header>
+        <ul class="catalogue">
+          <li><a class="tile" href="https://thereisfarq.github.io/bento/"><strong>Bento</strong><span>Arrange images in a grid without cropping.</span></a></li>
+          <li><a class="tile" href="https://thereisfarq.github.io/morph/"><strong>Morph</strong><span>Convert and compress files.</span></a></li>
+          <li><a class="tile" href="https://thereisfarq.github.io/color/?c=3399FF&amp;h=complementary"><strong>Color Pairings</strong><span>Build palettes and check contrast.</span></a></li>
+          <li><a class="tile" href="https://thereisfarq.github.io/stamp/"><strong>Stamp</strong><span>Test logos and prepare assets for export.</span></a></li>
+        </ul>
+        <details class="specimen" id="type-tool">
+          <summary>Type specimen</summary>
+          <label for="sample-text">Your text</label>
+          <input type="text" id="sample-text" maxlength="120" value="A little difference goes a long way.">
+          <div class="type-specimen-controls">
+            <label for="sample-face">Typeface
+              <select id="sample-face"><option>Inter Tight</option><option>Rajdhani</option><option>Bebas</option></select>
+            </label>
+            <label for="sample-size">Size <output id="sample-count" for="sample-size">48 px</output><input id="sample-size" type="range" min="16" max="112" value="48"></label>
+          </div>
+          <p id="sample-preview">A little difference goes a long way.</p>
+        </details>
+      </section>
+      <section class="workshop-shelf" id="play" aria-labelledby="play-title">
+        <header><h2 id="play-title">Play</h2><p>Games about type, colour, and noticing small things.</p></header>
+        <ul class="catalogue">
+          <li><a class="tile" href="https://thereisfarq.github.io/typedup/"><strong>TypedUp</strong><span>See how many typefaces you recognise.</span></a></li>
+          <li><a class="tile" href="https://thereisfarq.github.io/color/"><strong>Color games</strong><span>Train your eye to read colour values.</span></a></li>
+          <li class="tile difference-launch"><strong>The Difference Game</strong><span>Compare two scenes and find five changes.</span><div><button type="button" id="launchGame">Timed challenge</button><button type="button" id="practiceGame">Untimed practice</button></div></li>
+        </ul>
+      </section>
+      <section class="workshop-shelf" id="journal" aria-labelledby="journal-title">
+        <header><h2 id="journal-title">Journal</h2><p>Essays and notes from the studio.</p></header>
+        <ul class="catalogue">
+          <li><a class="tile" href="https://thereisfarq.substack.com/p/the-lies-we-live-stories"><strong>The Lies We Live</strong><span>24 Nov 2026 · Stories</span></a></li>
+          <li><a class="tile" href="https://thereisfarq.substack.com/p/performative-conversation"><strong>Performative Conversation</strong><span>09 Oct 2026 · Substack</span></a></li>
+          <li><a class="tile" href="https://thereisfarq.substack.com/p/branding-a-moo-point"><strong>Branding: A Moo Point?</strong><span>07 Oct 2026 · Substack</span></a></li>
+          <li><a class="tile" href="https://thereisfarq.substack.com/p/shut-up-i-know-what-i-like-i-just"><strong>“Shut up! I know what I like, I just don’t know what I want....”</strong><span>04 Oct 2026 · Substack</span></a></li>
+          <li><a class="tile" href="https://thereisfarq.substack.com/p/and-then-there-were-dumb-moths"><strong>...and then there were Dumb Moths</strong><span>30 Sep 2026 · Substack</span></a></li>
+          <li><a class="tile" href="https://thereisfarq.substack.com/p/your-problem-statement-has-a-salt"><strong>Your Problem Statement Has a Salt Problem</strong><span>16 May 2026 · Substack</span></a></li>
+          <li><a class="tile" href="https://thereisfarq.substack.com/p/eyeballs-the-inflating-currency"><strong>Eyeballs: The Inflating Currency</strong><span>21 Dec 2025 · Substack</span></a></li>
+          <li><a class="tile" href="https://thereisfarq.substack.com/p/coming-soon"><strong>Lessgoooooo....</strong><span>20 Dec 2025 · Substack</span></a></li>
+          <li><a class="tile" href="https://thereisfarq.substack.com/archive"><strong>Essay archive</strong><span>Browse Farq’s writing on Substack.</span></a></li>
+          <li><a class="tile" href="../index.html#work"><strong>Studio work</strong><span>Back to Farq’s portfolio.</span></a></li>
+        </ul>
+      </section>
+    </main>
+    <footer><span>Farq Outpost</span><a href="../index.html#outpost">Back to Farq Studio</a></footer>
+  </div>
+  <section id="pen-studio" class="pen-studio" aria-label="Pen editor" hidden>
+    <div class="pen-toolbar">
+      <button type="button" id="close-pen" title="Cursor">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 3 14 10-7 1-3 7-4-18Z"/></svg>
+        <span class="visually-hidden">Cursor</span>
+      </button>
+      <button type="button" id="pen-undo" aria-label="Undo" title="Undo" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 4 10l5 5m-5-5h10c7 0 7 9 0 9"/></svg></button>
+      <button type="button" id="pen-share" aria-label="Share screenshot" title="Share screenshot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5m3 6v6H4v-6"/></svg></button>
+    </div>
+    <p class="pen-hint">Pick a vector to move it. Drag its points to reshape it.</p>
+    <div id="pen-stage"></div>
+    <form id="pen-inspector" class="pen-inspector" aria-label="Vector properties" hidden>
+      <label id="pen-copy-label">Text <input id="pen-copy" maxlength="250"></label>
+      <label>X <input id="pen-x" type="number" step="1"></label>
+      <label>Y <input id="pen-y" type="number" step="1"></label>
+      <label>Scale % <input id="pen-scale" type="number" min="10" max="500" step="5"></label>
+      <label>Rotate ° <input id="pen-angle" type="number" min="-360" max="360" step="5"></label>
+      <button type="button" id="pen-clear" aria-label="Clear selection">×</button>
+    </form>
+    <p id="pen-status" role="status" class="visually-hidden"></p>
+    <dialog id="pen-share-dialog" aria-labelledby="pen-share-title">
+      <form method="dialog"><button type="submit" class="close" aria-label="Close share options">×</button></form>
+      <h2 id="pen-share-title">Share your edit</h2>
+      <img id="pen-share-image" alt="Screenshot of the current vector artwork">
+      <p>Save or copy the PNG, then attach it in the Farq Studio WhatsApp chat.</p>
+      <div class="pen-share-actions">
+        <a id="pen-download" download="farq-studio-remix.png">Save PNG</a>
+        <button id="pen-copy-image" type="button" hidden>Copy PNG</button>
+        <a href="https://wa.me/919235605177" target="_blank" rel="noopener noreferrer" class="pen-primary">Open WhatsApp</a>
+      </div>
+      <p id="pen-share-status" role="status"></p>
+    </dialog>
+  </section>
+<div class="difference-overlay" id="differenceOverlay" role="dialog" aria-modal="true" aria-labelledby="differenceTitle" aria-hidden="true">
+  <header class="difference-top">
+    <div class="difference-brand"><span class="difference-mark">≠</span><span><strong>The Difference Game</strong><small>thereisfarq / notice what others miss</small></span></div>
+    <div class="difference-controls"><button class="game-icon-btn" id="fullscreenGame" type="button" title="Toggle browser fullscreen">⛶ <span class="fullscreen-label">Fullscreen</span></button><button class="game-icon-btn close-game" id="closeGame" type="button" aria-label="Close game" title="Close game">×</button></div>
+  </header>
+  <div class="difference-hud" aria-label="Game stats">
+    <div class="hud-item"><small>Round</small><strong id="endlessRound">01</strong></div><span class="hud-divider"></span>
+    <div class="hud-item"><small>Score</small><strong id="endlessScore">0</strong></div><span class="hud-divider"></span>
+    <div class="hud-item"><small>Streak</small><strong class="streak-hot" id="endlessStreak">0×</strong></div><span class="hud-divider"></span>
+    <div class="hud-item"><small>Found</small><strong id="endlessFound">0/5</strong></div><span class="hud-divider"></span>
+    <div class="hud-item"><small>Time left</small><strong id="roundTimer" class="timer-value">60s</strong></div><span class="hud-divider"></span><div class="hud-item"><small>Rounds</small><strong class="hud-infinity">∞</strong></div>
+  </div>
+  <div class="difference-progress" aria-hidden="true"><span id="differenceProgress"></span></div>
+  <div class="difference-main">
+    <div class="difference-prompt"><div><h1 id="differenceTitle">Look closer<span>.</span></h1><p>Find five differences. Tap either scene wherever something changed.</p></div><div class="difference-status" id="differenceStatus">0 of 5 found</div></div>
+    <div class="scene-pair" id="scenePair"></div>
+    <div class="scene-hint" id="sceneHint" aria-live="polite">Every round is a new composition. <strong>&nbsp;You have 60 seconds.</strong></div>
+    <div class="difference-bottom"><div class="difference-help">Tap a changed detail on either image.<br>Keyboard: <span class="kbd">Esc</span> to leave</div><div class="difference-bottom-actions"><button class="game-icon-btn hide-mobile" id="hintDifference" type="button">Give me a hint</button><button class="game-icon-btn primary" id="nextScene" type="button" disabled>Next scene ↗</button></div></div>
+  </div>
+  <div class="round-toast" id="roundToast" role="status"></div>
+</div>
+</body>
+</html>
