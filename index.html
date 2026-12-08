@@ -6,18 +6,17 @@
   <meta name="theme-color" content="#20100d">
   <meta name="description" content="Farq Studio. A design studio that celebrates difference.">
   <title>Farq Studio</title>
-  <link rel="stylesheet" href="./sequence.css?v=15">
-  <script src="./sequence.js?v=13" defer></script>
-  <script src="./portal.js?v=13" defer></script>
-  <script src="./audio.js?v=14" defer></script>
-  <script src="./measure.js?v=2" defer></script>
-  <script src="./type-tool.js?v=2" defer></script>
+  <link rel="stylesheet" href="./sequence.css?v=16">
+  <script src="./sequence.js?v=14" defer></script>
+  <script src="./portal.js?v=14" defer></script>
+  <script src="./audio.js?v=15" defer></script>
+  <script src="./type-tool.js?v=3" defer></script>
 </head>
 <body class="studio-page">
   <a class="skip" href="#work">Skip to selected work</a>
   <header class="bar studio-bar">
     <a href="#opening" aria-label="Farq Studio, back to the opening"><img src="./media/farq-wordmark.svg" alt="Farq Studio" width="3185" height="675"></a>
-    <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#story">Story</a><a href="#desk">Desk</a><a href="#outpost">Outpost</a></nav>
+    <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#story">Story</a><a href="#voice">Voice</a><a href="#desk">The Desk</a></nav>
   </header>
   <div class="studio-controls" role="group" aria-label="Audio and editing">
     <button type="button" class="sound-button" data-audio="music" aria-label="Enable music" aria-pressed="false" title="Enable music" hidden>
@@ -76,19 +75,19 @@
           <div class="line"><p class="label">Their first encounter</p><h2 id="arrival-title">An elephant.</h2><p>Each reached for a different part.</p></div>
         </section>
         <section class="beat encounter" data-beat id="tusk" aria-labelledby="tusk-title">
-          <div class="line"><p class="label">The tusk</p><h2 id="tusk-title" class="spoken-line">“A Blade”</h2><p>A hand finds a smooth curve and a sharp point.</p></div>
+          <div class="line"><h2 id="tusk-title" class="spoken-line">“A Blade”</h2><p>A hand finds a smooth curve and a sharp point.</p></div>
         </section>
         <section class="beat encounter" data-beat id="trunk" aria-labelledby="trunk-title">
-          <div class="line"><p class="label">The trunk</p><h2 id="trunk-title" class="spoken-line">“A Snake”</h2><p>Something warm curls around a wrist.</p></div>
+          <div class="line"><h2 id="trunk-title" class="spoken-line">“A Snake”</h2><p>Something warm curls around a wrist.</p></div>
         </section>
         <section class="beat encounter" data-beat id="flank" aria-labelledby="flank-title">
-          <div class="line"><p class="label">The flank</p><h2 id="flank-title" class="spoken-line">“A Wall”</h2><p>His palms move across a surface with no edge.</p></div>
+          <div class="line"><h2 id="flank-title" class="spoken-line">“A Wall”</h2><p>His palms move across a surface with no edge.</p></div>
         </section>
         <section class="beat encounter" data-beat id="tail" aria-labelledby="tail-title">
-          <div class="line"><p class="label">The tail</p><h2 id="tail-title" class="spoken-line">“A Rope”</h2><p>A rough tassel slips through his fingers.</p></div>
+          <div class="line"><h2 id="tail-title" class="spoken-line">“A Rope”</h2><p>A rough tassel slips through his fingers.</p></div>
         </section>
         <section class="beat encounter" data-beat id="leg" aria-labelledby="leg-title">
-          <div class="line"><p class="label">The leg</p><h2 id="leg-title" class="spoken-line">“A Pillar”</h2><p>He reaches around it. His fingers barely meet.</p></div>
+          <div class="line"><h2 id="leg-title" class="spoken-line">“A Pillar”</h2><p>He reaches around it. His fingers barely meet.</p></div>
         </section>
         <section class="beat encounter quarrel" data-beat id="quarrel" aria-labelledby="quarrel-title">
           <div class="line">
@@ -166,9 +165,9 @@
       </div>
       <a class="ink-link archive" href="https://www.behance.net/devkhattri">Browse the full portfolio on Behance</a>
     </section>
-    <section class="desk" id="desk" aria-labelledby="desk-title">
-      <div class="section-title heading-strip heading-desk">
-        <span lang="hi">मेज़</span><h2 id="desk-title">The Desk</h2><span lang="ur" dir="rtl">میز</span>
+    <section class="desk" id="voice" aria-labelledby="voice-title">
+      <div class="section-title heading-strip">
+        <span lang="hi">आवाज़</span><h2 id="voice-title">Voice</h2><span lang="ur" dir="rtl">آواز</span>
       </div>
       <article class="essay">
         <div class="essay-text"><p class="label">Essay · <time datetime="2026-11-24">24 Nov 2026</time></p><h3>The Lies We Live<br><i>Stories</i></h3><p>We interpret our own lives as stories. Every step is an action, and every action has a reason, even the unreasonable ones. Then, what’s our story?</p><a class="ink-link" href="https://thereisfarq.substack.com/p/the-lies-we-live-stories">Read the essay</a></div>
@@ -180,23 +179,14 @@
         <a href="https://www.linkedin.com/posts/thereisfarq_design-ai-creativity-activity-7512466823569891328-QBlR"><strong>LinkedIn</strong><span>Read the studio’s post on design and AI</span></a>
       </nav>
     </section>
-    <section class="outpost outpost-doorway" id="outpost" aria-labelledby="outpost-title">
+    <section class="outpost outpost-doorway" id="desk" aria-labelledby="desk-title">
+      <span id="outpost" class="desk-anchor" aria-hidden="true"></span>
       <div class="door-copy">
-        <div class="heading-strip door-title" data-portal="title">
-          <span lang="hi">चौकी</span><h2 id="outpost-title">Outpost</h2><span lang="ur" dir="rtl">چوکی</span>
+        <div class="heading-strip door-title">
+          <span lang="hi">मेज़</span><h2 id="desk-title" data-portal="title">The Desk</h2><span lang="ur" dir="rtl">میز</span>
         </div>
-        <div class="type-ruler">
-          <p class="metric-example" data-portal="intro"><i aria-hidden="true"></i>Explore tools, games, and things we made to see what would happen.</p>
-          <div class="metric-line" data-metric="cap" aria-hidden="true"></div>
-          <div class="metric-line" data-metric="x" aria-hidden="true"></div>
-          <div class="metric-line" data-metric="baseline" aria-hidden="true"></div>
-          <div class="metric-legend" aria-label="Measurements for the first line">
-            <span data-metric="cap">Cap height <output></output></span>
-            <span data-metric="x">X-height <output></output></span>
-            <span>Baseline</span>
-          </div>
-        </div>
-        <a class="ink-link portal-entry" href="./outpost/index.html" data-portal="entry">Enter the Outpost</a>
+        <p class="outpost-intro" data-portal="intro">Explore tools, games, and things we made to see what would happen.</p>
+        <a class="ink-link portal-entry" href="./outpost/index.html" data-portal="entry">Enter The Desk</a>
       </div>
     </section>
   </main>

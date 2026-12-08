@@ -27,7 +27,7 @@
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
       acceptNode(node) {
         const parent = node.parentElement
-        if (!node.data.trim() || parent.closest('svg, script, [hidden], .visually-hidden, .metric-legend')) {
+        if (!node.data.trim() || parent.closest('svg, script, [hidden], .visually-hidden')) {
           return NodeFilter.FILTER_REJECT
         }
         return NodeFilter.FILTER_ACCEPT

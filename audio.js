@@ -3,9 +3,7 @@
   const dialogueButton = document.querySelector('[data-audio="dialogue"]')
   const soundtrack = document.querySelector('#soundtrack')
   const narration = document.querySelector('#narration')
-  const frames = [...document.querySelectorAll('[data-beat]')]
-  const footer = document.querySelector('#thanks')
-  const routeAudio = new Set(['404', 'understand'])
+  const frames = [...document.querySelectorAll('.theatre [data-beat]:not(.opening)')]
   let dialogueEnabled = false
   let candidate = null
   let started = null
@@ -21,17 +19,14 @@
   function playNarration(id) {
     if (!dialogueEnabled || !id || id === started) return
     started = id
-    narration.src = './media/voice/' + id + '.wav?v=2'
+    narration.src = './media/voice/' + id + '.wav?v=3'
     narration.play().catch(() => {
       if (started === id) started = null
     })
   }
 
   function activeCue() {
-    const route = location.hash.slice(1)
-    if (routeAudio.has(route)) return route
-    const thanks = footer.getBoundingClientRect()
-    if (thanks.top < innerHeight * .9 && thanks.bottom > 0) return footer.id
+    if (location.hash === '#404' || location.hash === '#understand') return null
     const point = innerHeight * .59
     return frames.find(section => {
       const box = section.getBoundingClientRect()

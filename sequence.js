@@ -155,6 +155,7 @@ function invalidateScene() {
 window.addEventListener('scroll', schedule, { passive: true })
 window.addEventListener('resize', invalidateScene)
 window.visualViewport?.addEventListener('resize', schedule)
+window.visualViewport?.addEventListener('scroll', schedule, { passive: true })
 if (reduce.addEventListener) reduce.addEventListener('change', schedule)
 else reduce.addListener(schedule)
 document.addEventListener('farq:type-edit', invalidateScene)

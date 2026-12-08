@@ -3,6 +3,9 @@
   const source = document.querySelector('.outpost-doorway')
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
   const svgNS = 'http://www.w3.org/2000/svg'
+  const origin = location.origin === 'null' ? '*' : location.origin
+  const dimensions = ['x', 'y', 'width', 'height', 'size']
+  const tiles = ['tools', 'play', 'journal']
   let transition
 
   function vector(name, attrs) {
@@ -11,107 +14,134 @@
     return item
   }
 
-  function draw(parts, amount) {
-    for (const part of parts) {
-      const start = part.start
-      const end = part.end ?? start
-      const blend = key => start[key] + (end[key] - start[key]) * amount
-      const [x, y, width, height] = ['x', 'y', 'width', 'height'].map(blend)
-      for (const [key, value] of Object.entries({ x, y, width, height })) part.outline.setAttribute(key, value)
-      part.glyph.setAttribute('x', x + width / 2)
-      part.glyph.setAttribute('y', y + height / 2)
-      part.glyph.setAttribute('font-size', blend('size'))
-      const nextLabel = amount >= .57 ? end.text : start.text
-      if (part.glyph.textContent !== nextLabel) part.glyph.textContent = nextLabel
-    }
+  function bounds(element) {
+    const { x, y, width, height } = element.getBoundingClientRect()
+    return { x, y, width, height, size: parseFloat(getComputedStyle(element).fontSize) }
+  }
+
+  function label(text, title = false) {
+    const glyph = vector('text', {
+      'dominant-baseline': 'central', 'text-anchor': 'middle',
+      class: title ? 'portal-text portal-title' : 'portal-text',
+    })
+    glyph.textContent = text
+    return glyph
+  }
+
+  function position(glyph, x, y, size, opacity) {
+    glyph.setAttribute('x', x)
+    glyph.setAttribute('y', y)
+    glyph.setAttribute('font-size', size)
+    glyph.setAttribute('opacity', opacity)
   }
 
   function clear() {
     if (!transition) return
-    const { layer, deadline } = transition
-    clearTimeout(deadline)
-    layer.remove()
+    clearTimeout(transition.deadline)
+    clearTimeout(transition.settle)
+    transition.layer.remove()
     document.body.classList.remove('portal-open')
     transition = undefined
   }
 
+  function buildPlan(svg, boxes) {
+    const startTitle = source.querySelector('[data-portal="title"]')
+    const startIntro = source.querySelector('[data-portal="intro"]')
+    const parts = ['title', 'intro', ...tiles].map(key => {
+      const element = key === 'title' ? startTitle : key === 'intro' ? startIntro : entry
+      const start = bounds(element)
+      const end = boxes.find(box => box.name === key)
+      if (!dimensions.every(dimension => Number.isFinite(end?.[dimension]))) return null
+      const outline = vector('rect', { rx: '1', pathLength: '1', fill: 'none', class: 'portal-outline' })
+      const glyph = key === 'intro' ? null : label(key === 'title' ? startTitle.textContent : end.text, key === 'title')
+      svg.append(outline)
+      if (glyph) svg.append(glyph)
+      return { key, start, end, outline, glyph }
+    })
+    if (parts.some(part => !part)) return null
+    const entryLabel = label(entry.textContent)
+    svg.append(entryLabel)
+    return { parts, entryLabel }
+  }
+
+  function paint(plan, progress) {
+    const amount = progress * progress * (3 - 2 * progress)
+    const opacity = Math.max(0, Math.min(1, (progress - .23) * 2.3))
+    for (const { key, start, end, outline, glyph } of plan.parts) {
+      const blend = name => start[name] + (end[name] - start[name]) * amount
+      const [x, y, width, height, size] = dimensions.map(blend)
+      for (const [name, value] of Object.entries({ x, y, width, height })) outline.setAttribute(name, value)
+      if (key === 'play' || key === 'journal') outline.setAttribute('opacity', opacity)
+      if (glyph) position(glyph, x + width / 2, y + height / 2, size, key === 'title' ? 1 : opacity)
+      if (key === 'tools') {
+        position(plan.entryLabel, start.x + start.width / 2, start.y + start.height / 2, start.size, 1 - opacity)
+      }
+    }
+  }
+
   entry.addEventListener('click', event => {
-    if (event.defaultPrevented || event.button > 0 || event.metaKey || event.shiftKey || event.ctrlKey || event.altKey || reduced.matches) return
+    if (event.defaultPrevented || event.button > 0 || event.metaKey || event.shiftKey || event.ctrlKey || event.altKey) return
     event.preventDefault()
     if (transition) return
 
     const layer = document.createElement('div')
     layer.className = 'portal'
     const next = document.createElement('iframe')
-    next.title = 'Outpost layout preview'
+    next.title = 'Preview of The Desk'
     next.className = 'portal-page'
     next.tabIndex = -1
     next.setAttribute('aria-hidden', 'true')
     next.src = entry.href
-    const plan = vector('svg', { class: 'portal-drawing', 'aria-hidden': 'true' })
+    const svg = vector('svg', { class: 'portal-drawing', 'aria-hidden': 'true' })
     const skip = document.createElement('a')
     skip.href = entry.href
     skip.className = 'portal-skip'
     skip.textContent = 'Skip transition'
-    const parts = [...source.querySelectorAll('[data-portal]')].map(element => {
-      const { x, y, width, height } = element.getBoundingClientRect()
-      const title = element.querySelector('h2')
-      const start = {
-        name: element.dataset.portal, x, y, width, height,
-        size: parseFloat(getComputedStyle(title || element).fontSize),
-        text: (title || element).textContent.trim(),
-      }
-      const outline = vector('rect', { rx: '1', pathLength: '1', fill: 'none', class: 'portal-outline' })
-      const glyph = vector('text', {
-        'dominant-baseline': 'central', 'text-anchor': 'middle',
-        class: 'portal-text' + (title ? ' portal-title' : ''),
-      })
-      plan.append(outline, glyph)
-      return { start, outline, glyph }
-    })
 
-    const current = { layer, next, parts, started: false }
+    const current = { layer, next, svg, started: false }
     transition = current
-    const arrive = () => { if (transition === current) location.assign(entry.href) }
-    current.animate = () => {
-      if (current.started || transition !== current) return
-      current.started = true
-      const begun = performance.now()
-      const step = time => {
-        if (transition !== current) return
-        const elapsed = time - begun
-        const progress = Math.min(1, elapsed / 570)
-        draw(parts, progress * progress * (3 - 2 * progress))
-        if (elapsed > 450) layer.classList.add('portal-settled')
-        if (elapsed < 830) requestAnimationFrame(step)
-        else arrive()
-      }
-      requestAnimationFrame(step)
-    }
-    next.addEventListener('load', () => next.contentWindow.postMessage('farq:measure-outpost', '*'), { once: true })
-    draw(parts, 0)
-    layer.append(next, plan, skip)
+    current.arrive = () => { if (transition === current) location.assign(entry.href) }
+    next.addEventListener('load', () => next.contentWindow.postMessage('farq:measure-desk', origin), { once: true })
+    layer.append(next, svg, skip)
     document.body.classList.add('portal-open')
     document.body.append(layer)
-    skip.focus({preventScroll: true})
-    current.deadline = setTimeout(arrive, 3500)
+    skip.focus({ preventScroll: true })
+    current.deadline = setTimeout(current.arrive, 2800)
   })
 
   window.addEventListener('message', event => {
     const current = transition
-    if (!current || event.source !== current.next.contentWindow || event.data?.type !== 'farq:outpost-layout' || !Array.isArray(event.data.boxes)) return
-    for (const part of current.parts) {
-      const end = event.data.boxes.find(box => box.name === part.start.name)
-      const numeric = ['x', 'y', 'width', 'height', 'size'].every(key => Number.isFinite(end?.[key]))
-      if (numeric && typeof end.text === 'string') part.end = end
-    }
+    if (!current || current.started || event.source !== current.next.contentWindow ||
+        (origin !== '*' && event.origin !== origin) || event.data?.type !== 'farq:desk-layout' ||
+        !Array.isArray(event.data.boxes)) return
+    current.started = true
     clearTimeout(current.deadline)
-    current.animate()
+    const { layer, svg } = current
+    const plan = reduced.matches ? null : buildPlan(svg, event.data.boxes)
+    if (!plan) {
+      layer.classList.add('portal-settled')
+      current.deadline = setTimeout(current.arrive, 300)
+      return
+    }
+
+    paint(plan, 0)
+    layer.classList.add('portal-moving')
+    const begun = performance.now()
+    const step = time => {
+      if (transition !== current) return
+      const elapsed = Math.max(0, time - begun)
+      paint(plan, Math.min(1, elapsed / 560))
+      if (elapsed < 560) requestAnimationFrame(step)
+    }
+    requestAnimationFrame(step)
+    current.settle = setTimeout(() => layer.classList.add('portal-settled'), 500)
+    current.deadline = setTimeout(current.arrive, 930)
   })
+
   window.addEventListener('pageshow', clear)
   window.addEventListener('keydown', event => {
     if (event.key !== 'Escape' || !transition) return
     clear()
-    entry.focus({preventScroll: true})
+    entry.focus({ preventScroll: true })
   })
 })()

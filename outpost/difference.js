@@ -12,7 +12,7 @@
   const palettes = [
     { name:'Paper proofs', bg:'#fff', ink:'#171418', colors:['#9c2227','#412833','#777','#b6b6b6','#ededed'] },
     { name:'Ink proofs', bg:'#171418', ink:'#fff', colors:['#9c2227','#ececec','#747474','#bbb','#412833'] },
-    { name:'Outpost proofs', bg:'#412833', ink:'#fff', colors:['#9c2227','#171418','#fff','#9a9a9a','#cecece'] },
+    { name:'Desk proofs', bg:'#412833', ink:'#fff', colors:['#9c2227','#171418','#fff','#9a9a9a','#cecece'] },
   ];
   const positions=[
     [82,125],[202,125],[322,125],[442,125],

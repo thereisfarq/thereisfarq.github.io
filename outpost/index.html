@@ -4,48 +4,37 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#412833">
-  <meta name="description" content="Farq Outpost is a workshop for design tools, games, and writing.">
-  <title>Farq Outpost</title>
-  <link rel="stylesheet" href="../sequence.css?v=14">
-  <link rel="stylesheet" href="./outpost.css?v=2">
+  <meta name="description" content="The Desk is Farq Studio’s workshop for design tools, games, and writing.">
+  <title>The Desk · Farq Studio</title>
+  <link rel="stylesheet" href="../sequence.css?v=16">
+  <link rel="stylesheet" href="./outpost.css?v=3">
   <link rel="stylesheet" href="./pen.css">
   <link rel="stylesheet" href="./difference.css">
-  <script src="../measure.js?v=2" defer></script>
-  <script src="../type-tool.js" defer></script>
-  <script src="./outpost.js?v=2" defer></script>
-  <script src="./pen.js?v=2" defer></script>
-  <script src="./difference.js" defer></script>
+  <script src="../type-tool.js?v=3" defer></script>
+  <script src="./outpost.js?v=3" defer></script>
+  <script src="./pen.js?v=3" defer></script>
+  <script src="./difference.js?v=2" defer></script>
 </head>
 <body class="outpost-page">
   <a class="skip" href="#tools">Skip to tools</a>
   <div class="canvas">
     <header class="bar workshop-bar">
       <a href="../index.html" aria-label="Farq Studio"><img class="brand-art" src="../media/farq-wordmark.svg" width="3185" height="675" alt="Farq Studio"></a>
-      <nav aria-label="Outpost navigation"><a href="#tools">Tools</a><a href="#play">Play</a><a href="#journal">Journal</a></nav>
+      <nav aria-label="The Desk navigation"><a href="#tools">Tools</a><a href="#play">Play</a><a href="#journal">Journal</a></nav>
     </header>
-    <div class="workshop-dock" role="group" aria-label="Outpost tools">
+    <div class="workshop-dock" role="group" aria-label="The Desk tools">
       <button type="button" id="open-pen" aria-controls="pen-studio" aria-expanded="false" aria-label="Pen tool" title="Pen tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 9-5 6-13 3 3-13 6-5zM3 21l8-8"/><circle cx="12" cy="12" r="1.6"/></svg></button>
       <button type="button" id="toggle-grid" aria-pressed="true" aria-label="Show grid" title="Show grid"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 6 20M18 4l-3 16M4 9h16M3 15h16"/></svg></button>
       <button type="button" data-type-toggle aria-label="Type tool" aria-pressed="false" title="Type tool" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V5h16v2M12 5v14m-4 0h8"/></svg></button>
     </div>
     <main>
       <section class="workshop-cover grid-paper" aria-labelledby="workshop-title">
-        <div class="heading-strip workshop-title" data-portal="title">
-          <span lang="hi">चौकी</span><h1 id="workshop-title">Outpost</h1><span lang="ur" dir="rtl">چوکی</span>
+        <div class="heading-strip workshop-title">
+          <span lang="hi">मेज़</span><h1 id="workshop-title" data-portal="title">The Desk</h1><span lang="ur" dir="rtl">میز</span>
         </div>
-        <div class="type-ruler">
-          <p class="metric-example" data-portal="intro"><i aria-hidden="true"></i>Explore the workshop for design tools, games, and writing.</p>
-          <div class="metric-line" data-metric="cap" aria-hidden="true"></div>
-          <div class="metric-line" data-metric="x" aria-hidden="true"></div>
-          <div class="metric-line" data-metric="baseline" aria-hidden="true"></div>
-          <div class="metric-legend" aria-label="Measurements for the first line">
-            <span data-metric="cap">Cap height <output></output></span>
-            <span data-metric="x">X-height <output></output></span>
-            <span>Baseline</span>
-          </div>
-        </div>
-        <nav class="workshop-index" aria-label="Workshop index" data-portal="entry">
-          <a class="tile" href="#tools">Tools</a><a class="tile" href="#play">Play</a><a class="tile" href="#journal">Journal</a>
+        <p class="outpost-intro" data-portal="intro">Explore the workshop for design tools, games, and writing.</p>
+        <nav class="workshop-index" aria-label="Workshop index">
+          <a class="tile" href="#tools" data-portal="tools">Tools</a><a class="tile" href="#play" data-portal="play">Play</a><a class="tile" href="#journal" data-portal="journal">Journal</a>
         </nav>
       </section>
       <section class="workshop-shelf" id="tools" aria-labelledby="tools-title">
@@ -81,7 +70,7 @@
         </ul>
       </section>
     </main>
-    <footer><span>Farq Outpost</span><a href="../index.html#outpost">Back to Farq Studio</a></footer>
+    <footer><span>The Desk · Farq Studio</span><a href="../index.html#desk">Back to Farq Studio</a></footer>
   </div>
   <section id="pen-studio" class="pen-studio" aria-label="Pen editor" hidden>
     <div class="pen-toolbar">
