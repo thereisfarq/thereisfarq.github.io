@@ -1,5 +1,24 @@
 const stage = document.querySelector('.stage')
 const artwork = document.querySelector('.original-mark')
+const root = document.documentElement
+const motionToggle = document.querySelector('[data-motion-toggle]')
+const reducedMotion = () => root.dataset.motion === 'reduced'
+const openingReady = root.classList.contains('opening-pending')
+  ? Promise.race([
+    Promise.allSettled([
+      document.querySelector('.backdrop').decode(),
+      document.fonts?.load('1em Bebas'),
+    ]),
+    new Promise(resolve => setTimeout(resolve, 1800)),
+  ])
+  : Promise.resolve()
+
+openingReady.then(() => {
+  const loader = document.querySelector('.opening-loader')
+  if (getComputedStyle(loader).visibility === 'visible') root.classList.add('opening-reveal')
+  root.classList.remove('opening-pending')
+})
+
 const frames = [...document.querySelectorAll('[data-beat]')]
 const captions = frames.map(section => section.querySelector('.line'))
 const discoveries = ['tusk', 'trunk', 'flank', 'tail', 'leg'].map(id => ({
@@ -9,7 +28,6 @@ const discoveries = ['tusk', 'trunk', 'flank', 'tail', 'leg'].map(id => ({
 const navigation = [...document.querySelectorAll('.bar nav a')].reverse().map(link => ({
   link, section: document.getElementById(link.hash.slice(1)),
 }))
-const reduce = matchMedia('(prefers-reduced-motion: reduce)')
 const touch = matchMedia('(pointer: coarse), (max-width: 44rem)')
 const ending = document.querySelector('#understand')
 const endingTitle = document.querySelector('#understand-title')
@@ -45,8 +63,17 @@ let drawnCamera
 let lightsOn = false
 let storyCue = null
 let captionsWereReduced = false
+let previousReading
+let inkGeometry
 const previousInk = []
 const previousTravel = []
+const stageProperties = new Map()
+
+function setStageProperty(name, value) {
+  if (stageProperties.get(name) === value) return
+  stage.style.setProperty(name, value)
+  stageProperties.set(name, value)
+}
 
 function setStoryCue(id) {
   if (id === storyCue) return
@@ -69,7 +96,7 @@ function measureScene() {
 }
 
 function paintCaptions(reading, height, centers) {
-  if (reduce.matches) {
+  if (reducedMotion()) {
     if (captionsWereReduced) return
     captionsWereReduced = true
     captions.forEach(caption => {
@@ -80,7 +107,10 @@ function paintCaptions(reading, height, centers) {
     previousTravel.length = 0
     return
   }
+  if (!captionsWereReduced && reading === previousReading && geometry === inkGeometry) return
   captionsWereReduced = false
+  previousReading = reading
+  inkGeometry = geometry
   const range = touch.matches ? 1.55 : 2.2
   const travelLimit = touch.matches ? 12 : 24
   captions.forEach((caption, i) => {
@@ -131,11 +161,11 @@ function paint(time) {
   const contact = span > 0 ? clamp((reading - centers[left]) / span) : 0
   const target = left + contact
   const beat = frames[Math.round(target)]
-  setStoryCue(beat.classList.contains('opening') ? null : beat.id)
+  setStoryCue(beat.id)
   if (camera === undefined || Math.abs(camera - target) > .9) camera = target
   const elapsed = Math.min(60, time - (lastTime ?? time - 16))
   lastTime = time
-  if (reduce.matches) {
+  if (reducedMotion()) {
     camera = Math.round(target)
   } else {
     const slack = touch.matches ? .11 : .18
@@ -145,33 +175,35 @@ function paint(time) {
     else camera = target
   }
   paintCaptions(reading, height, centers)
-  const progressLight = reduce.matches ? (target > .8 ? .65 : 0) : ease(clamp((target - .55) / .5))
+  const progressLight = reducedMotion() ? (target > .8 ? .65 : 0) : ease(clamp((target - .55) / .5))
   const light = progressLight * ease(clamp(storyRemaining / (height * .28)))
   const showLights = light > .005
   if (showLights !== lightsOn) {
     stage.classList.toggle('story-lit', showLights)
     lightsOn = showLights
   }
-  if (showLights) stage.style.setProperty('--story-light', light.toFixed(3))
+  if (showLights) setStageProperty('--story-light', light.toFixed(3))
   if (camera === drawnCamera) return
   drawnCamera = camera
   const back = Math.floor(camera)
   const forward = Math.min(shots.length - 1, back + 1)
   const progress = ease(camera - back)
   const [x, y, scale, binding, cast] = shots[back].map((value, i) => mix(value, shots[forward][i], progress))
-  artwork.setAttribute('transform', `translate(310 310) scale(${scale.toFixed(4)}) translate(${(-x).toFixed(3)} ${(-y).toFixed(3)})`)
-  stage.style.setProperty('--binding', binding)
-  stage.style.setProperty('--cast', cast)
+  const offsetX = (310 - x * scale).toFixed(3)
+  const offsetY = (310 - y * scale).toFixed(3)
+  artwork.style.transform = `translate(${offsetX}px, ${offsetY}px) scale(${scale.toFixed(4)})`
+  setStageProperty('--binding', binding.toFixed(3))
+  setStageProperty('--cast', cast.toFixed(3))
   const coverFigures = 1 - ease(clamp(camera / .56))
   for (const { id, frame } of discoveries) {
     const discovered = ease(clamp((camera - frame + .44) / .44))
-    stage.style.setProperty('--figure-' + id, Math.max(coverFigures, discovered))
+    setStageProperty('--figure-' + id, Math.max(coverFigures, discovered).toFixed(3))
   }
-  stage.style.setProperty('--story-focus', ease(clamp(camera)))
-  stage.style.setProperty('--ending-focus', ease(clamp((camera - 8.65) / .6)))
-  stage.style.setProperty('--scenery-x', `${(78.5 - x) / 6}px`)
-  stage.style.setProperty('--scenery-y', `${(114 - y) / 7}px`)
-  stage.style.setProperty('--scenery-scale', 1 + (scale - 2) * .038)
+  setStageProperty('--story-focus', ease(clamp(camera)).toFixed(3))
+  setStageProperty('--ending-focus', ease(clamp((camera - 8.65) / .6)).toFixed(3))
+  setStageProperty('--scenery-x', `${((78.5 - x) / 6).toFixed(2)}px`)
+  setStageProperty('--scenery-y', `${((114 - y) / 7).toFixed(2)}px`)
+  setStageProperty('--scenery-scale', (1 + (scale - 2) * .038).toFixed(4))
 }
 
 function schedule() {
@@ -186,9 +218,21 @@ function invalidateScene() {
 window.addEventListener('scroll', schedule, { passive: true })
 window.addEventListener('resize', invalidateScene)
 window.visualViewport?.addEventListener('resize', schedule)
-window.visualViewport?.addEventListener('scroll', schedule, { passive: true })
-if (reduce.addEventListener) reduce.addEventListener('change', schedule)
-else reduce.addListener(schedule)
+function updateMotionControl() {
+  motionToggle.setAttribute('aria-pressed', String(!reducedMotion()))
+}
+
+motionToggle.hidden = false
+updateMotionControl()
+motionToggle.addEventListener('click', () => {
+  if (reducedMotion()) delete root.dataset.motion
+  else root.dataset.motion = 'reduced'
+  try {
+    localStorage.setItem('farq-motion', reducedMotion() ? 'reduced' : 'full')
+  } catch {}
+  updateMotionControl()
+  schedule()
+})
 document.addEventListener('farq:type-edit', invalidateScene)
 document.fonts?.ready.then(invalidateScene)
 if ('ResizeObserver' in window) {
@@ -224,7 +268,7 @@ function revealWork() {
   if (location.hash !== '#understand' || ending.classList.contains('ending-exit')) return
   clearTimeout(endingTimer)
   work.scrollIntoView({ behavior: 'instant' })
-  if (reduce.matches) {
+  if (reducedMotion()) {
     location.replace('#work')
     return
   }
@@ -283,11 +327,12 @@ credits.addEventListener('keydown', event => {
 })
 
 const revealSections = [...document.querySelectorAll('.work-card, .desk-links a')]
-if (!reduce.matches && 'IntersectionObserver' in window) {
+if ('IntersectionObserver' in window) {
   const appears = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue
       appears.unobserve(entry.target)
+      if (reducedMotion()) continue
       entry.target.animate([
         { opacity: .65, transform: 'translateY(9px)' },
         { opacity: 1, transform: 'translateY(0)' },

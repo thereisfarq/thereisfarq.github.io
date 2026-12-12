@@ -4,9 +4,13 @@
   const soundtrack = document.querySelector('#soundtrack')
   const narration = document.querySelector('#narration')
   const stage = document.querySelector('.theatre .stage')
+  const invitation = document.querySelector('.audio-invite')
+  const musicInvite = invitation.querySelector('[data-audio-invite="music"]')
+  const narrationInvite = invitation.querySelector('[data-audio-invite="dialogue"]')
   const silence = './media/voice/silence.wav'
-  let musicEnabled = true
-  let dialogueEnabled = true
+  const narrationFormat = narration.canPlayType('audio/flac') ? 'flac' : 'wav'
+  const musicIntro = 2.2
+  let dialogueEnabled = false
   let narrationUnlocked = false
   let candidate = null
   let started = null
@@ -28,7 +32,7 @@
   function playNarration(id) {
     if (!dialogueEnabled || !id || id === started) return
     started = id
-    narration.src = './media/voice/' + id + '.wav?v=4'
+    narration.src = './media/voice/' + id + '.' + narrationFormat
     narration.play().then(() => {
       narrationUnlocked = true
     }).catch(() => {
@@ -52,16 +56,17 @@
   }
 
   function state(button, enabled) {
-    const label = (enabled ? 'Mute ' : 'Enable ') + button.dataset.audio
+    const label = (enabled ? 'Mute ' : 'Play ') + (button === musicButton ? 'music' : 'narration')
     button.setAttribute('aria-label', label)
     button.setAttribute('aria-pressed', String(enabled))
     button.title = label
   }
 
   function playMusic() {
-    if (!musicEnabled || !soundtrack.paused) return
+    // Begin at the first audible note of the original recording.
+    if (soundtrack.currentTime === 0) soundtrack.currentTime = musicIntro
     soundtrack.volume = narration.paused || !started ? .27 : .1
-    soundtrack.play().catch(() => {})
+    soundtrack.play().catch(() => state(musicButton, !soundtrack.paused))
   }
 
   function startDialogue() {
@@ -80,21 +85,12 @@
     }
   }
 
-  function startAudio(event) {
-    if (event.type !== 'click' && event.target.closest?.('[data-audio]')) return
-    playMusic()
-    startDialogue()
+  function toggleMusic() {
+    if (soundtrack.paused) playMusic()
+    else soundtrack.pause()
   }
 
-  musicButton.hidden = false
-  dialogueButton.hidden = false
-  musicButton.addEventListener('click', () => {
-    musicEnabled = !musicEnabled
-    state(musicButton, musicEnabled)
-    if (musicEnabled) playMusic()
-    else soundtrack.pause()
-  })
-  dialogueButton.addEventListener('click', () => {
+  function toggleDialogue() {
     dialogueEnabled = !dialogueEnabled
     state(dialogueButton, dialogueEnabled)
     if (dialogueEnabled) {
@@ -103,9 +99,36 @@
     } else {
       stopNarration()
     }
+  }
+
+  function dismissInvite(hint, control) {
+    const focused = document.activeElement === hint
+    hint.hidden = true
+    if (focused) control.focus({ preventScroll: true })
+  }
+
+  musicButton.hidden = false
+  dialogueButton.hidden = false
+  invitation.hidden = Boolean(location.hash && location.hash !== '#opening')
+  if ('IntersectionObserver' in window) {
+    const openingInView = new IntersectionObserver(([entry]) => {
+      invitation.hidden = entry.intersectionRatio < .55
+    }, { threshold: .55 })
+    openingInView.observe(document.querySelector('#opening'))
+  }
+  soundtrack.addEventListener('play', () => state(musicButton, true))
+  soundtrack.addEventListener('playing', () => dismissInvite(musicInvite, musicButton))
+  soundtrack.addEventListener('pause', () => state(musicButton, false))
+  musicButton.addEventListener('click', toggleMusic)
+  musicInvite.addEventListener('click', toggleMusic)
+  narrationInvite.addEventListener('click', toggleDialogue)
+  dialogueButton.addEventListener('click', toggleDialogue)
+  musicButton.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'mouse' && !navigator.connection?.saveData) soundtrack.preload = 'metadata'
   })
   narration.addEventListener('playing', () => {
     if (!dialogueEnabled || !started) return
+    dismissInvite(narrationInvite, dialogueButton)
     soundtrack.volume = .1
     const title = document.getElementById(started)?.querySelector('[data-spoken-at]')
     if (title && narration.currentTime < Number(title.dataset.spokenAt)) {
@@ -122,9 +145,4 @@
   })
   document.addEventListener('farq:story-cue', update)
   window.addEventListener('hashchange', update)
-  document.addEventListener('click', startAudio)
-  document.addEventListener('keydown', startAudio)
-  document.addEventListener('touchend', startAudio, { passive: true })
-  playMusic()
-  update()
 })()

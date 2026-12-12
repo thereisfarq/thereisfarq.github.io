@@ -1,7 +1,7 @@
 (() => {
   const entry = document.querySelector('.portal-entry')
   const source = document.querySelector('.outpost-doorway')
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+  const reduced = () => document.documentElement.dataset.motion === 'reduced'
   const svgNS = 'http://www.w3.org/2000/svg'
   const origin = location.origin === 'null' ? '*' : location.origin
   const dimensions = ['x', 'y', 'width', 'height', 'size']
@@ -87,7 +87,7 @@
   }
 
   entry.addEventListener('click', event => {
-    if (event.defaultPrevented || event.button > 0 || event.metaKey || event.shiftKey || event.ctrlKey || event.altKey) return
+    if (reduced() || event.defaultPrevented || event.button > 0 || event.metaKey || event.shiftKey || event.ctrlKey || event.altKey) return
     event.preventDefault()
     if (transition) return
 
@@ -124,7 +124,7 @@
     current.started = true
     clearTimeout(current.deadline)
     const { layer, svg } = current
-    const plan = reduced.matches ? null : buildPlan(svg, event.data.boxes)
+    const plan = reduced() ? null : buildPlan(svg, event.data.boxes)
     if (!plan) {
       layer.classList.add('portal-settled')
       current.deadline = setTimeout(current.arrive, 300)
