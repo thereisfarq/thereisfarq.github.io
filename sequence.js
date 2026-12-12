@@ -3,21 +3,28 @@ const artwork = document.querySelector('.original-mark')
 const root = document.documentElement
 const motionToggle = document.querySelector('[data-motion-toggle]')
 const reducedMotion = () => root.dataset.motion === 'reduced'
-const openingReady = root.classList.contains('opening-pending')
-  ? Promise.race([
+
+if (root.classList.contains('opening-pending')) {
+  const loader = document.querySelector('.opening-loader')
+  const words = [...loader.querySelectorAll('[lang]')]
+  let visibleWord = 0
+  const rotation = setInterval(() => {
+    words[visibleWord].hidden = true
+    visibleWord = (visibleWord + 1) % words.length
+    words[visibleWord].hidden = false
+  }, 160)
+  Promise.race([
     Promise.allSettled([
       document.querySelector('.backdrop').decode(),
       document.fonts?.load('1em Bebas'),
     ]),
     new Promise(resolve => setTimeout(resolve, 1800)),
-  ])
-  : Promise.resolve()
-
-openingReady.then(() => {
-  const loader = document.querySelector('.opening-loader')
-  if (getComputedStyle(loader).visibility === 'visible') root.classList.add('opening-reveal')
-  root.classList.remove('opening-pending')
-})
+  ]).then(() => {
+    clearInterval(rotation)
+    if (getComputedStyle(loader).visibility === 'visible') root.classList.add('opening-reveal')
+    root.classList.remove('opening-pending')
+  })
+}
 
 const frames = [...document.querySelectorAll('[data-beat]')]
 const captions = frames.map(section => section.querySelector('.line'))
