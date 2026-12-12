@@ -56,7 +56,9 @@
   }
 
   function state(button, enabled) {
-    const label = (enabled ? 'Mute ' : 'Play ') + (button === musicButton ? 'music' : 'narration')
+    const label = button === musicButton
+      ? (enabled ? 'Mute music' : 'Play music')
+      : (enabled ? 'Mute narration' : 'Enable narration')
     button.setAttribute('aria-label', label)
     button.setAttribute('aria-pressed', String(enabled))
     button.title = label
@@ -94,6 +96,7 @@
     dialogueEnabled = !dialogueEnabled
     state(dialogueButton, dialogueEnabled)
     if (dialogueEnabled) {
+      dismissInvite(narrationInvite, dialogueButton)
       started = null
       startDialogue()
     } else {
@@ -128,7 +131,6 @@
   })
   narration.addEventListener('playing', () => {
     if (!dialogueEnabled || !started) return
-    dismissInvite(narrationInvite, dialogueButton)
     soundtrack.volume = .1
     const title = document.getElementById(started)?.querySelector('[data-spoken-at]')
     if (title && narration.currentTime < Number(title.dataset.spokenAt)) {

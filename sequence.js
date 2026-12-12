@@ -168,7 +168,7 @@ function paint(time) {
   const contact = span > 0 ? clamp((reading - centers[left]) / span) : 0
   const target = left + contact
   const beat = frames[Math.round(target)]
-  setStoryCue(beat.id)
+  setStoryCue(beat === frames[0] ? null : beat.id)
   if (camera === undefined || Math.abs(camera - target) > .9) camera = target
   const elapsed = Math.min(60, time - (lastTime ?? time - 16))
   lastTime = time
