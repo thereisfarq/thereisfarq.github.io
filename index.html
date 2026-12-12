@@ -29,10 +29,10 @@
       setTimeout(() => document.documentElement.classList.remove('opening-pending'), 1800)
     }
   </script>
-  <link rel="stylesheet" href="./sequence.css?v=23">
+  <link rel="stylesheet" href="./sequence.css?v=24">
   <script src="./sequence.js?v=18" defer></script>
   <script src="./portal.js?v=16" defer></script>
-  <script src="./audio.js?v=19" defer></script>
+  <script src="./audio.js?v=20" defer></script>
   <script src="./type-tool.js?v=5" defer></script>
 </head>
 <body class="studio-page">
@@ -67,10 +67,6 @@
     <button type="button" class="sound-button studio-type" data-type-toggle aria-label="Type tool" aria-pressed="false" title="Type tool" hidden>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V5h16v2M12 5v14m-4 0h8"/></svg>
     </button>
-  </div>
-  <div class="audio-invite" hidden>
-    <button type="button" data-audio-invite="music">Start music <span aria-hidden="true">↗</span></button>
-    <button type="button" data-audio-invite="dialogue">Enable narration <span aria-hidden="true">↗</span></button>
   </div>
   <audio id="soundtrack" src="./media/jaago.mp3?v=3" preload="none" loop></audio>
   <audio id="narration" preload="none"></audio>

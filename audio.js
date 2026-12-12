@@ -4,9 +4,6 @@
   const soundtrack = document.querySelector('#soundtrack')
   const narration = document.querySelector('#narration')
   const stage = document.querySelector('.theatre .stage')
-  const invitation = document.querySelector('.audio-invite')
-  const musicInvite = invitation.querySelector('[data-audio-invite="music"]')
-  const narrationInvite = invitation.querySelector('[data-audio-invite="dialogue"]')
   const silence = './media/voice/silence.wav'
   const narrationFormat = narration.canPlayType('audio/flac') ? 'flac' : 'wav'
   const musicIntro = 2.2
@@ -96,7 +93,6 @@
     dialogueEnabled = !dialogueEnabled
     state(dialogueButton, dialogueEnabled)
     if (dialogueEnabled) {
-      dismissInvite(narrationInvite, dialogueButton)
       started = null
       startDialogue()
     } else {
@@ -104,27 +100,11 @@
     }
   }
 
-  function dismissInvite(hint, control) {
-    const focused = document.activeElement === hint
-    hint.hidden = true
-    if (focused) control.focus({ preventScroll: true })
-  }
-
   musicButton.hidden = false
   dialogueButton.hidden = false
-  invitation.hidden = Boolean(location.hash && location.hash !== '#opening')
-  if ('IntersectionObserver' in window) {
-    const openingInView = new IntersectionObserver(([entry]) => {
-      invitation.hidden = entry.intersectionRatio < .55
-    }, { threshold: .55 })
-    openingInView.observe(document.querySelector('#opening'))
-  }
   soundtrack.addEventListener('play', () => state(musicButton, true))
-  soundtrack.addEventListener('playing', () => dismissInvite(musicInvite, musicButton))
   soundtrack.addEventListener('pause', () => state(musicButton, false))
   musicButton.addEventListener('click', toggleMusic)
-  musicInvite.addEventListener('click', toggleMusic)
-  narrationInvite.addEventListener('click', toggleDialogue)
   dialogueButton.addEventListener('click', toggleDialogue)
   musicButton.addEventListener('pointerenter', event => {
     if (event.pointerType === 'mouse' && !navigator.connection?.saveData) soundtrack.preload = 'metadata'

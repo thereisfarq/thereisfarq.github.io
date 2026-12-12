@@ -411,10 +411,11 @@ body.portal-open { overflow: hidden; }
 
 .studio-controls {
   position: fixed; z-index: 8;
-  top: calc((var(--bar) - 2.75rem) / 2); right: max(var(--edge), env(safe-area-inset-right));
+  top: calc((var(--bar) - 2.75rem) / 2); left: 50%;
+  transform: translateX(-50%);
   display: flex; gap: .2rem;
 }
-.studio-bar { padding-inline-end: calc(max(var(--edge), env(safe-area-inset-right)) + 9.2rem); }
+.studio-bar nav { gap: clamp(.6rem, 2.2vw, 2.7rem); }
 .sound-button {
   display: grid; place-items: center; width: 2.75rem; height: 2.75rem;
   padding: 0; border: 1px solid transparent; border-radius: 50%; background: transparent; color: #fff;
@@ -429,20 +430,6 @@ body.portal-open { overflow: hidden; }
 [data-motion-toggle][aria-pressed="true"] .motion-trail-broken { display: none; }
 .studio-type { display: none; }
 body:has(.understand:target, .dead-end:target) .studio-type { display: none; }
-.audio-invite {
-  position: fixed; z-index: 7;
-  inset: calc(var(--bar) + .1rem) max(var(--edge), env(safe-area-inset-right)) auto auto;
-  display: flex; gap: .65rem;
-}
-.audio-invite button {
-  display: flex; align-items: center; gap: .4rem; min-height: 2.75rem;
-  padding: 0 .25rem; border: 0;
-  color: #fff; background: transparent; cursor: pointer;
-  font: 600 .8rem/1.2 var(--body);
-  text-shadow: 0 1px 2px var(--ink), 0 1px 5px var(--ink);
-}
-.audio-invite button:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .23em; }
-body:has(.understand:target, .dead-end:target) .audio-invite { display: none; }
 .type-editing [data-type-target] { cursor: text; outline: 1px dashed currentColor; outline-offset: .12em; }
 .type-editor {
   width: min(28rem, calc(100% - 2rem)); border: 1px solid #fff5; border-radius: .75rem;
@@ -489,22 +476,24 @@ body:has(.understand:target, .dead-end:target) .audio-invite { display: none; }
 
 .studio-footer .thanks img { width: 100%; height: auto; }
 
-@media (max-width: 44rem) {
+@media (max-width: 44rem), (pointer: coarse) and (max-height: 500px) and (orientation: landscape) {
   .studio-page { --bar: 5.65rem; }
-  .theatre { --ending-lift: clamp(0px, calc(var(--screen) * .31 - 220px), 70px); }
   .studio-bar {
-    display: grid; grid-template: 2.8rem 2.75rem / minmax(0, 1fr); gap: 0;
-    padding-inline: var(--edge);
+    display: grid; grid-template: 2.8rem 2.75rem / auto minmax(0, 1fr);
+    column-gap: .6rem;
   }
   .studio-bar > a { justify-self: start; display: grid; place-items: center start; min-height: 2.75rem; }
-  .studio-bar nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
+  .studio-bar nav { justify-self: end; gap: clamp(.4rem, 2vw, .85rem); }
   .studio-bar nav a {
     display: grid; place-items: center; min-height: 2.75rem;
-    padding: 0 .15rem; font-size: clamp(.9rem, 3.75vw, 1.05rem);
+    padding: 0; font-size: clamp(.77rem, 3.35vw, .98rem); white-space: nowrap;
   }
-  .studio-controls { top: 0; }
+  .studio-controls { top: 2.8rem; }
   .studio-type { display: grid; }
   .sound-button { -webkit-tap-highlight-color: transparent; }
+}
+@media (max-width: 44rem) {
+  .theatre { --ending-lift: clamp(0px, calc(var(--screen) * .31 - 220px), 70px); }
   .opening { text-align: center; justify-items: center; }
   .opening h1 { font-size: clamp(3.1rem, 13vw, 5.35rem); }
   .opening h1 br { display: none; }
@@ -534,13 +523,6 @@ body:has(.understand:target, .dead-end:target) .audio-invite { display: none; }
 @media (max-width: 44rem) and (max-height: 680px) {
   .mural { --ending-shrink: .22; }
   .beat.resolve { padding-block-end: 1.4rem; }
-}
-@media (pointer: coarse) and (max-height: 500px) and (orientation: landscape) {
-  .studio-type { display: grid; }
-  .studio-page { --bar: 3.2rem; }
-  .studio-bar { grid-template: auto / auto 1fr; gap: .85rem; padding-inline-end: calc(max(var(--edge), env(safe-area-inset-right)) + 12.25rem); }
-  .studio-bar nav { justify-self: end; }
-  .studio-controls { top: .18rem; }
 }
 @keyframes ending-lift { from { opacity: .4; transform: translateY(.12em); } to { opacity: 1; transform: none; } }
 @keyframes ending-clear { to { opacity: 0; transform: scale(.985); } }
