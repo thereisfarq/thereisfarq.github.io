@@ -333,7 +333,7 @@ credits.addEventListener('keydown', event => {
   }
 })
 
-const revealSections = [...document.querySelectorAll('.work-card, .desk-links a')]
+const revealSections = [...document.querySelectorAll('.work-card')]
 if ('IntersectionObserver' in window) {
   const appears = new IntersectionObserver(entries => {
     for (const entry of entries) {
