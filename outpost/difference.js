@@ -121,7 +121,18 @@
         stopTimer();roundLocked=true;streak=0;
         document.getElementById('endlessStreak').textContent='0×';
         document.getElementById('differenceTitle').innerHTML='Time is up<span>.</span>';
-        hintText.innerHTML='<strong>Round over.</strong> You found '+found.size+' of 5. Move on and try a new scene.';
+        const missed = current.diffIndices.filter(idx => !found.has(idx));
+        for (const idx of missed) {
+          const object = current.objects[idx];
+          pair.querySelectorAll('[data-target="' + idx + '"]').forEach(target => {
+            target.style.pointerEvents = 'none';
+            target.setAttribute('tabindex', '-1');
+            target.insertAdjacentHTML('afterend', '<circle class="found-ring" cx="' + object.x +
+              '" cy="' + object.y + '" r="25" stroke-dasharray="4 4"/>');
+          });
+        }
+        const changes = missed.map(idx => current.changeNames[current.diffIndices.indexOf(idx)]);
+        hintText.textContent = 'Found ' + found.size + ' of 5. The dashed rings show what you missed: ' + changes.join(', ') + '.';
         nextButton.disabled=false;nextButton.textContent='Try another scene ↗';
         showToast('Time is up · '+found.size+'/5 found');
       }
@@ -136,7 +147,7 @@
     document.getElementById('differenceStatus').textContent=found.size+' of 5 found';
     document.getElementById('differenceProgress').style.width=(found.size/5*100)+'%';
     pair.querySelectorAll('[data-target="'+idx+'"]').forEach(target=>{
-      target.setAttribute('aria-label','Difference found');target.style.pointerEvents='none';
+      target.setAttribute('aria-label','Difference found');target.setAttribute('tabindex','-1');target.style.pointerEvents='none';
       target.insertAdjacentHTML('afterend','<circle class="found-ring" cx="'+current.objects[idx].x+'" cy="'+current.objects[idx].y+'" r="25"/><text class="found-number" x="'+current.objects[idx].x+'" y="'+current.objects[idx].y+'">'+found.size+'</text>');
     });
     hintText.innerHTML='<strong>Nice catch.</strong> '+(5-found.size===0?'You found every difference.':' '+(5-found.size)+' '+((5-found.size)===1?'detail':'details')+' left to find.');
