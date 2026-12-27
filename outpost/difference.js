@@ -49,14 +49,21 @@
     const diffIndices=shuffle(objects.map((_,i)=>i)).slice(0,5);
     const right=objects.map(o=>({...o}));
     const changeNames=[];
-    diffIndices.forEach((idx,k)=>{
-      const o=right[idx],original=objects[idx];
-      const type=rand(5);
+    diffIndices.forEach(idx=>{
+      const o=right[idx];
+      const canRotate=o.shape!=='circle'&&o.shape!=='ring';
+      const options=canRotate?[0,1,2,3,4]:[0,1,2,4];
+      const type=pick(options);
       if(type===0){let c=pick(palette.colors.filter(c=>c!==o.color));o.color=c;changeNames.push('colour');}
       else if(type===1){o.shape=shapeTypes[(shapeTypes.indexOf(o.shape)+1+rand(shapeTypes.length-1))%shapeTypes.length];changeNames.push('shape');}
       else if(type===2){o.size=Math.max(12,Math.min(34,o.size+(Math.random()<.5?-1:1)*(7+rand(8))));changeNames.push('size');}
-      else if(type===3){o.rot=(o.rot+45+rand(90))%360;changeNames.push('angle');}
-      else{o.detail=o.detail?null:pick(palette.colors.filter(c=>c!==o.color));changeNames.push('detail');}
+      else if(type===3){o.rot=(o.rot+28+rand(25))%360;changeNames.push('angle');}
+      else{
+        const detailColours=palette.colors.filter(c=>c!==o.color&&c!==palette.bg);
+        const visibleDetail=o.detail&&o.detail!==o.color&&o.detail!==palette.bg;
+        o.detail=visibleDetail?null:pick(detailColours);
+        changeNames.push('detail');
+      }
     });
     const label=pick(sceneNames);
     return {palette,objects,right,diffIndices,label,changeNames};
