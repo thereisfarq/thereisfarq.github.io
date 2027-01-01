@@ -1,7 +1,8 @@
 const imageDirectory = 'https://api.github.com/repos/thereisfarq/thereisfarq.github.io/contents/wallpapers/images'
 const collection = new URLSearchParams(location.search).get('collection')
 const isCollection = collection !== null
-const collectionPath = collection ? '/' + encodeURIComponent(collection) : ''
+const collectionParts = collection ? collection.split('/') : []
+const collectionPath = collectionParts.map(part => '/' + encodeURIComponent(part)).join('')
 const imageExtension = /\.(?:avif|gif|jpe?g|png|webp)$/i
 const grid = document.querySelector('.wallpaper-grid')
 const folders = document.querySelector('.wallpaper-collections')
@@ -19,17 +20,27 @@ function isImage(entry) {
   return entry.type === 'file' && imageExtension.test(entry.name)
 }
 
-function folderTile(name, title) {
+function collectionTitle(parts) {
+  const name = parts.at(-1)
+  if (!name) return 'Studio Collection'
+  return displayName(parts.length === 2 && parts[0] === 'Calendarium' ? name.replace(/^\d{2} /, '') : name)
+}
+
+function collectionLink(parts) {
+  return '?collection=' + encodeURIComponent(parts.join('/'))
+}
+
+function folderTile(parts) {
   const item = document.createElement('li')
   const link = document.createElement('a')
   link.className = 'wallpaper-folder'
-  link.href = '?collection=' + encodeURIComponent(name)
+  link.href = collectionLink(parts)
 
   const icon = document.createElement('span')
   icon.className = 'wallpaper-folder-icon'
   icon.setAttribute('aria-hidden', 'true')
   const label = document.createElement('span')
-  label.textContent = title
+  label.textContent = collectionTitle(parts)
   link.append(icon, label)
   item.append(link)
   return item
@@ -80,19 +91,19 @@ function wallpaperCard({ name }) {
 function showFolderList(entries) {
   const tiles = entries
     .filter(entry => entry.type === 'dir')
-    .map(({ name }) => folderTile(name, displayName(name)))
-  if (entries.some(isImage)) tiles.push(folderTile('', 'Studio Collection'))
+    .map(({ name }) => folderTile([...collectionParts, name]))
+  if (!isCollection && entries.some(isImage)) tiles.push(folderTile([]))
 
   folders.replaceChildren(...tiles)
   folders.hidden = tiles.length === 0
-  status.textContent = tiles.length ? '' : 'No collections yet.'
+  return tiles.length
 }
 
 function showGallery(entries) {
   const images = entries.filter(isImage)
   grid.replaceChildren(...images.map(wallpaperCard))
   grid.hidden = images.length === 0
-  status.textContent = images.length ? '' : 'No wallpapers yet.'
+  return images.length
 }
 
 async function loadWallpapers() {
@@ -100,7 +111,7 @@ async function loadWallpapers() {
   status.textContent = 'Loading ' + subject + '…'
   retry.hidden = true
 
-  if (collection && (/[/\\]/.test(collection) || collection === '.' || collection === '..')) {
+  if (collectionParts.some(part => !part || /\\/.test(part) || part === '.' || part === '..')) {
     status.textContent = 'Collection not found.'
     return
   }
@@ -116,8 +127,9 @@ async function loadWallpapers() {
     if (!response.ok) throw new Error('Wallpaper folder unavailable')
     const entries = await response.json()
     entries.sort((first, second) => byName.compare(first.name, second.name))
-    if (isCollection) showGallery(entries)
-    else showFolderList(entries)
+    const folderCount = showFolderList(entries)
+    const imageCount = isCollection ? showGallery(entries) : 0
+    status.textContent = folderCount || imageCount ? '' : 'No ' + subject + ' yet.'
   } catch {
     status.textContent = 'Couldn’t load ' + subject + '. Please try again.'
     retry.hidden = false
@@ -125,10 +137,11 @@ async function loadWallpapers() {
 }
 
 if (isCollection) {
-  pageTitle.textContent = collection ? displayName(collection) : 'Studio Collection'
+  pageTitle.textContent = collectionTitle(collectionParts)
   document.title = pageTitle.textContent + ' · Wallpapers · Farq Studio'
-  backLink.href = './'
-  backLink.textContent = 'All collections'
+  const parent = collectionParts.slice(0, -1)
+  backLink.href = parent.length ? collectionLink(parent) : './'
+  backLink.textContent = parent.length ? 'Back to ' + collectionTitle(parent) : 'All collections'
 }
 
 retry.addEventListener('click', loadWallpapers)
