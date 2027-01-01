@@ -32,7 +32,7 @@ const discoveries = ['tusk', 'trunk', 'flank', 'tail', 'leg'].map(id => ({
   id,
   frame: frames.findIndex(section => section.id === id),
 }))
-const navigation = [...document.querySelectorAll('.bar nav a')].reverse().map(link => ({
+const navigation = [...document.querySelectorAll('.bar nav a[href^="#"]')].reverse().map(link => ({
   link, section: document.getElementById(link.hash.slice(1)),
 }))
 const touch = matchMedia('(pointer: coarse), (max-width: 44rem)')

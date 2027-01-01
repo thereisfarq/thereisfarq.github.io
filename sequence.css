@@ -522,6 +522,12 @@ body:has(.understand:target, .dead-end:target) .studio-type { display: none; }
   .studio-type { display: grid; }
   .sound-button { -webkit-tap-highlight-color: transparent; }
 }
+@media (max-width: 25rem) {
+  .studio-bar { padding-inline: .65rem; column-gap: .4rem; }
+  .studio-bar > a img { width: 4.25rem; }
+  .studio-bar nav { gap: .4rem; }
+  .studio-bar nav a { font-size: .77rem; }
+}
 @media (max-width: 44rem) {
   .theatre { --ending-lift: clamp(0px, calc(var(--screen) * .31 - 220px), 70px); }
   .opening { text-align: center; justify-items: center; }
