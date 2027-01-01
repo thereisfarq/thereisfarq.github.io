@@ -1,5 +1,7 @@
 # Farq Studio wallpapers
 
-Upload your JPG, PNG, WebP, AVIF or GIF files directly to this folder and commit them to `main`. They appear on [Wallpapers](https://www.thereisfarq.in/wallpapers/) after GitHub Pages publishes the commit.
+Add a subfolder here for each collection, then upload its images and commit to `main`. For example, upload a wallpaper to `wallpapers/images/Desktop/my-wallpaper.jpg`. The folder appears in [Wallpapers](https://www.thereisfarq.in/wallpapers/) and its images appear inside it after GitHub Pages publishes the commit.
 
-The gallery uses each filename as its title, with hyphens and underscores displayed as spaces. Files are listed alphabetically and visitors download the original image. To remove a wallpaper, remove its file from this folder.
+Use one level of collection folders. The gallery supports JPG, PNG, WebP, AVIF and GIF. Files placed directly in `wallpapers/images/` are shown in Studio Collection.
+
+The gallery uses the folder name as the collection title and each filename as the wallpaper title. Hyphens and underscores appear as spaces. The page lists folders and images alphabetically and visitors can download the original files.
