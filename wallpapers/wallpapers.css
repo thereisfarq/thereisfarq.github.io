@@ -12,11 +12,7 @@
 .wallpapers h1 {
   color: var(--red);
   font-size: clamp(3.6rem, 12vw, 10rem);
-}
-
-.wallpapers-intro {
-  margin-block-start: 1.25rem;
-  font-size: clamp(1rem, 2vw, 1.3rem);
+  text-align: center;
 }
 
 .wallpapers-status:not(:empty), .wallpapers noscript p {
