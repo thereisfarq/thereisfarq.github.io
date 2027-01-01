@@ -1,11 +1,5 @@
 :root { --columns: 12; }
 .outpost-page { background: var(--purple); color: #fff; }
-.workshop-bar { background: var(--purple); border-color: #ffffff25; }
-.workshop-bar button {
-  font: 600 .9rem/1 var(--body); padding: .65rem .8rem; min-height: 2.65rem;
-  color: #fff; border: 1px solid #fff7; background: transparent; cursor: pointer;
-}
-.workshop-bar button:hover { background: #fff; color: var(--purple); }
 .workshop-cover {
   position: relative; isolation: isolate; display: grid; align-content: center;
   gap: var(--outpost-gap, clamp(.85rem, 2.2vw, 1.35rem));
@@ -26,10 +20,6 @@
 .catalogue span { font: 600 1rem/1.2 var(--tertiary); }
 .catalogue a:hover { background: #412833; color: #fff; }
 @media (max-width: 44rem) {
-  .workshop-bar { gap: .4rem; padding-inline: .65rem; font-size: .86rem; }
-  .workshop-bar nav { gap: .42rem; }
-  .workshop-bar button { padding-inline: .42rem; font-size: .82rem; }
-  .workshop-bar img { width: 4.3rem; }
   .workshop-shelf { grid-template-columns: minmax(0,1fr); }
   :root { --columns: 4; }
 }
@@ -60,7 +50,11 @@
 }
 .workshop-dock svg { width: 1.2rem; height: 1.2rem; stroke: currentColor; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .pen-active .workshop-dock { z-index: 11; }
-.pen-active .workshop-dock [data-type-toggle] { display: none; }
+.pen-active .site-controls [data-type-toggle] { display: none; }
+:root[data-motion="reduced"] .outpost-page :is(.pen-studio, .difference-overlay) * {
+  animation-duration: .01ms;
+  transition-duration: .01ms;
+}
 @media (max-width: 70rem) {
   .workshop-dock { left: 50%; top: auto; translate: -50% 0; bottom: max(.7rem,env(safe-area-inset-bottom)); flex-direction: row; }
   .outpost-page footer { padding-bottom: 5rem; }

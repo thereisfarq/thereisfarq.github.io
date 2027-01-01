@@ -8,17 +8,20 @@
   <title>Wallpapers · Farq Studio</title>
   <link rel="canonical" href="https://www.thereisfarq.in/wallpapers/">
   <link rel="icon" href="../favicon-elephant.png" type="image/png" sizes="64x64">
-  <link rel="stylesheet" href="../sequence.css?v=28">
-  <link rel="stylesheet" href="./wallpapers.css?v=4">
-  <script src="./wallpapers.js?v=4" defer></script>
+  <link rel="stylesheet" href="../sequence.css?v=29">
+  <link rel="stylesheet" href="./wallpapers.css?v=5">
+  <script src="../site-controls.js?v=1" defer></script>
+  <script src="../audio.js?v=21" defer></script>
+  <script src="./wallpapers.js?v=5" defer></script>
 </head>
 <body class="wallpapers-page">
   <a class="skip" href="#wallpapers-title">Skip to wallpapers</a>
   <header class="bar">
     <a href="../"><img src="../media/farq-wordmark.svg" alt="Farq Studio" width="3185" height="675"></a>
-    <nav aria-label="Main navigation"><a class="wallpapers-back" href="../">Back to the studio</a></nav>
+    <nav class="site-controls" data-site-controls="wallpapers" aria-label="Studio controls"><a class="sound-button" href="../wallpapers/" aria-label="Wallpapers" title="Wallpapers" aria-current="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"/></svg></a></nav>
   </header>
   <main class="wallpapers">
+    <a class="wallpapers-back ink-link" href="./" hidden>All collections</a>
     <h1 id="wallpapers-title" tabindex="-1">Wallpapers</h1>
     <p class="wallpapers-status" role="status"></p>
     <button class="wallpapers-retry" type="button" hidden>Try again</button>
@@ -26,5 +29,12 @@
     <ul class="wallpaper-grid" aria-label="Available wallpapers" hidden></ul>
     <ul class="wallpaper-collections" aria-label="Wallpaper collections" hidden></ul>
   </main>
+  <dialog class="wallpaper-viewer" aria-label="Wallpaper preview">
+    <div class="wallpaper-viewer-controls">
+      <a class="sound-button" download aria-label="Download wallpaper" title="Download wallpaper"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"/></svg></a>
+      <button class="sound-button" type="button" aria-label="Close preview" title="Close preview" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </div>
+    <img alt="">
+  </dialog>
 </body>
 </html>

@@ -5,7 +5,8 @@
   const narration = document.querySelector('#narration')
   const stage = document.querySelector('.theatre .stage')
   const silence = './media/voice/silence.wav'
-  const narrationFormat = narration.canPlayType('audio/flac') ? 'flac' : 'wav'
+  if (!musicButton || !soundtrack) return
+  const narrationFormat = narration?.canPlayType('audio/flac') ? 'flac' : 'wav'
   const musicIntro = 2.2
   let dialogueEnabled = false
   let narrationUnlocked = false
@@ -64,7 +65,7 @@
   function playMusic() {
     // Begin at the first audible note of the original recording.
     if (soundtrack.currentTime === 0) soundtrack.currentTime = musicIntro
-    soundtrack.volume = narration.paused || !started ? .27 : .1
+    soundtrack.volume = !narration || narration.paused || !started ? .27 : .1
     soundtrack.play().catch(() => state(musicButton, !soundtrack.paused))
   }
 
@@ -101,14 +102,15 @@
   }
 
   musicButton.hidden = false
-  dialogueButton.hidden = false
   soundtrack.addEventListener('play', () => state(musicButton, true))
   soundtrack.addEventListener('pause', () => state(musicButton, false))
   musicButton.addEventListener('click', toggleMusic)
-  dialogueButton.addEventListener('click', toggleDialogue)
   musicButton.addEventListener('pointerenter', event => {
     if (event.pointerType === 'mouse' && !navigator.connection?.saveData) soundtrack.preload = 'metadata'
   })
+  if (!dialogueButton || !narration || !stage) return
+  dialogueButton.hidden = false
+  dialogueButton.addEventListener('click', toggleDialogue)
   narration.addEventListener('playing', () => {
     if (!dialogueEnabled || !started) return
     soundtrack.volume = .1

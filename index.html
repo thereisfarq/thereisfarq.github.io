@@ -29,11 +29,11 @@
       setTimeout(() => document.documentElement.classList.remove('opening-pending'), 1800)
     }
   </script>
-  <link rel="stylesheet" href="./sequence.css?v=28">
-  <script src="./sequence.js?v=20" defer></script>
+  <link rel="stylesheet" href="./sequence.css?v=29">
+  <script src="./sequence.js?v=21" defer></script>
   <script src="./portal.js?v=16" defer></script>
-  <script src="./audio.js?v=20" defer></script>
-  <script src="./type-tool.js?v=5" defer></script>
+  <script src="./site-controls.js?v=1" defer></script>
+  <script src="./audio.js?v=21" defer></script>
 </head>
 <body class="studio-page">
   <div class="opening-loader" role="status" aria-label="Loading Farq Studio">
@@ -46,29 +46,10 @@
     <div class="opening-loader-track" aria-hidden="true"></div>
   </div>
   <a class="skip" href="#work">Skip to selected work</a>
-  <header class="bar studio-bar">
+  <header class="bar">
     <a href="#opening" aria-label="Farq Studio, back to the opening"><img src="./media/farq-wordmark.svg" alt="Farq Studio" width="3185" height="675"></a>
-    <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#story">Story</a><a href="#voice">Voice</a><a href="#desk">The Desk</a><a href="./wallpapers/">Wallpapers</a></nav>
+    <nav class="site-controls" data-site-controls="home" aria-label="Studio controls"><a class="sound-button" href="./wallpapers/" aria-label="Wallpapers" title="Wallpapers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"/></svg></a></nav>
   </header>
-  <div class="studio-controls" role="group" aria-label="Studio controls">
-    <button type="button" class="sound-button" data-audio="music" aria-label="Play music" aria-pressed="false" title="Play music" hidden>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17.5V4c2.5 2 3.5 4.5 8 4.5"/><ellipse cx="7" cy="17.5" rx="3" ry="2.5"/><path class="sound-muted" d="m4 4 16 16"/></svg>
-    </button>
-    <button type="button" class="sound-button" data-audio="dialogue" aria-label="Enable narration" aria-pressed="false" title="Enable narration" hidden>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10.5a6.5 6.5 0 0 1-6.5 6.5H9l-4 3v-5a6.5 6.5 0 0 1 4.5-11h4a6.5 6.5 0 0 1 6.5 6.5ZM9 10.5v1.25m3-3v4.5m3-3v1.25"/><path class="sound-muted" d="m4 4 16 16"/></svg>
-    </button>
-    <button type="button" class="sound-button" data-motion-toggle aria-label="Full animations" aria-pressed="true" title="Full animations" hidden>
-      <svg class="motion-icon" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M8.5 17.5C7 17.2 6.2 16 6.7 15s1.6-1.1 2.3-.7c.8-1.7 2.7-2.6 4.5-2.2l1.1-1.8-2.3-4.4c-.4-.8.4-1.6 1.2-1.2l3.6 3.8 1-4.3c.2-.9 1.5-.8 1.6.2l.1 5.4 2.1 1.9c.9.8.4 2.2-.8 2.4l-2.2.2-1.1 2.2 1.6 2h-4.2l-1.4-1.8m-3.9-1c1 0 1.7.8 1.7 1.8l1.3 1H8.5"/>
-        <path class="motion-trail" d="M2 11h6M1.5 15h3"/>
-        <path class="motion-trail-broken" d="M2 11h1.4m2.6 0h2M1.5 15h.6m1.9 0h.5"/>
-      </svg>
-    </button>
-    <button type="button" class="sound-button studio-type" data-type-toggle aria-label="Type tool" aria-pressed="false" title="Type tool" hidden>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V5h16v2M12 5v14m-4 0h8"/></svg>
-    </button>
-  </div>
-  <audio id="soundtrack" src="./media/jaago.mp3?v=3" preload="none" loop></audio>
   <audio id="narration" preload="none"></audio>
   <main>
     <div class="theatre">

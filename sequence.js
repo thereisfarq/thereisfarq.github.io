@@ -1,7 +1,6 @@
 const stage = document.querySelector('.stage')
 const artwork = document.querySelector('.original-mark')
 const root = document.documentElement
-const motionToggle = document.querySelector('[data-motion-toggle]')
 const reducedMotion = () => root.dataset.motion === 'reduced'
 
 if (root.classList.contains('opening-pending')) {
@@ -32,9 +31,6 @@ const discoveries = ['tusk', 'trunk', 'flank', 'tail', 'leg'].map(id => ({
   id,
   frame: frames.findIndex(section => section.id === id),
 }))
-const navigation = [...document.querySelectorAll('.bar nav a[href^="#"]')].reverse().map(link => ({
-  link, section: document.getElementById(link.hash.slice(1)),
-}))
 const touch = matchMedia('(pointer: coarse), (max-width: 44rem)')
 const ending = document.querySelector('#understand')
 const endingTitle = document.querySelector('#understand-title')
@@ -62,7 +58,6 @@ const ease = n => n * n * (3 - 2 * n)
 let request
 let camera
 let lastTime
-let navSection
 let endingTimer
 let wordIndex = 0
 let geometry
@@ -96,10 +91,7 @@ function measureScene() {
   const stickyTop = parseFloat(getComputedStyle(stage).top) || 0
   const centers = positions.map(box => top + box.top + box.height / 2)
   const storyEnd = top + positions[positions.length - 1].bottom
-  const sections = navigation.map(({ link, section }) => ({
-    link, top: top + section.getBoundingClientRect().top,
-  }))
-  return { height, stickyTop, centers, storyEnd, sections }
+  return { height, stickyTop, centers, storyEnd }
 }
 
 function paintCaptions(reading, height, centers) {
@@ -141,18 +133,10 @@ function paint(time) {
     return
   }
   geometry ??= measureScene()
-  const { height, stickyTop, centers, storyEnd, sections } = geometry
+  const { height, stickyTop, centers, storyEnd } = geometry
   if (!height) return
   const scroll = Math.max(0, scrollY)
   const reading = Math.min(scroll + stickyTop, storyEnd - height) + height / 2
-  const navigationLine = scroll + innerHeight * .58
-  const visible = sections.find(({ link, top }) => top < navigationLine &&
-    (link.hash !== '#story' || storyEnd > navigationLine))?.link
-  if (visible !== navSection) {
-    navSection?.removeAttribute('aria-current')
-    visible?.setAttribute('aria-current', 'location')
-    navSection = visible
-  }
   const storyRemaining = storyEnd - scroll - stickyTop
   if (storyRemaining < 1) {
     if (lightsOn) stage.classList.remove('story-lit')
@@ -225,27 +209,11 @@ function invalidateScene() {
 window.addEventListener('scroll', schedule, { passive: true })
 window.addEventListener('resize', invalidateScene)
 window.visualViewport?.addEventListener('resize', schedule)
-function updateMotionControl() {
-  motionToggle.setAttribute('aria-pressed', String(!reducedMotion()))
-}
-
-motionToggle.hidden = false
-updateMotionControl()
-motionToggle.addEventListener('click', () => {
-  if (reducedMotion()) delete root.dataset.motion
-  else root.dataset.motion = 'reduced'
-  try {
-    localStorage.setItem('farq-motion', reducedMotion() ? 'reduced' : 'full')
-  } catch {}
-  updateMotionControl()
-  schedule()
-})
-document.addEventListener('farq:type-edit', invalidateScene)
+document.addEventListener('farq:motion', schedule)
 document.fonts?.ready.then(invalidateScene)
 if ('ResizeObserver' in window) {
   const sizeObserver = new ResizeObserver(invalidateScene)
   sizeObserver.observe(stage)
-  for (const { section } of navigation) sizeObserver.observe(section)
   sizeObserver.observe(document.querySelector('.theatre'))
 }
 
