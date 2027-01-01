@@ -19,6 +19,13 @@ function wallpaperCard({ name }) {
   image.alt = ''
   image.loading = 'lazy'
   image.decoding = 'async'
+  image.addEventListener('load', () => {
+    const ratio = image.naturalWidth / image.naturalHeight
+    // Keep extreme aspect ratios usable while the preview shows the entire image.
+    if (Number.isFinite(ratio) && ratio > 0) {
+      card.style.setProperty('--ratio', Math.min(3.2, Math.max(.45, ratio)))
+    }
+  }, { once: true })
   image.addEventListener('error', () => {
     preview.textContent = 'Preview unavailable'
   }, { once: true })
